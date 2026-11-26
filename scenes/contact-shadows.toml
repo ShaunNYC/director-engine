@@ -1,0 +1,70 @@
+# contact-shadows — registry example for shadows.contact
+# (mechanisms.toml). Bevy's ContactShadows on the camera
+# (`[shadows] contact = true`) plus `contact_shadows = true` on a
+# directional light that has NO shadow map (`shadows` off): the only
+# shadows in the frame are the screen-space contact shadows, short
+# dark wedges where the objects meet the ground. `contact_length` is
+# animated (0.1 m -> 0.8 m) so the wedges grow over the shot. The
+# control contact-shadows-off.toml is the same file without the
+# [shadows] table, the light flag and the track. PBR only.
+# 640x360, 12 frames.
+name = "contact-shadows"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[shadows]
+contact = true
+contact_steps = 32
+contact_thickness = 0.2
+contact_length = 0.5
+
+[[light]]
+kind = "directional"
+direction = [0.7, -0.45, -0.55]
+intensity = 1500.0
+contact_shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 195]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.7, 0.7, 0.7]
+position = [-1.1, 0.35, 0.0]
+color = [200, 90, 70]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.45]
+position = [0.3, 0.45, 0.3]
+color = [90, 150, 210]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.25, 1.4, 0.25]
+position = [1.4, 0.7, -0.3]
+color = [120, 190, 110]
+
+[[camera]]
+position = [0.0, 1.8, 4.2]
+look_at = [0.0, 0.3, 0.0]
+
+[[track]]
+name = "contact_len"
+kind = "param"
+target = "shadows.contact_length"
+[[track.keyframes]]
+frame = 0
+value = 0.1
+[[track.keyframes]]
+frame = 11
+value = 0.8

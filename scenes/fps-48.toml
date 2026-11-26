@@ -1,0 +1,100 @@
+# fps-48 — `fps` as a scene property (mechanisms.toml `scene.fps`): the
+# particles-collide-entities scene at fps = 48. Emitter rate (particles
+# per second), lifetimes, speeds and gravity are in seconds, so at 48 fps
+# each frame advances 1/48 s instead of 1/24 s: the 48 frames show one
+# second of the simulation (24 fps: two). Timeline keyframes stay frame
+# numbers. finish reads the rate from manifest.json (48 frames = 1.000 s).
+# Control: scenes/fps-48-off.toml (the same scene at the default 24).
+
+name = "fps-48"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+fps = 48
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "block"
+shape = "cube"
+size = [3.0, 1.5, 2.0]
+scale = [1.0, 2.0, 1.0]
+position = [0.0, 2.0, 0.0]
+rotation = [15.0, 30.0, 0.0]
+color = [120, 160, 220]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.2]
+position = [3.5, 1.2, 0.0]
+color = [255, 120, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "rain"
+kind = "particles"
+position = [0.0, 5.0, 0.0]
+size = [0.1]
+color = [200, 220, 255]
+seed = 11
+[entity.emitter]
+shape = "point"
+direction = [0.0, -1.0, 0.0]
+spread = 15.0
+speed = [1.5, 2.5]
+rate = 40
+lifetime = [2.0, 3.0]
+max_particles = 200
+gravity = [0.0, -9.81, 0.0]
+drag = 0.0
+bounce = 0.5
+friction = 0.1
+collide_ground = true
+collide_with = ["block"]
+
+[[entity]]
+name = "drip"
+kind = "particles"
+position = [3.5, 4.0, 0.0]
+size = [0.1]
+color = [200, 220, 255]
+seed = 12
+[entity.emitter]
+shape = "point"
+direction = [0.0, -1.0, 0.0]
+spread = 15.0
+speed = [1.5, 2.5]
+rate = 20
+lifetime = [2.0, 3.0]
+max_particles = 200
+gravity = [0.0, -9.81, 0.0]
+drag = 0.0
+bounce = 0.5
+friction = 0.1
+collide_ground = true
+collide_with = ["ball"]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.5, 4.0, 8.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.2, 2.0, 0.0]

@@ -1,0 +1,60 @@
+# pattern-polar — WP-I5: the `polar` pattern kind, cells in angle x
+# radius about the texture centre (`cells = [spokes, rings]`), gap
+# outside the inscribed circle, optional `twist` (turns across the
+# radius). Left: a 12-spoke, 3-ring wheel with gaps and a bevel as
+# base_color + height (rose-window tracery). Right: 16 spokes, 2 rings,
+# twist 0.3, its mask driving an emissive map (a glowing spiral fan).
+# Registry: material.pattern.
+
+name = "pattern-polar"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.5, 5.0]
+look_at = [0.0, 1.5, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -0.5, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "rose"
+shape = "plane"
+size = [2.6, 2.6]
+position = [-1.5, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [210, 200, 180]
+[entity.material.pattern]
+kind = "polar"
+cells = [12, 3]
+gap_width = 0.12
+bevel = 0.05
+gap_color = [50, 45, 40]
+color_variation = 0.2
+resolution = 512
+[entity.material.maps.base_color]
+pattern = "color"
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.02
+
+[[entity]]
+name = "fan"
+shape = "plane"
+size = [2.6, 2.6]
+position = [1.5, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [30, 25, 20]
+[entity.material.pattern]
+kind = "polar"
+cells = [16, 2]
+twist = 0.3
+gap_width = 0.2
+resolution = 512
+[entity.material.maps.emissive]
+pattern = "mask"
+strength = 8.0

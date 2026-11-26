@@ -1,0 +1,20 @@
+# particles-rain-off — control scene for `particles.cpu` (loop 10).
+# Identical to scenes/particles-rain.toml except the rain emitter is
+# removed: the flat ground disc under the day preset. `director diff`
+# between the two renders is the rain mechanism's pixel footprint.
+
+name = "particles-rain-off"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

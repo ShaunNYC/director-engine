@@ -1,0 +1,39 @@
+name = "gltf-box"
+style = "toon"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 1000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "box"
+model = "models/Box.glb"
+position = [0.0, 0.5, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 4.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

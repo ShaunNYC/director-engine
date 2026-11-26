@@ -1,0 +1,75 @@
+# rect-light — registry example for light.rect (mechanisms.toml).
+# One Bevy RectLight (`kind = "rect"`): a 3 m x 0.6 m panel above the
+# scene, facing down, lights a small set (ground, back wall, sphere,
+# cube) next to a dim directional fill. Its `width` is animated by a
+# param track (0.4 m -> 3 m), so the highlight on the sphere and the
+# lit pool on the ground stretch over the shot. The control
+# rect-light-off.toml is the same file without the rect light, so the
+# difference is the area light. PBR only; rect lights cast no shadows
+# (Bevy 0.20.1 has no rect-light shadow maps). 640x360, 24 frames.
+name = "rect-light"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.4]
+intensity = 150.0
+
+[[light]]
+name = "panel"
+kind = "rect"
+position = [0.0, 2.4, 0.2]
+direction = [0.0, -1.0, 0.0]
+width = 3.0
+height = 0.6
+intensity = 200000.0
+color = [255, 236, 210]
+range = 12.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [180, 180, 180]
+
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [12.0, 4.0, 0.2]
+position = [0.0, 2.0, -2.0]
+color = [170, 175, 190]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [-0.9, 0.6, 0.3]
+color = [200, 70, 60]
+[entity.material]
+roughness = 0.25
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.8, 0.8, 0.8]
+position = [1.0, 0.4, 0.2]
+color = [80, 140, 200]
+
+[[camera]]
+position = [0.0, 1.6, 5.5]
+look_at = [0.0, 0.9, 0.0]
+
+[[track]]
+name = "panel_width"
+kind = "param"
+target = "light.panel.width"
+[[track.keyframes]]
+frame = 0
+value = 0.4
+[[track.keyframes]]
+frame = 23
+value = 3.0

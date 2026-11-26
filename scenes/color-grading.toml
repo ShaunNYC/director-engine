@@ -1,0 +1,81 @@
+# color-grading — registry example for grading.color (WP-B1).
+# Bevy's ColorGrading on the camera: a warm white balance
+# (temperature), half a stop of exposure, desaturated midtones, lifted
+# shadows and softened highlights. Three coloured shapes on a lawn
+# under a day sky; compare with the same scene without the
+# [color-grading] table. PBR, 640x360, one frame.
+
+name = "color-grading"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 2.2, 7.5]
+look_at = [0.0, 0.8, 0.0]
+
+[color-grading]
+exposure = 0.5
+temperature = 0.03
+tint = -0.01
+post_saturation = 0.9
+
+[color-grading.shadows]
+lift = 0.03
+saturation = 1.2
+
+[color-grading.midtones]
+saturation = 0.6
+contrast = 1.1
+
+[color-grading.highlights]
+gain = 0.9
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 3000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [30.0, 30.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 170, 120]
+
+[[entity]]
+name = "red"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-2.0, 0.6, 0.0]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green"
+shape = "sphere"
+size = [0.7]
+position = [0.0, 0.7, 0.0]
+color = [60, 200, 80]
+
+[[entity]]
+name = "blue"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [2.0, 0.6, 0.0]
+color = [70, 90, 230]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.15, 2.5, 0.15]
+position = [-4.0, 1.25, -3.0]
+color = [240, 240, 240]
+count = 9
+placement = "line"
+spacing = 1.0
+

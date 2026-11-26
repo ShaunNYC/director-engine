@@ -1,0 +1,169 @@
+# After package J (WP-J1): secondary motion in the cathedral. The
+# knight's cape is the gap this answers (shot 5: "a black cape slab"),
+# but no sample model the engine fetches has a usable cape chain:
+# CesiumMan has no cloth joints and RiggedSimple is a two-bone
+# cylinder. So the spring chain is demonstrated on the Fox's
+# three-joint tail instead: the Fox walks down the side aisle on the
+# mirror floor, seen from above and to the side, and turns 60 degrees
+# at frames 8 to 14; the tail lags the turn, swings out and settles. Same
+# cathedral, moon, haze and grade as shot 2.
+name = "s6-fox-tail"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 268
+
+# The moon comes first: with an [environment] preset the first
+# [[light]] is the preset's sun (colour from the preset, night = cool).
+# The preset is used for its distance haze; the ambient base level is
+# the static [lighting] ambient_color / ambient_brightness (round 2).
+[[light]]
+name = "moon"
+kind = "directional"
+direction = [0.75, -0.55, -0.3]
+intensity = 9000.0
+shadows = true
+volumetric = true
+contact_shadows = true
+
+[environment]
+preset = "night"
+
+[[include]]
+path = "cathedral.toml"
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [-8.6, 0.0, -14.0]
+scale = [0.008, 0.008, 0.008]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+stiffness = 0.8
+damping = 0.3
+gravity = 0.4
+
+[[track]]
+name = "fox_turn"
+kind = "rotation_euler"
+target = "fox"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.14159, 0.0]
+[[track.keyframes]]
+frame = 8
+value = [0.0, 3.14159, 0.0]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 14
+value = [0.0, 2.09, 0.0]
+
+[[track]]
+name = "fox_walk"
+kind = "translation"
+target = "fox"
+[[track.keyframes]]
+frame = 0
+value = [-8.6, 0.0, -14.0]
+[[track.keyframes]]
+frame = 23
+value = [-8.6, 0.0, -15.0]
+
+[[camera]]
+ev100 = 6.0
+fov = 0.6
+near = 0.03
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-10.9, 1.5, -14.2]
+[[track.keyframes]]
+frame = 23
+value = [-10.9, 1.5, -15.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-8.6, 0.2, -14.3]
+[[track.keyframes]]
+frame = 23
+value = [-8.6, 0.2, -15.1]
+
+# Warm key from the camera side, low (the candle-lit side in the reference).
+[[light]]
+name = "candle_key"
+kind = "rect"
+position = [-10.0, 0.7, -13.0]
+direction = [0.75, -0.1, -0.65]
+width = 1.0
+height = 0.6
+intensity = 6000.0
+color = [255, 175, 100]
+range = 6.0
+
+[lighting]
+max_shadowed_point_lights = 2
+ambient_color = [190, 165, 130]
+ambient_brightness = 30.0
+
+[shadows]
+contact = true
+contact_steps = 16
+contact_thickness = 0.05
+contact_length = 0.2
+
+[volumetrics]
+density = 0.02
+absorption = 0.05
+scattering = 0.4
+light_intensity = 2.0
+color = [200, 180, 150]
+ambient_color = [120, 100, 80]
+ambient_intensity = 0.2
+step_count = 32
+jitter = 1.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]
+
+[dof]
+mode = "bokeh"
+focal_distance = 2.7
+aperture_f_stops = 0.5
+max_circle_of_confusion_diameter = 40.0
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.3
+vignette_strength = 0.4
+film_grain_strength = 0.04
+film_grain_seed = 7
+vignette_radius = 0.9
+vignette_smoothness = 3.0
+vignette_roundness = 1.6
+
+[color-grading]
+temperature = 0.03
+post_saturation = 0.85
+[color-grading.shadows]
+contrast = 1.1
+
+# After package J (round 2): per-channel grade after the tonemapper,
+# measured against the reference frame: as shot 2: a warm brown lift,
+# a warm gain.
+[color-grading.channels]
+lift = [0.035, 0.02, 0.005]
+gain = [1.06, 1.0, 0.88]

@@ -1,0 +1,21 @@
+# spring-damping-range-neg — negative (WP-J1): damping 0 (no loss, endless oscillation) is outside [0.01, 1].
+
+name = "spring-damping-range-neg"
+style = "pbr"
+duration_frames = 4
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+damping = 0.0

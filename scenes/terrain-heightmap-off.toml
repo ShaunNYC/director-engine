@@ -1,0 +1,29 @@
+# terrain-heightmap-off — control scene for `terrain.heightmap`
+# (loop 10). Identical to scenes/terrain-heightmap.toml except the
+# heightmap is replaced by the flat `kind = "terrain"` kit (a flat
+# plane plus five seeded hills, same size/colour/seed): `director
+# diff` between the two renders is the heightmap displacement
+# itself — continuous fBm hills vs. a flat plane with kit hills.
+
+name = "terrain-heightmap-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "hills"
+kind = "terrain"
+position = [0.0, 0.0, 0.0]
+seed = 7
+size = [20.0, 20.0]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 2.2, 0.0]
+color = [255, 255, 255]

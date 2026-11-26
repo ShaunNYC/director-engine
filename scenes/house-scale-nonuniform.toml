@@ -1,0 +1,47 @@
+# house-scale-1 — control for the kit `scale` proof (loop 8, workstream D).
+# One house at scale [1, 1, 1] (the default): walls, gable roof, door,
+# window and chimney assembled. Compare against house-scale-1 (control) and
+# house-scale-05 and house-scale-nonuniform: before the loop-8 fix the
+# scaled houses break apart (part sizes scale but part offsets do not),
+# after it they are the same house, bigger.
+
+name = "house-scale-nonuniform"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [14.0, 14.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [0.0, 0.0, 0.0]
+color = [225, 210, 180]
+scale = [2.0, 1.0, 1.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.2, 6.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.9, 0.0]

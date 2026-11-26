@@ -1,0 +1,152 @@
+# knight - include fragment: the knight stand-in for the phase 2
+# acceptance study. CesiumMan (the only humanoid sample model the
+# engine fetches) dressed with primitive "armour" attached to its
+# joints (WP-E3 attachments). CesiumMan's own white textured material
+# is overridden to dark steel (package I: base colour, metalness and
+# roughness factors, its base-colour texture dropped so the colour is
+# flat); the attachments add the armour shapes. Offsets are in joint-local
+# units (metres here); joint axes were measured with `director probe`
+# on marker cubes: for the torso and neck joints local +X points
+# forward / up and local +Y points to the figure's left.
+# The including scene places the figure with a translation track and
+# plays clip "#0" (the walk) with an [[animation]] table.
+
+[[entity]]
+name = "knight"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.0, 0.0]
+scale = [1.2, 1.2, 1.2]
+bone_mode = "add"
+[entity.material]
+base_color = [52, 54, 60]
+base_color_texture = "drop"
+metalness = 1.0
+roughness = 0.38
+clearcoat = 0.4
+clearcoat_perceptual_roughness = 0.4
+
+[[entity]]
+name = "knight_hood"
+shape = "sphere"
+size = [0.2]
+position = [0.2, 0.0, 0.0]
+scale = [1.1, 1.0, 1.15]
+color = [22, 22, 26]
+parent = "knight/Skeleton_neck_joint_2"
+[entity.material]
+roughness = 0.95
+
+[[entity]]
+name = "knight_cowl"
+shape = "sphere"
+size = [0.11]
+position = [0.0, 0.0, 0.0]
+scale = [0.8, 1.5, 1.1]
+color = [24, 24, 28]
+parent = "knight/Skeleton_neck_joint_1"
+[entity.material]
+roughness = 0.95
+
+[[entity]]
+name = "knight_chest"
+shape = "sphere"
+size = [0.16]
+position = [0.0, 0.0, -0.08]
+scale = [0.8, 1.15, 1.25]
+color = [40, 40, 46]
+parent = "knight/torso_joint_3"
+[entity.material]
+metalness = 1.0
+roughness = 0.32
+clearcoat = 0.5
+clearcoat_perceptual_roughness = 0.2
+
+[[entity]]
+name = "knight_hips"
+shape = "sphere"
+size = [0.15]
+position = [0.0, 0.0, -0.04]
+scale = [0.9, 1.25, 1.1]
+color = [30, 30, 34]
+parent = "knight/Skeleton_torso_joint_1"
+[entity.material]
+metalness = 0.9
+roughness = 0.4
+
+[[entity]]
+name = "knight_pauldron_r"
+shape = "sphere"
+size = [0.085]
+position = [0.0, 0.0, 0.0]
+color = [42, 42, 48]
+parent = "knight/Skeleton_arm_joint_R"
+[entity.material]
+metalness = 1.0
+roughness = 0.3
+
+[[entity]]
+name = "knight_pauldron_l"
+shape = "sphere"
+size = [0.085]
+position = [0.0, 0.0, 0.0]
+color = [42, 42, 48]
+parent = "knight/Skeleton_arm_joint_L__4_"
+[entity.material]
+metalness = 1.0
+roughness = 0.3
+
+[[entity]]
+name = "knight_cape"
+shape = "cube"
+size = [0.02, 0.5, 0.95]
+position = [-0.13, 0.0, -0.42]
+color = [20, 22, 30]
+parent = "knight/torso_joint_3"
+[entity.material]
+roughness = 0.9
+transmission = 0.15
+
+[[entity]]
+name = "knight_sword"
+shape = "cylinder"
+size = [0.012, 0.95]
+position = [0.0, 0.5, 0.0]
+color = [205, 208, 215]
+parent = "knight/Skeleton_arm_joint_R__3_"
+[entity.material]
+metalness = 1.0
+roughness = 0.18
+anisotropy_strength = 0.8
+
+[[entity]]
+name = "knight_guard"
+shape = "cube"
+size = [0.16, 0.02, 0.02]
+position = [0.0, 0.04, 0.0]
+color = [150, 120, 70]
+parent = "knight/Skeleton_arm_joint_R__3_"
+[entity.material]
+metalness = 1.0
+roughness = 0.3
+
+[[entity]]
+name = "knight_shield"
+shape = "cylinder"
+size = [0.27, 0.03]
+position = [0.0, 0.06, 0.0]
+color = [26, 26, 30]
+parent = "knight/Skeleton_arm_joint_L__2_"
+[entity.material]
+metalness = 0.85
+roughness = 0.38
+
+[[entity]]
+name = "knight_boss_stud"
+shape = "sphere"
+size = [0.05]
+position = [0.0, 0.08, 0.0]
+color = [160, 130, 80]
+parent = "knight/Skeleton_arm_joint_L__2_"
+[entity.material]
+metalness = 1.0
+roughness = 0.25

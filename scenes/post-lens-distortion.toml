@@ -1,0 +1,67 @@
+# post-lens-distortion — registry example for post.lens-distortion
+# (WP-B1). Bevy's LensDistortion in the effect-stack pass: barrel
+# distortion (intensity 0.4) bends the row of white posts, and a
+# scale of 1.15 zooms in to crop the stretched edge pixels. PBR,
+# 640x360, one frame.
+
+name = "post-lens-distortion"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 2.2, 7.5]
+look_at = [0.0, 0.8, 0.0]
+
+[post]
+lens_distortion_intensity = 0.4
+lens_distortion_scale = 1.15
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 3000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [30.0, 30.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 170, 120]
+
+[[entity]]
+name = "red"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-2.0, 0.6, 0.0]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green"
+shape = "sphere"
+size = [0.7]
+position = [0.0, 0.7, 0.0]
+color = [60, 200, 80]
+
+[[entity]]
+name = "blue"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [2.0, 0.6, 0.0]
+color = [70, 90, 230]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.15, 2.5, 0.15]
+position = [-4.0, 1.25, -3.0]
+color = [240, 240, 240]
+count = 9
+placement = "line"
+spacing = 1.0
+

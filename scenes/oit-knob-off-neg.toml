@@ -1,0 +1,36 @@
+# oit-knob-off-neg — negative scene (WP-B4): an oit_* knob without order_independent = true
+# `director render` must exit 1 with the message quoted in
+# docs/mechanisms.md ("Transparency: alpha modes and order-independent
+# transparency").
+
+name = "oit-knob-off-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "pane"
+shape = "cube"
+size = [1.6, 1.2, 0.02]
+position = [0.0, 1.0, 0.0]
+color = [40, 90, 255]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.5
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[transparency]
+oit_layers = 12

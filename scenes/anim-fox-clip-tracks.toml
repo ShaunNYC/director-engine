@@ -1,0 +1,96 @@
+# anim-fox-clip-tracks — WP-E1 example: clip weight, speed and time
+# driven by param tracks. "Walk" is scrubbed by a time track (its pose is
+# the clip time the track gives: forward, then back), "Run" plays with a
+# speed track (integrated over the frames at parse time, so the clip
+# time at frame N is a pure function of N) and fades in by a weight
+# track. Bevy mixes the two normalized by the weight sum.
+
+name = "anim-fox-clip-tracks"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[animation]]
+target = "fox"
+clip = "Run"
+
+[[track]]
+name = "walk_scrub"
+kind = "param"
+target = "entity.fox.clip.Walk.time"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 12
+value = 0.6
+[[track.keyframes]]
+frame = 23
+value = 0.2
+
+[[track]]
+name = "run_speed"
+kind = "param"
+target = "entity.fox.clip.Run.speed"
+[[track.keyframes]]
+frame = 0
+value = 0.5
+[[track.keyframes]]
+frame = 23
+value = 2.0
+
+[[track]]
+name = "run_weight"
+kind = "param"
+target = "entity.fox.clip.Run.weight"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.6, 0.9, -1.6]
+[[track.keyframes]]
+frame = 23
+value = [1.6, 0.9, -1.6]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.35, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 0.35, 0.0]

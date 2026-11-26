@@ -1,0 +1,23 @@
+/target/
+/renders/
+# glTF models: never committed (license-checked, but binary). Fetch them
+# with ./scripts/fetch-models.sh; the whole folder stays untracked.
+/assets/models/
+# loop 11 (shader-patch): generated shaders are deterministic build artifacts (one file per patch text).
+assets/shaders/generated/
+
+# Loop 11 (web): generated wasm-bindgen output (85 MB) — regenerate with
+# ./scripts/setup-web.sh; never commit build output.
+/web/pkg/
+/diff-contact-sheet.png
+# Probe bake cache (WP-C2): rebuilt on demand, keyed by every input.
+/cache/
+
+# Python bytecode from the check scripts; OS and editor files.
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

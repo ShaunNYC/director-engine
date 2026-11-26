@@ -1,0 +1,21 @@
+# spring-radius-nocollider-neg — negative (WP-J1): radius (the joints' hit radius) without colliders would do nothing.
+
+name = "spring-radius-nocollider-neg"
+style = "pbr"
+duration_frames = 4
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+radius = 0.05

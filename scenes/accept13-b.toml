@@ -1,0 +1,127 @@
+name = "accept13-b"
+style = "pbr"
+duration_frames = 8
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.5, 0.5, 0.0]
+color = [255, 80, 40]
+
+[entity.gameplay]
+health = 100
+
+[[entity]]
+name = "victim"
+shape = "cube"
+size = [0.5, 0.5, 0.5]
+position = [-1.5, 0.25, 0.0]
+color = [80, 200, 120]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[state.values]
+edge = 0.0
+
+[[zone]]
+name = "edge"
+entity = "hero"
+center = [0.0, 0.5, 0.0]
+size = [1.0, 2.0, 1.0]
+
+[[template]]
+name = "crate"
+shape = "cube"
+size = [0.5, 0.5, 0.5]
+color = [80, 200, 120]
+
+[[gameplay.damage]]
+target = "hero"
+tick = 2
+amount = 10
+
+[[gameplay.damage]]
+target = "hero"
+tick = 3
+amount = 10
+
+[[gameplay.damage]]
+target = "hero"
+tick = 4
+amount = 10
+
+[[gameplay.state-machine]]
+entity = "hero"
+initial = "idle"
+
+[[gameplay.state-machine.transition]]
+from = "idle"
+to = "hurt"
+on = "damaged"
+
+[[hud.text]]
+id = "health-label"
+template = "Health: {health:hero}"
+position = [10.0, 10.0]
+font_size = 24.0
+color = [255, 255, 255]
+
+[[hud.text]]
+id = "state-label"
+template = "State: {state:hero} Tick: {tick}"
+position = [10.0, 40.0]
+font_size = 24.0
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 7.0]
+[[track.keyframes]]
+frame = 7
+value = [0.0, 2.0, 7.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 7
+value = [0.0, 0.5, 0.0]
+
+[[behaviour]]
+name = "spawn-crate"
+condition = { type = "timer", at = 3 }
+action = [ { type = "spawn", template = "crate", name = "spawned-crate", position = [-1.0, 0.25, 0.0] } ]
+
+[[behaviour]]
+name = "despawn-victim"
+condition = { type = "timer", at = 5 }
+action = [ { type = "despawn", entity = "victim" } ]
+
+[[behaviour]]
+name = "edge-enter"
+condition = { type = "zone", zone = "edge", on = "enter" }
+action = [
+  { type = "set_state", state = "edge", value = 1.0 },
+  { type = "emit_event", event = "edge_entered" },
+]

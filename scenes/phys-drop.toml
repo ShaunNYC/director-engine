@@ -1,0 +1,97 @@
+# phys-drop — registry example for physics.rigid-body and physics.triggers
+# (mechanisms.toml). A dynamic ball drops through a sensor zone above a
+# static ground: gravity + initial velocity move it ~1 m in 5 steps
+# (v0 = -12 m/s, so the fall is visible in the 6-frame horizon), and the
+# sensor reports a CollisionStart event in the state trace at tick 2.
+# Sizes are radii (engine-wide sphere convention: the mesh is
+# Sphere::new(size[0]) and the collider is Collider::sphere(size[0])):
+# the ball has radius 1.0, so it spawns at y = 3.3 with its bottom at
+# 2.3, just above the zone top (y = 2.2). After tick 1 its centre is
+# 3.1 (bottom 2.1, inside the zone); the tick-2 step detects the
+# overlap and reports the start event. (Collision detection reads the
+# positions at the START of a step, so the event tick is the first step
+# whose starting pose already overlaps — a spawn 0.2 higher, y = 3.5,
+# would report the same crossing at tick 3 instead. Do not "fix" the
+# spawn without re-measuring the event tick.)
+# The ball does NOT reach the ground in 6 frames (centre ≈ 2.28 at
+# frame 5, bottom ≈ 1.28) and the sensor never reports an end event:
+# the ball settles at y ≈ 1.0 (verified to tick 29 in a 30-frame run)
+# with its top at 2.0 still inside the zone [1.8, 2.2], so the sensor
+# stays triggered. The 6-frame horizon shows only the start line.
+# Pinned frame-5 raw hash + trace hash live in mechanisms.toml
+# (mechanisms physics.rigid-body, physics.triggers).
+
+name = "phys-drop"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+restitution_iterations = 1
+sleep_threshold_linear = 0.15
+sleep_threshold_angular = 0.15
+time_to_sleep = 0.5
+sleeping = true
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 1.0, 8.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 3.3, 0.0]
+color = [255, 80, 60]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+velocity = [0.0, -12.0, 0.0]
+
+# Trigger zone: a static sensor slab the ball falls through. It never
+# pushes the ball (sensor = true) — it only reports the overlap as a
+# CollisionStart event line in the state trace.
+[[entity]]
+name = "zone"
+shape = "cube"
+size = [4.0, 0.4, 4.0]
+position = [0.0, 2.0, 0.0]
+color = [255, 220, 60]
+[entity.collider]
+shape = "cuboid"
+sensor = true
+[entity.rigid-body]
+kind = "static"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [3.5, 2.8, 5.5]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 0.0]

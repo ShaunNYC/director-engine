@@ -1,0 +1,75 @@
+# particle-lights-off — control for particle-lights.toml (WP-H3): the
+# same sparks without the light_* keys, so only the additive sprites
+# glow and nothing lights the floor.
+
+name = "particle-lights-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.4]
+intensity = 20.0
+color = [120, 140, 255]
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [12.0, 12.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 155]
+[entity.material]
+roughness = 0.5
+
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [12.0, 4.0, 0.3]
+position = [0.0, 2.0, -2.5]
+color = [150, 140, 130]
+
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.0, 1.2, 0.0]
+size = [0.05]
+seed = 7
+[entity.emitter]
+max_particles = 400
+rate = 300.0
+prewarm_frames = 24
+shape = "sphere"
+shape_size = [0.05]
+direction = [0.6, 1.0, 0.3]
+spread = 35.0
+speed = [2.5, 4.5]
+gravity = [0.0, -9.81, 0.0]
+drag = 0.2
+lifetime = [0.8, 1.4]
+color_over_life = [[0.0, 255, 240, 200], [0.5, 255, 170, 60], [1.0, 255, 80, 10]]
+alpha_over_life = [[0.0, 1.0], [0.7, 1.0], [1.0, 0.0]]
+size_over_life = [[0.0, 1.0], [1.0, 0.4]]
+sprite = "soft"
+blend = "additive"
+emissive = 6.0
+collide_ground = true
+bounce = 0.35
+friction = 0.3
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.2, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.5, 0.6, 0.0]

@@ -1,0 +1,65 @@
+# soft-shadows — registry example for light.soft-shadows
+# (mechanisms.toml). Bevy's percentage-closer soft shadows
+# (`experimental_pbr_pcss`). The spot light is the key light:
+# `soft_shadows = true` with `radius = 1.0` (Bevy sizes the penumbra by
+# the light radius), so the post shadows start hard at the base and
+# widen and blur with distance from the caster. The dim directional
+# fill sets `soft_shadow_size = 3.0`; in Bevy 0.20.1 the directional
+# PCSS path changes only the shadow edges at this scene scale (see
+# docs/mechanisms.md "Soft shadows"). The control soft-shadows-off.toml
+# is the same file without the two soft keys (hard shadows, Bevy's
+# default Gaussian filter). PBR; the same keys work in toon and flat
+# (soft-shadows-toon.toml). 640x360, 1 frame.
+name = "soft-shadows"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.55, -0.6, -0.58]
+intensity = 50.0
+shadows = true
+soft_shadow_size = 3.0
+
+[[light]]
+kind = "spot"
+position = [-2.5, 3.5, 2.0]
+direction = [0.45, -0.75, -0.45]
+intensity = 600000.0
+outer_angle = 40.0
+radius = 1.0
+soft_shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 195]
+
+[[entity]]
+name = "post_a"
+shape = "cube"
+size = [0.2, 2.4, 0.2]
+position = [-1.2, 1.2, 0.0]
+color = [200, 90, 70]
+
+[[entity]]
+name = "post_b"
+shape = "cube"
+size = [0.2, 2.4, 0.2]
+position = [0.4, 1.2, -0.4]
+color = [90, 150, 210]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.35]
+position = [1.5, 0.35, 0.6]
+color = [120, 190, 110]
+
+[[camera]]
+position = [0.0, 3.2, 5.5]
+look_at = [0.0, 0.5, -0.5]

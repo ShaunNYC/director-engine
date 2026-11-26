@@ -1,0 +1,35 @@
+# gltf-override-key-neg — negative (WP-B2): transmission on a model
+# entity. The glTF file owns transmission (and every other key outside
+# the model override list): a hard error naming the key and the
+# accepted keys. Must exit 1 with no frame. (WP-I1 made roughness a
+# valid model override; this scene used it until then.)
+
+name = "gltf-override-key-neg"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [1.6, 1.6, 3.0]
+look_at = [0.0, 0.5, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/Box.glb"
+position = [0.0, 0.5, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+transmission = 1.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

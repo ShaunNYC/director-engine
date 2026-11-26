@@ -1,0 +1,50 @@
+# gltf-box — registry example for gltf.load-gate (mechanisms.toml).
+# The smallest licensed model (Box.glb, no textures, no clips) in PBR:
+# if the load gate works, frame 0 shows the box on the disc; if it does
+# not, the gate never unfreezes and the render fails. Pinned frame-0 raw
+# hash lives in mechanisms.toml (mechanism gltf.load-gate).
+
+name = "gltf-box"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "box"
+model = "models/Box.glb"
+position = [0.0, 0.5, 0.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 4.5]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 1.5, 4.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 0.5, 0.0]

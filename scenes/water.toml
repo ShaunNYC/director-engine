@@ -1,0 +1,59 @@
+# water — water surface (loop 10, Engineer C).
+# A [water] plane (20x20 m, 64 segments, Gerstner waves: amplitude
+# 0.12 m, wavelength 2.5 m, speed 1.2 m/s) with three half-submerged
+# coloured cubes: their lower halves are seen through the surface,
+# refracted by the wave normals (specular transmission, ior 1.33),
+# while the surface itself reflects the day sky via the [gi] env map
+# plus the sun glint. 12 frames so the waves visibly move: frame 0 is
+# the pinned frame, and the frame hashes must differ across the
+# sequence (wave time = frame / 60 s). The control
+# scenes/water-off.toml is the same scene with the [water] table
+# removed — the cubes float over the sky. Registry: water.surface
+# (pinned frame 0).
+
+name = "water"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[gi]
+mode = "sky"
+
+[water]
+size = [20.0, 20.0]
+segments = 64
+wave_amplitude = 0.12
+wave_length = 2.5
+wave_speed = 1.2
+
+[[entity]]
+name = "red-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-2.5, 0.3, 1.5]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.5, 0.3, -1.0]
+color = [60, 200, 90]
+
+[[entity]]
+name = "yellow-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.5, 0.3, 0.5]
+color = [235, 200, 40]
+
+[[entity]]
+name = "rock"
+shape = "sphere"
+size = [0.7]
+position = [0.0, 1.6, 2.5]
+color = [150, 140, 130]

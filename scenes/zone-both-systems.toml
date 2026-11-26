@@ -1,0 +1,75 @@
+# zone-both-systems — loop 14: same zone name `gate` in [[zone]]
+# AND [[gameplay.trigger]]. Hero walks through (enter tick 2,
+# exit tick 4). Asserts state-trace.json zones and trace.jsonl
+# zones/inside agree on every tick (§2.3).
+name = "zone-both-systems"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+seed = 7
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-2.5, 0.5, 0.0]
+color = [124, 144, 255]
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+[[track]]
+name = "hero_translation"
+kind = "translation"
+target = "hero"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.5, 0.0]
+easing = "linear"
+[[track.keyframes]]
+frame = 5
+value = [2.5, 0.5, 0.0]
+easing = "linear"
+[state.values]
+score = 0.0
+[[zone]]
+name = "gate"
+entity = "hero"
+center = [0.0, 0.5, 0.0]
+size = [2.0, 2.0, 2.0]
+[gameplay]
+[[gameplay.trigger]]
+name = "gate"
+shape = "aabb"
+center = [0.0, 0.5, 0.0]
+size = [2.0, 2.0, 2.0]
+target = "hero"
+[[gameplay.state-machine]]
+entity = "hero"
+initial = "idle"
+[[gameplay.state-machine.transition]]
+on = "enter:gate"
+from = "idle"
+to = "inside"
+[[gameplay.state-machine.transition]]
+on = "exit:gate"
+from = "inside"
+to = "idle"
+[[behaviour]]
+name = "score-on-gate"
+condition = { type = "zone", zone = "gate", on = "enter" }
+action = [ { type = "set_state", state = "score", value = 1.0 } ]
+[hud]
+enabled = true
+[[hud.text]]
+id = "state"
+template = "STATE {state:hero}  TICK {tick}"
+position = [16.0, 16.0]
+font_size = 24.0
+color = [255, 255, 255]

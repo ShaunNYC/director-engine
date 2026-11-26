@@ -1,0 +1,76 @@
+# entity-lights-styles-pbr — WP-H2 pbr twin of entity-lights-toon.toml
+# and entity-lights-flat.toml: the same posts carrying warm point
+# lights and the same moving lantern, shaded by pbr.
+
+name = "entity-lights-styles-pbr"
+style = "pbr"
+duration_frames = 12
+width = 480
+height = 270
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.6]
+intensity = 200.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [12.0, 12.0]
+position = [0.0, 0.0, 0.0]
+color = [170, 170, 175]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.2, 0.8, 0.2]
+position = [0.0, 0.4, -1.0]
+color = [120, 100, 90]
+count = 8
+placement = "line"
+step = [1.0, 0.0, 0.0]
+[entity.light]
+kind = "point"
+offset = [0.0, 0.6, 0.0]
+intensity = 2500.0
+color = [255, 170, 90]
+range = 3.0
+
+[[entity]]
+name = "lantern"
+shape = "sphere"
+size = [0.1]
+position = [-3.0, 0.8, 1.2]
+color = [210, 230, 255]
+[entity.light]
+kind = "point"
+intensity = 4000.0
+color = [120, 170, 255]
+range = 4.0
+
+[[track]]
+name = "lantern_path"
+kind = "translation"
+target = "lantern"
+[[track.keyframes]]
+frame = 0
+value = [-3.0, 0.8, 1.2]
+[[track.keyframes]]
+frame = 11
+value = [3.0, 0.8, 0.6]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, -0.5]

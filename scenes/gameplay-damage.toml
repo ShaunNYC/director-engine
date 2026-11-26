@@ -1,0 +1,81 @@
+# gameplay-damage — loop 12 (ui-state): health/damage + state machine
+# + HUD text/bar, all in one scene.
+#
+# Hero cube (100 HP) takes 25 scripted damage at tick 3. The state
+# machine moves idle -> hurt on "damaged". The HUD shows the numbers:
+# frame 0 reads "HP 100 / 100  STATE idle" with a full bar; frame 5
+# reads "HP 75 / 100  STATE hurt" with a 3/4 bar. The pinned frame
+# (5) is the visible proof the damage landed; the bar at frame 0
+# proves the layout renders before any damage.
+#
+# Also carries one windowed-only button ("start") to prove the
+# [hud.button] grammar parses — it is never spawned headless
+# (ui.interactive is windowed-only by nature).
+
+name = "gameplay-damage"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+seed = 42
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+[entity.gameplay]
+health = 100.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[gameplay]
+[[gameplay.damage]]
+tick = 3
+target = "hero"
+amount = 25.0
+
+[[gameplay.state-machine]]
+entity = "hero"
+initial = "idle"
+[[gameplay.state-machine.transition]]
+on = "damaged"
+from = "idle"
+to = "hurt"
+[[gameplay.state-machine.transition]]
+on = "died"
+from = "hurt"
+to = "dead"
+
+[hud]
+enabled = true
+[[hud.text]]
+id = "hp"
+template = "HP {health:hero} / {max_health:hero}  STATE {state:hero}"
+position = [16.0, 16.0]
+font_size = 24.0
+color = [255, 255, 255]
+[[hud.bar]]
+id = "hpbar"
+entity = "hero"
+position = [16.0, 52.0]
+size = [200.0, 20.0]
+color = [200, 40, 40]
+background = [40, 40, 40]
+[[hud.button]]
+id = "start"
+label = "START"
+position = [16.0, 84.0]
+size = [120.0, 40.0]

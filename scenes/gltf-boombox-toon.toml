@@ -1,0 +1,53 @@
+# gltf-boombox-toon — registry example for gltf.rematerialize
+# (mechanisms.toml). BoomBox.glb re-materialed to toon: the cel bands are
+# derived from the glTF base color and the shader multiplies them by the
+# sampled base-color texel, so the textured radio keeps its texture under
+# cel quantization; the emissive FM display survives via emissive_color
+# (loop-6 spec gate keeps it legible). Pinned frame-0 raw hash lives in
+# mechanisms.toml (mechanism gltf.rematerialize).
+
+name = "gltf-boombox-toon"
+style = "toon"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "boombox"
+model = "models/BoomBox.glb"
+position = [0.0, 0.5, 0.0]
+scale = [50.0, 50.0, 50.0]  # file units are tiny (POSITION spans 0.02); 50x -> ~1 unit wide
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 5.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 2.0, 5.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 0.5, 0.0]

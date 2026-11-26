@@ -1,0 +1,63 @@
+# particles-soft-off — control for scenes/particles-soft.toml:
+# identical except soft_distance is removed, so the disc billboards
+# cut into the ground and the wall along hard lines (and the camera
+# gets no depth prepass).
+
+name = "particles-soft-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0]
+position = [0.0, 0.0, 0.0]
+color = [70, 90, 70]
+
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [0.3, 2.0, 4.0]
+position = [0.6, 1.0, -0.5]
+color = [150, 80, 60]
+
+[[entity]]
+name = "puffs"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [1.4]
+color = [235, 235, 240]
+seed = 11
+[entity.emitter]
+rate = 10
+prewarm_frames = 48
+shape = "box"
+shape_size = [3.0, 0.2, 2.0]
+direction = [0.0, 1.0, 0.0]
+spread = 20.0
+speed = [0.15, 0.3]
+lifetime = [3.0, 4.0]
+alpha_over_life = [[0.0, 0.0], [0.15, 0.8], [0.8, 0.8], [1.0, 0.0]]
+blend = "alpha"
+sprite = "disc"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-1.0, 1.6, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

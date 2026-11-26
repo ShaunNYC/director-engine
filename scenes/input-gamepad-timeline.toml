@@ -1,0 +1,98 @@
+# input-gamepad-timeline — loop 13 (wave) pin for
+# input.gamepad-timeline. A 12-frame scene driven entirely by
+# TOML-simulated gamepad input (no hardware): LeftStickX drives the
+# player +x (move_x_axis names "gamepad:LeftStickX" directly — no
+# fake declaration in [input] axes), South jumps at tick 2, and two
+# behaviours exercise the new gamepad condition variants
+# (gamepad_button press, gamepad_axis non-zero). Frame 8 is pinned:
+# jump near its peak (parabola apex, y ≈ 1.5) with the player
+# partway +x (≈ 0.8). Live gamepad stays implemented-NOT-verified
+# (no hardware on this VM); only this TOML-simulated path is
+# pinned.
+#
+# Hash-pinned via `director run --headless` (run-headless).
+
+name = "input-gamepad-timeline"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+[state]
+values = { stick = 0.0 }
+
+[input]
+player = "player"
+move_x_axis = "gamepad:LeftStickX"
+move_speed = 6.0
+jump_button = "South"
+
+# Stick right from tick 1 (held until tick 10).
+[[input.event]]
+tick = 1
+gamepad_axis = "LeftStickX"
+value = 1.0
+
+# South press at tick 2: jump (parabola, apex tick 8).
+[[input.event]]
+tick = 2
+gamepad_button = "South"
+action = "press"
+
+# Stick released at tick 10.
+[[input.event]]
+tick = 10
+gamepad_axis = "LeftStickX"
+value = 0.0
+
+[[behaviour]]
+name = "pad-jumped"
+condition = { type = "input_event", gamepad_button = "South", action = "press" }
+action = [{ type = "emit_event", event = "pad-jumped" }]
+
+[[behaviour]]
+name = "stick-active"
+condition = { type = "input_event", gamepad_axis = "gamepad:LeftStickX" }
+action = [{ type = "set_state", state = "stick", value = 1.0 }]

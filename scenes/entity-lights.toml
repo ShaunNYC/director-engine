@@ -1,0 +1,149 @@
+# entity-lights — WP-H2 (mechanisms.toml `light.entity-attached`).
+# Lights carried by geometry, `[entity.light]`:
+#   * 30 candles scattered on a mirror floor (`placement = "scatter"`,
+#     seed 21), each carrying a warm point light at its wick
+#     (`offset = [0, 0.16, 0]`); a second row with the same position,
+#     count, scatter_size and seed puts an unlit flame on every wick;
+#   * a lantern on a translation track carries a point light: the light
+#     moves with it every frame (no lag: Bevy's transform propagation
+#     composes the lantern's transform with the offset in the frame);
+#   * a searchlight head on a rotation track carries a spot light whose
+#     axis is in the head's local frame, so the beam turns with it;
+#   * the floor is a planar reflector: candles, flames and the light
+#     they cast appear in the mirror.
+# Control: entity-lights-off.toml (the same scene without the
+# [entity.light] tables).
+
+name = "entity-lights"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[post]
+tonemapping = "agx"
+bloom = true
+
+[[light]]
+kind = "directional"
+direction = [0.2, -1.0, -0.4]
+intensity = 80.0
+color = [120, 140, 255]
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [14.0, 14.0]
+position = [0.0, 0.0, 0.0]
+color = [18, 18, 22]
+[entity.material]
+roughness = 0.2
+[entity.reflector]
+strength = 0.6
+
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [14.0, 5.0, 0.3]
+position = [0.0, 2.5, -4.0]
+color = [150, 140, 130]
+
+[[entity]]
+name = "candle"
+shape = "cylinder"
+size = [0.05, 0.24]
+position = [0.0, 0.12, -0.5]
+color = [235, 225, 200]
+count = 30
+placement = "scatter"
+scatter_size = [7.0, 0.0, 4.0]
+seed = 21
+[entity.light]
+kind = "point"
+offset = [0.0, 0.16, 0.0]
+intensity = 4500.0
+color = [255, 170, 80]
+range = 3.0
+radius = 0.01
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.025]
+position = [0.0, 0.27, -0.5]
+scale = [1.0, 1.8, 1.0]
+color = [255, 190, 110]
+count = 30
+placement = "scatter"
+scatter_size = [7.0, 0.0, 4.0]
+seed = 21
+[entity.material]
+unlit = true
+
+[[entity]]
+name = "lantern"
+shape = "sphere"
+size = [0.08]
+position = [-3.0, 1.2, 1.0]
+color = [255, 240, 200]
+[entity.material]
+unlit = true
+[entity.light]
+kind = "point"
+intensity = 40000.0
+color = [255, 230, 180]
+range = 8.0
+
+[[entity]]
+name = "searchlight"
+shape = "cube"
+size = [0.2, 0.2, 0.4]
+position = [2.5, 2.4, -3.0]
+color = [60, 60, 70]
+[entity.light]
+kind = "spot"
+offset = [0.0, 0.0, 0.25]
+direction = [0.0, -0.6, 1.0]
+intensity = 1500000.0
+outer_angle = 14.0
+inner_angle = 8.0
+range = 12.0
+color = [210, 225, 255]
+
+[[track]]
+name = "lantern_path"
+kind = "translation"
+target = "lantern"
+[[track.keyframes]]
+frame = 0
+value = [-3.0, 1.2, 1.0]
+[[track.keyframes]]
+frame = 23
+value = [3.0, 0.6, 0.0]
+
+[[track]]
+name = "searchlight_turn"
+kind = "rotation_euler"
+target = "searchlight"
+[[track.keyframes]]
+frame = 0
+value = [0.0, -0.7, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 0.7, 0.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.6, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, -1.0]

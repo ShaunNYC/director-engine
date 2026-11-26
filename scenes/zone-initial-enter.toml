@@ -1,0 +1,91 @@
+# zone-initial-enter — loop 14: hero spawns INSIDE the goal zone.
+# Asserts: tick 0 records inside=true in both traces with NO enter
+# event and NO behaviour fired; tick 1 fires `enter:goal` on BOTH
+# zone systems (behaviour sets score=1.0, state machine idle->inside).
+name = "zone-initial-enter"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+seed = 7
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+# Static camera.
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 7.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 2.0, 7.0]
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 0.5, 0.0]
+[input]
+player = "hero"
+[state.values]
+score = 0.0
+[[zone]]
+name = "goal"
+entity = "hero"
+center = [0.0, 0.5, 0.0]
+size = [1.0, 1.0, 1.0]
+[gameplay]
+[[gameplay.trigger]]
+name = "goal"
+shape = "aabb"
+center = [0.0, 0.5, 0.0]
+size = [1.0, 1.0, 1.0]
+target = "hero"
+[[gameplay.state-machine]]
+entity = "hero"
+initial = "idle"
+[[gameplay.state-machine.transition]]
+on = "enter:goal"
+from = "idle"
+to = "inside"
+[[gameplay.state-machine.transition]]
+on = "exit:goal"
+from = "inside"
+to = "idle"
+[[behaviour]]
+name = "score-on-goal"
+condition = { type = "zone", zone = "goal", on = "enter" }
+action = [ { type = "set_state", state = "score", value = 1.0 } ]
+[hud]
+enabled = true
+[[hud.text]]
+id = "state"
+template = "STATE {state:hero}  TICK {tick}"
+position = [16.0, 16.0]
+font_size = 24.0
+color = [255, 255, 255]
+[[hud.button]]
+id = "start"
+label = "START"
+position = [16.0, 84.0]
+size = [120.0, 40.0]

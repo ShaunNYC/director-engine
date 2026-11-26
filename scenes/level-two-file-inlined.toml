@@ -1,0 +1,92 @@
+# level-two-file-inlined — loop 12 (§9) level-loading pin.
+# The inlined equivalent of `level-two-file.toml`: the same scene
+# with the room entities written inline instead of [[include]]d.
+# The two files must render byte-identical frames (the
+# include == inlined gate, `assets.level-loading`).
+
+name = "level-two-file-inlined"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[template]]
+name = "marker"
+shape = "sphere"
+size = [0.25]
+color = [255, 200, 0]
+
+[[entity]]
+name = "flag"
+template = "marker"
+position = [0.0, 1.5, -1.5]
+
+[[entity]]
+name = "crate"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.0, 0.5, 0.0]
+color = [200, 120, 60]
+
+[[entity]]
+name = "pillar"
+shape = "cube"
+size = [0.5, 2.0, 0.5]
+position = [-2.0, 1.0, 0.0]
+color = [120, 120, 140]
+
+# Cube translation: left -> right over the 6 frames.
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 5
+value = [2.5, 0.5, 0.0]
+easing = "linear"
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 5
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 0.5, 0.0]

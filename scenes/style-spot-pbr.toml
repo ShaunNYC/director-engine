@@ -1,0 +1,75 @@
+# style-spot-pbr — the pbr twin of style-toon-spot / style-flat-spot (WP9).
+# One spot (20 / 28 degree inner / outer cone) sweeps left to right over
+# a grey floor, a cube and a sphere; there is no other light. The spot
+# switches the toon shader onto the general light loop (Bevy's
+# clustered lights): the cone footprint is quantised into the cel
+# bands (lit inside the inner cone, mid in the falloff, shadow band
+# outside), and the cube casts the spot's own shadow map.
+# Twin: scenes/style-spot-pbr.toml (same set, style pbr). The flat
+# version is scenes/style-flat-spot.toml.
+# Registry: light.spot.
+
+name = "style-spot-pbr"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+name = "spot"
+kind = "spot"
+position = [0.0, 5.0, 0.5]
+direction = [-0.25, -1.0, -0.1]
+intensity = 1200000.0
+range = 20.0
+inner_angle = 20.0
+outer_angle = 28.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-1.0, 0.6, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [210, 120, 90]
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.7]
+position = [1.1, 0.7, 0.3]
+color = [120, 160, 210]
+
+[[track]]
+name = "sweep"
+kind = "param"
+target = "light.spot.direction"
+[[track.keyframes]]
+frame = 0
+value = [-0.25, -1.0, -0.1]
+[[track.keyframes]]
+frame = 11
+value = [0.25, -1.0, -0.1]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 4.2, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]

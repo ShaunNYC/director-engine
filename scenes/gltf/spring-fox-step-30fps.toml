@@ -1,0 +1,95 @@
+# spring-fox-step-30fps — spring-fox-step at 30 fps (same step time, 1/3 s; same
+# seconds). The chain is sub-stepped at 1/240 s at every rate, so frame
+# 15 here (0.5 s) shows the pose of spring-fox-step's frame 12.
+# The Fox stands still: its clip is frozen at time 0 by a clip time track. A bone track turns its hip node (yaw, local Y)
+# "b_Hip_01" by 40 degrees in one frame (frame 9 -> 10, at 1/3 s). The
+# tail chain "b_Tail01_012" (root) -> "b_Tail02_013" -> "b_Tail03_014"
+# (tip) hangs from the hip and is a [[spring]]: it keeps pointing the
+# old way for a few frames, swings past the new rest direction and
+# settles, damped. Before frame 10 the chain is at rest in the animated
+# pose, so frames 0-9 equal the scene without the spring.
+# State is a pure function of the frame index: --frame-range, --stride
+# and --preview re-simulate the skipped frames first (tests/spring_shard.rs).
+
+name = "spring-fox-step-30fps"
+style = "pbr"
+duration_frames = 60
+fps = 30
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+bone_mode = "add"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 205]
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+stiffness = 1.5
+damping = 0.25
+
+[[animation]]
+target = "fox"
+clip = "Survey"
+
+[[track]]
+name = "freeze"
+kind = "param"
+target = "entity.fox.clip.Survey.time"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 59
+value = 0.0
+
+[[track]]
+name = "hip_turn"
+kind = "param"
+target = "entity.fox.bone.b_Hip_01.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 9
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 10
+value = [0.0, 40.0, 0.0]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.2, 2.4, -1.5]
+[[track.keyframes]]
+frame = 59
+value = [0.2, 2.4, -1.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.2, -0.1]
+[[track.keyframes]]
+frame = 59
+value = [0.0, 0.2, -0.1]

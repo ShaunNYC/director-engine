@@ -1,0 +1,66 @@
+# gltf-attach-override — WP-K K3. The fox carries a base_color
+# override; a second model (Box.glb) is attached to the fox's right
+# hand with `parent = "fox/b_RightHand_08"`, so it is a descendant of
+# the fox in the hierarchy. The fox's override must reach only the
+# fox's own materials: before WP-K the override walk descended into
+# the attached model and recoloured the box too ("2 model mesh(es)").
+# Gate: tests/gltf_attach_override.rs.
+
+name = "gltf-attach-override"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+[entity.material]
+base_color = [60, 200, 90]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "crate"
+model = "models/Box.glb"
+position = [0.0, 8.0, 0.0]
+scale = [10.0, 10.0, 10.0]
+parent = "fox/b_RightHand_08"
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.8, 1.0, -1.8]
+[[track.keyframes]]
+frame = 11
+value = [1.8, 1.0, -1.8]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.4, 0.0]

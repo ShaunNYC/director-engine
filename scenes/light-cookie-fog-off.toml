@@ -1,0 +1,59 @@
+# light-cookie-fog-off — control for scenes/light-cookie-fog.toml: same lights
+# and fog, no cookies: one solid spot cone and one solid directional shaft,
+# and an unpatterned floor.
+# Registry: light.cookie-fog.
+
+name = "light-cookie-fog-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[volumetrics]
+density = 0.35
+absorption = 0.1
+scattering = 0.4
+ambient_intensity = 0.0
+step_count = 96
+center = [0.0, 3.0, 0.0]
+size = [10.0, 6.0, 10.0]
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.5, 0.0]
+direction = [0.0, -1.0, 0.0]
+intensity = 250000.0
+range = 20.0
+inner_angle = 0.0
+outer_angle = 28.0
+volumetric = true
+
+[[light]]
+kind = "directional"
+direction = [0.4, -0.8, -0.45]
+intensity = 10000.0
+shadows = true
+volumetric = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [5.5, 2.6, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 0.0]

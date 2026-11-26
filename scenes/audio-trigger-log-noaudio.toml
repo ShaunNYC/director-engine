@@ -1,0 +1,77 @@
+# audio-trigger-log-noaudio — the no-audio twin of
+# scenes/audio-trigger-log.toml: byte-identical except the
+# [audio] table is absent. check_audio renders both and
+# requires identical frame hashes (audio must not change
+# pixels).
+
+name = "audio-trigger-log"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "bell"
+shape = "sphere"
+size = [0.6]
+position = [-2.0, 1.0, 0.0]
+color = [255, 200, 60]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Bell translation: left -> right over the 12 frames.
+[[track]]
+name = "bell_translation"
+kind = "translation"
+target = "bell"
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 1.0, 0.0]
+easing = "linear"
+[[track.keyframes]]
+frame = 11
+value = [2.0, 1.0, 0.0]
+easing = "linear"
+
+# Camera A (front): orbits left -> right on the front side.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 11
+value = [6.0, 3.0, 6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+

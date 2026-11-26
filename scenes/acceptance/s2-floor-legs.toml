@@ -1,0 +1,159 @@
+# Phase 2 acceptance study, shot 2: floor-level tracking shot of the
+# knight's legs (reference ~0:18). Reference: camera a hand's width
+# above a black mirror floor, armoured legs stride across frame, the
+# floor reflects them sharply, candles and warm wood blur into bokeh
+# behind, warm amber grade. Camera tracks with the walk.
+name = "s2-floor-legs"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 268
+
+# The moon comes first: with an [environment] preset the first
+# [[light]] is the preset's sun (colour from the preset, night = cool).
+# The preset is used for its distance haze; the ambient base level is
+# the static [lighting] ambient_color / ambient_brightness (round 2).
+[[light]]
+name = "moon"
+kind = "directional"
+direction = [0.75, -0.55, -0.3]
+intensity = 9000.0
+shadows = true
+volumetric = true
+contact_shadows = true
+
+[environment]
+preset = "night"
+
+[[include]]
+path = "cathedral.toml"
+
+[[include]]
+path = "knight.toml"
+
+# The knight fragment sets bone_mode = "add" (needed by the head-turn
+# track of shot 3), and an inert bone_mode is a hard error, so this
+# shot carries a small additive torso lean.
+[[track]]
+name = "torso_lean"
+kind = "param"
+target = "entity.knight.bone.torso_joint_3.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 4.0]
+
+[[animation]]
+target = "knight"
+clip = "#0"
+
+[[track]]
+name = "knight_face_x"
+kind = "rotation_euler"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.14159, 0.0]
+
+[[track]]
+name = "knight_walk"
+kind = "translation"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [-8.6, 0.0, -14.0]
+[[track.keyframes]]
+frame = 23
+value = [-8.6, 0.0, -15.1]
+
+[[camera]]
+ev100 = 6.0
+fov = 0.6
+near = 0.03
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-10.4, 0.12, -14.0]
+[[track.keyframes]]
+frame = 23
+value = [-10.4, 0.12, -15.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-8.6, 0.3, -14.1]
+[[track.keyframes]]
+frame = 23
+value = [-8.6, 0.3, -15.1]
+
+# Warm key from the camera side, low (the candle-lit side in the reference).
+[[light]]
+name = "candle_key"
+kind = "rect"
+position = [-10.0, 0.7, -13.0]
+direction = [0.75, -0.1, -0.65]
+width = 1.0
+height = 0.6
+intensity = 20000.0
+color = [255, 175, 100]
+range = 6.0
+
+[lighting]
+max_shadowed_point_lights = 2
+ambient_color = [190, 165, 130]
+ambient_brightness = 30.0
+
+[shadows]
+contact = true
+contact_steps = 16
+contact_thickness = 0.05
+contact_length = 0.2
+
+[volumetrics]
+density = 0.02
+absorption = 0.05
+scattering = 0.4
+light_intensity = 2.0
+color = [200, 180, 150]
+ambient_color = [120, 100, 80]
+ambient_intensity = 0.2
+step_count = 32
+jitter = 1.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]
+
+[dof]
+mode = "bokeh"
+focal_distance = 1.8
+aperture_f_stops = 0.5
+max_circle_of_confusion_diameter = 40.0
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.3
+vignette_strength = 0.4
+film_grain_strength = 0.04
+film_grain_seed = 7
+vignette_radius = 0.9
+vignette_smoothness = 3.0
+vignette_roundness = 1.6
+
+[color-grading]
+temperature = 0.03
+post_saturation = 0.85
+[color-grading.shadows]
+contrast = 1.1
+
+# After package J (round 2): per-channel grade after the tonemapper,
+# measured against the reference frame: a warm brown lift (the
+# reference's shadows here are warm, not cool), a warm gain.
+[color-grading.channels]
+lift = [0.035, 0.02, 0.005]
+gain = [1.06, 1.0, 0.88]

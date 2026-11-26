@@ -1,0 +1,89 @@
+# reflections-ssr — SSR example scene (loop 10, wave 2, mechanisms.toml
+# `reflections.ssr`). PBR + `[reflections] ssr = true` (Bevy defaults
+# for every knob).
+#
+# A polished metal floor (roughness 0.15, metalness 1.0, light grey)
+# with a bright red sphere above it: with no environment map a pure
+# metal has no diffuse term, so the floor is nearly black except for
+# what SSR reflects into it — the red sphere's reflection reads
+# directly on the floor at grazing angles, and the white metal
+# sphere's surface picks up the red sphere too.
+#
+# Roughness 0.15 is deliberate, not maximal polish: Bevy's SSR fades
+# in over perceptual roughness 0.08..0.12, so a 0.05 floor would sit
+# BELOW the fade-in range and get no SSR at all (found the hard way:
+# the first version of this scene showed a 0.64% diff that was only
+# deferred/MSAA edge pixels, no reflection).
+#
+# NO [environment] preset, on purpose: with a preset, the preset sun
+# REPLACES the first point light's position (docs/mechanisms.md §3.3
+# "Preset sun") — a front light authored to light the ball's
+# camera-facing side would silently move to the sun's position behind
+# the scene, and the ball's visible side would stay ambient-dark.
+# Without a preset the authored point light stays where it is. The
+# light is bright (100000 cd) because Bevy point lights fall off as
+# 1/d^2 and the ball sits ~7 units away; at 2000 cd the ball read
+# (56, 13, 13) — ambient-only dark. No camera tracks: the default
+# pose (-2.5, 4.5, 9.0) looking at the origin.
+#
+# The same scene without `[reflections]`
+# (scenes/reflections-ssr-off.toml) is the control: floor black, metal
+# sphere dark.
+
+name = "reflections-ssr"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [-2.0, 6.0, 6.0]
+intensity = 100000.0
+
+[reflections]
+ssr = true
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "red-ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.2, 0.0]
+color = [255, 40, 40]
+
+[entity.material]
+roughness = 0.3
+metalness = 0.0
+
+[[entity]]
+name = "metal-ball"
+shape = "sphere"
+size = [1.0]
+position = [2.2, 1.0, 0.5]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "white-block"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-2.2, 0.6, -1.0]
+color = [240, 240, 240]
+
+[entity.material]
+roughness = 0.6
+metalness = 0.0

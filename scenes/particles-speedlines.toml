@@ -1,0 +1,52 @@
+# particles-speedlines — speed lines example scene (loop 15,
+# mechanisms.toml `particles.speedlines`). Toon + the "day"
+# environment preset + one speedlines emitter (120 particles,
+# 12 m travel extent along local X, 2 m vertical cross-section,
+# 3 m depth) over a dark ground disc, with a static hero cube.
+# Streaks are visible (white streaks on a dark ground), moving
+# along the travel axis (yaw 90 aims local +X at world -Z), in
+# steady state from frame 0 (motion wraps into the extent).
+# `stretch` is OMITTED on the emitter: the pin proves the 12.0
+# default. 13 frames, pinned frame 12. The same scene without
+# the emitter (scenes/particles-speedlines-off.toml) is the
+# control. No [[light]] section: the preset synthesises its own
+# sun light. No camera tracks: the default pose (-2.5, 4.5, 9.0)
+# looking at the origin.
+
+name = "particles-speedlines"
+style = "toon"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "speedlines"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+rotation = [0.0, 90.0, 0.0]
+seed = 7
+area = [12.0, 3.0]
+size = [0.05]
+
+[entity.particles]
+effect = "speedlines"
+particles = 120
+height = 2.0
+speed = 1.0
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [30, 30, 40]

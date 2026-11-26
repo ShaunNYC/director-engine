@@ -1,0 +1,74 @@
+# reflector-roughness-blur — WP-I4: the reflection blur follows the
+# surface's own roughness. The floor's roughness comes from a voronoi
+# pattern (cells 0.05 .. 0.9 rough, gaps 1.0); `blur_from_roughness =
+# true` scales `blur` per pixel by it, so smooth cells mirror sharply
+# and rough ones blur (puddles on a rough floor), here with a vertical
+# stretch of 6. Control: reflector-roughness-blur-off.toml (the flag
+# removed: one blur everywhere). Registry: reflections.planar-blur.
+
+name = "reflector-roughness-blur"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.2, 6.0]
+look_at = [0.0, 0.6, -2.0]
+ev100 = 4.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 40.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [16.0, 16.0]
+position = [0.0, 0.0, -2.0]
+color = [12, 12, 14]
+[entity.material]
+roughness = 1.0
+[entity.material.pattern]
+kind = "voronoi"
+cells = [6, 6]
+seed = 3
+gap_width = 0.06
+roughness = 0.45
+roughness_variation = 0.45
+gap_roughness = 1.0
+resolution = 256
+[entity.material.maps.roughness]
+pattern = "roughness"
+uv_scale = [2.0, 2.0]
+[entity.reflector]
+strength = 0.9
+fresnel = 0.3
+blur = 0.02
+blur_stretch = 6.0
+blur_from_roughness = true
+
+[[entity]]
+name = "back"
+shape = "cube"
+size = [16.0, 4.0, 0.4]
+position = [0.0, 2.0, -9.0]
+color = [40, 42, 50]
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.05]
+count = 7
+placement = "line"
+step = [1.2, 0.0, -0.9]
+position = [-3.6, 0.5, 0.5]
+color = [40, 30, 20]
+[entity.material]
+emissive = [60.0, 30.0, 8.0]
+[entity.light]
+kind = "point"
+intensity = 120.0
+color = [255, 170, 90]
+range = 6.0

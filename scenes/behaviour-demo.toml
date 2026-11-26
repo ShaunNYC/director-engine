@@ -1,0 +1,169 @@
+# behaviour-demo — loop 12 (Team 1) behaviours pin.
+# A 12-frame scene exercising the whole behaviour vocabulary in one
+# run (hash-pinned via `director run --headless`; the state trace is
+# the determinism evidence, `gameplay-script.behaviour`):
+# - the player walks +x from tick 2 (0.1 m/tick) and jumps at tick 2;
+# - it ENTERS the goal zone at tick 3 (x = 0.2; the zone AABB spans
+#   y 0..2 so the jump never lifts the player out of it);
+# - `score-on-goal` fires on the enter, then `light-on-score` fires
+#   on the SAME tick (file order: the state is already 1 when the
+#   second behaviour evaluates — that ordering is part of the pin);
+# - `wobble-at-five` draws the seeded random value at tick 5
+#   (seed = 7 — the manifest records it; without a seed this action
+#   is a parse-time error);
+# - `beep-every-four` fires at ticks 4 and 8;
+# - `beacon-at-eight` spawns a sphere at tick 8 (first renders tick 8);
+# - `jump-jingle` fires on the Space press at tick 2.
+# Tick 0 is the setup tick: no behaviour evaluates there.
+
+name = "behaviour-demo"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+seed = 7
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+# Flat key-light intensity — `light-on-score` overrides it to 1500
+# from tick 3 on (the override is visible from the NEXT tick's
+# apply_timeline, so the brightening first renders on tick 4).
+[[track]]
+name = "key_light_intensity"
+kind = "scalar"
+target = "key_light"
+[[track.keyframes]]
+frame = 0
+value = 600.0
+[[track.keyframes]]
+frame = 11
+value = 600.0
+
+[input]
+player = "player"
+axes = ["move_x", "move_z"]
+move_x_axis = "move_x"
+move_z_axis = "move_z"
+move_speed = 6.0
+jump_height = 1.0
+jump_ticks = 12
+
+[[input.event]]
+tick = 2
+key = "Space"
+action = "press"
+
+[[input.event]]
+tick = 2
+axis = "move_x"
+value = 1.0
+
+[[input.event]]
+tick = 9
+axis = "move_x"
+value = 0.0
+
+[state.values]
+score = 0.0
+wobble = 0.0
+
+# Goal zone: AABB centred on [0.35, 1.0, 0.0], 0.3 wide in x/z and
+# 2.0 tall in y (spans the jump). Enter at tick 3 (x = 0.2).
+[[zone]]
+name = "goal"
+entity = "player"
+center = [0.35, 1.0, 0.0]
+size = [0.3, 2.0, 0.3]
+
+# Spawnable shape template (shape templates only — a kit/model/
+# particle/heightmap template cannot be spawned at runtime).
+[[template]]
+name = "beacon"
+shape = "sphere"
+size = [0.3]
+color = [255, 200, 0]
+
+[[behaviour]]
+name = "score-on-goal"
+condition = { type = "zone", zone = "goal", on = "enter" }
+action = [
+  { type = "set_state", state = "score", value = 1.0 },
+  { type = "fire_audio", clip = "goal", volume = 0.9 },
+  { type = "emit_event", event = "goal_reached" },
+]
+
+[[behaviour]]
+name = "light-on-score"
+condition = { type = "state_value", state = "score", op = ">=", value = 1.0 }
+action = [
+  { type = "set_track_value", track = "key_light_intensity", value = 1500.0 },
+]
+
+[[behaviour]]
+name = "wobble-at-five"
+condition = { type = "timer", at = 5 }
+action = [
+  { type = "set_state_random", state = "wobble", min = 0.0, max = 1.0 },
+]
+
+[[behaviour]]
+name = "beep-every-four"
+condition = { type = "timer", every = 4 }
+action = [
+  { type = "fire_audio", clip = "beep", volume = 0.5 },
+]
+
+[[behaviour]]
+name = "beacon-at-eight"
+condition = { type = "timer", at = 8 }
+action = [
+  { type = "spawn", template = "beacon", name = "beacon-1", position = [2.0, 0.8, 0.0] },
+]
+
+[[behaviour]]
+name = "jump-jingle"
+condition = { type = "input_event", key = "Space", action = "press" }
+action = [
+  { type = "fire_audio", clip = "jump", volume = 0.8 },
+  { type = "emit_event", event = "jumped" },
+]

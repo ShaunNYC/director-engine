@@ -1,0 +1,122 @@
+# audio-trigger-log — loop 12 audio example scene (Team 4).
+# A bell slides left-to-right while the camera orbits; four audio
+# triggers fire across the 12 frames. The trigger log
+# (audio-triggers.json) is the pinnable piece — the frames must be
+# pixel-identical to the no-audio twin (scenes/audio-trigger-log-noaudio.toml):
+# the [audio] table changes no pixels.
+#
+# Triggers:
+#   tick 0: drone (loop, non-spatial) — the loop starts at tick 0.
+#   tick 2: chime at a FIXED position [3, 1, 0] — pan is computed
+#           from the source/listener geometry at tick 2.
+#   tick 6: chime following the BELL entity — pan/distance come from
+#           the bell's timeline-sampled position at tick 6.
+#   tick 9: chime with a DECLARED pan (-0.5) and volume override
+#           (0.6) — non-spatial, the log records the declaration.
+
+name = "audio-trigger-log"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "bell"
+shape = "sphere"
+size = [0.6]
+position = [-2.0, 1.0, 0.0]
+color = [255, 200, 60]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Bell translation: left -> right over the 12 frames.
+[[track]]
+name = "bell_translation"
+kind = "translation"
+target = "bell"
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 1.0, 0.0]
+easing = "linear"
+[[track.keyframes]]
+frame = 11
+value = [2.0, 1.0, 0.0]
+easing = "linear"
+
+# Camera A (front): orbits left -> right on the front side.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 11
+value = [6.0, 3.0, 6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+[audio]
+global_volume = 0.9
+listener_gap = 4.0
+
+[[audio.clip]]
+name = "chime"
+file = "audio/chime.wav"
+mode = "once"
+volume = 0.8
+
+[[audio.clip]]
+name = "drone"
+file = "audio/drone.ogg"
+mode = "loop"
+volume = 0.5
+
+[[audio.trigger]]
+clip = "drone"
+tick = 0
+
+[[audio.trigger]]
+clip = "chime"
+tick = 2
+at = [3.0, 1.0, 0.0]
+
+[[audio.trigger]]
+clip = "chime"
+tick = 6
+entity = "bell"
+
+[[audio.trigger]]
+clip = "chime"
+tick = 9
+volume = 0.6
+pan = -0.5

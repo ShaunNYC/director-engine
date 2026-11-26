@@ -1,0 +1,20 @@
+# spring-branch-neg — negative (WP-J1): the chain root has several child nodes (b_Hip_01: spine, tail, legs); list the joints explicitly.
+
+name = "spring-branch-neg"
+style = "pbr"
+duration_frames = 4
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[spring]]
+model = "fox"
+chain = "b_Hip_01"

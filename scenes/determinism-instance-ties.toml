@@ -1,0 +1,45 @@
+# determinism-instance-ties — WP-K K1 repeat-run gate. 256 coplanar,
+# overlapping striped tiles drawn as one multi-draw batch set: their
+# draw order decides which tile wins each equal-depth pixel. On the
+# GPU instance path the order comes from atomic adds, which lavapipe
+# runs on several threads, so without the key a repeat render differs
+# in most runs (WP-K: 8 runs, 5 distinct hashes). With
+# `[output] stable_instance_order = true` the instance data is built
+# on the CPU in a fixed order and every run gives the same bytes.
+# Gate: tests/repeat_identity.rs.
+
+name = "determinism-instance-ties"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "directional"
+direction = [0.2, -0.8, -0.6]
+intensity = 3000.0
+
+[[entity]]
+name = "tiles"
+shape = "plane"
+size = [1.6, 1.6]
+position = [-1.28, 0.0, -0.64]
+color = [255, 255, 255]
+count = 256
+placement = "line"
+step = [0.01, 0.0, 0.005]
+
+[entity.material.pattern]
+kind = "stripes"
+cells = [9, 1]
+gap_width = 0.45
+
+[entity.material.maps.base_color]
+pattern = "color"
+
+[[camera]]
+position = [0.0, 3.0, 2.0]
+look_at = [0.0, 0.0, 0.0]
+
+[output]
+stable_instance_order = true

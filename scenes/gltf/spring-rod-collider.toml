@@ -1,0 +1,97 @@
+# spring-rod-collider — WP-J1: a spring on RiggedSimple (a skinned
+# cylinder, nodes "Bone" -> "Bone.001"), with a sphere
+# collider. The chain is the explicit list ["Bone", "Bone.001"]: "Bone"
+# is simulated (the whole rod pivots at its base), "Bone.001" is the
+# tip. The model also plays its own clip (clip 0 bends "Bone.001"),
+# which the chain follows. A translation track shakes the base, a gusty
+# wind pushes the top toward +X, and the collider (a sphere on the
+# model's "Armature" node, drawn by an attached white sphere of the
+# same size) stops it: the rod's tail never enters the sphere
+# (radius 0.2 m plus the joint's hit radius 0.03 m).
+
+name = "spring-rod-collider"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [3.0]
+position = [0.0, 0.0, 0.0]
+color = [90, 90, 100]
+
+[[entity]]
+name = "rod"
+model = "models/RiggedSimple.glb"
+position = [0.0, 1.05, 0.0]
+scale = [0.25, 0.25, 0.25]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 2.2, -0.2]
+color = [235, 235, 235]
+parent = "rod/Armature"
+
+[[spring]]
+model = "rod"
+chain = ["Bone", "Bone.001"]
+stiffness = 3.0
+damping = 0.3
+radius = 0.03
+colliders = [{ node = "Armature", offset = [0.0, 2.2, -0.2], radius = 0.2 }]
+wind = [3.0, 0.0, 0.0]
+wind_turbulence = 0.5
+wind_frequency = 1.0
+
+[[track]]
+name = "shake"
+kind = "translation"
+target = "rod"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.05, 0.0]
+[[track.keyframes]]
+frame = 12
+value = [0.0, 1.05, 0.0]
+easing = "step"
+[[track.keyframes]]
+frame = 13
+value = [-0.3, 1.05, 0.0]
+[[track.keyframes]]
+frame = 30
+value = [-0.3, 1.05, 0.0]
+easing = "step"
+[[track.keyframes]]
+frame = 31
+value = [0.0, 1.05, 0.0]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 4.6]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.2, 4.6]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, 0.0]

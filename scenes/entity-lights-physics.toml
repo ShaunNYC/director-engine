@@ -1,0 +1,55 @@
+# entity-lights-physics — WP-H2 with physics: a ring of 6 dynamic glow
+# balls (`placement = "ring"`) falls onto a static ground; each ball
+# carries its own point light (`[entity.light]`, a child of the body),
+# so the lights fall and bounce with the simulated bodies. The light
+# child has no collider, so it does not change the body.
+name = "entity-lights-physics"
+style = "pbr"
+duration_frames = 24
+width = 480
+height = 270
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+
+[[camera]]
+position = [0.0, 3.5, 6.0]
+look_at = [0.0, 0.5, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.4, -1.0, -0.3]
+intensity = 200.0
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [10.0, 1.0, 10.0]
+position = [0.0, -0.5, 0.0]
+color = [190, 190, 190]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "glow"
+shape = "sphere"
+size = [0.2]
+position = [0.0, 2.0, 0.0]
+color = [255, 180, 90]
+count = 6
+placement = "ring"
+ring_radius = 1.8
+[entity.material]
+unlit = true
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+[entity.light]
+kind = "point"
+intensity = 15000.0
+color = [255, 170, 80]
+range = 5.0

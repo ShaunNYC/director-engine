@@ -1,0 +1,98 @@
+# geometry-shapes: the four round primitives (Bevy's mesh builders).
+# cylinder [radius, height], cone [radius, height], capsule
+# [radius, length], torus [major_radius, minor_radius]; segment counts
+# in [entity.geometry]. The cylinder carries an image texture (UVs),
+# the capsule a noise normal map (tangents), and the torus turns.
+name = "geometry-shapes"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.6, -0.7, -0.4]
+intensity = 4000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [-3.0, 3.0, 4.0]
+intensity = 300.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 6.0]
+position = [0.0, 0.0, 0.0]
+color = [170, 160, 150]
+
+[[entity]]
+name = "cylinder"
+shape = "cylinder"
+size = [0.5, 1.2]
+position = [-2.4, 0.6, 0.0]
+color = [255, 255, 255]
+[entity.geometry]
+segments = 32
+rings = 2
+[entity.material.maps.base_color]
+path = "../assets/textures/test-tiles.png"
+
+[[entity]]
+name = "cone"
+shape = "cone"
+size = [0.6, 1.4]
+position = [-0.8, 0.7, 0.0]
+color = [220, 120, 60]
+[entity.geometry]
+segments = 24
+
+[[entity]]
+name = "capsule"
+shape = "capsule"
+size = [0.35, 0.8]
+position = [0.8, 0.75, 0.0]
+color = [90, 150, 220]
+[entity.material]
+noise_seed = 7
+noise_scale = 6
+normal_strength = 2.0
+roughness = 0.4
+
+[[entity]]
+name = "torus"
+shape = "torus"
+size = [0.55, 0.18]
+position = [2.4, 0.75, 0.0]
+color = [120, 200, 120]
+rotation = [70.0, 0.0, 0.0]
+[entity.geometry]
+segments = 40
+rings = 20
+
+[[track]]
+kind = "rotation_euler"
+target = "torus"
+[[track.keyframes]]
+frame = 0
+value = [70.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [70.0, 0.0, 90.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.6, 5.2]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]

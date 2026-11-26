@@ -1,0 +1,21 @@
+# Negative (WP-E3): a shape hangs from a node Fox.glb does not have.
+# Must exit 1 listing the node names.
+name = "gltf-attach-unknown-bone-neg"
+style = "pbr"
+duration_frames = 4
+width = 160
+height = 90
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "hat"
+shape = "sphere"
+position = [0.0, 0.0, 0.0]
+size = [10.0]
+color = [255, 0, 0]
+parent = "fox/b_Hat_99"

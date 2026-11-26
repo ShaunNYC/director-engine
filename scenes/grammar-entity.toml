@@ -1,0 +1,50 @@
+# grammar-entity — registry example for scene.entity-shape (mechanisms.toml).
+# All four shapes in one scene, with the per-shape size rules and the
+# optional scale / rotation / outline fields exercised. Toon, so the
+# outline override is visible: the cube opts OUT (outline = false) while
+# the sphere keeps its default shell; the disc and plane never get one.
+# The plane is the ground ([8] = 8x8 square); the disc is a raised pad.
+# Rotation is in DEGREES here (entity field); track rotation is radians.
+# Pinned frame-0 raw hash lives in mechanisms.toml.
+
+name = "grammar-entity"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-1.5, 0.75, 0.0]
+color = [124, 144, 255]
+scale = [1.0, 1.5, 1.0]
+rotation = [0.0, 45.0, 0.0]
+outline = false
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [1.2, 0.6, 0.0]
+color = [255, 120, 90]
+
+[[entity]]
+name = "pad"
+shape = "disc"
+size = [1.2]
+position = [1.2, 0.02, 0.0]
+color = [220, 220, 220]
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

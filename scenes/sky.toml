@@ -1,0 +1,65 @@
+# sky — procedural sky example scene (loop 10, mechanisms.toml `sky.procedural`).
+# PBR + the "day" environment preset + `[sky]` with clouds and sun glow.
+# A pure sky shot: the camera is aimed UP at the sky (the default pose
+# looks down 26 degrees, so from it the dome reads only as its dark
+# below-horizon ground colour — the gradient, clouds and sun glow never
+# enter the frame). The camera sits low (-2.5, 1.0, 9.0) and looks up
+# toward the preset sun's azimuth at ~30 degrees elevation, so the frame
+# spans elevations ~7-52 degrees: horizon blue at the bottom, the zenith
+# blend at the top, fBm cloud puffs across it, and the sun glow in the
+# upper frame. The knobs are tuned so each element reads: clouds 0.35 at
+# scale 8 (the default scale 4 makes 90-degree blobs that cover the sky
+# at 0.6), sun glow 0.3 (0.6 clips the upper frame to white). The white
+# sphere and disc are below the frame (kept in the scene so the control
+# is identical minus `[sky]`); the dome is the whole picture. The same
+# scene without `[sky]` (scenes/sky-off.toml) is the control: the flat
+# preset clear colour. No [[light]] section: the preset synthesises
+# its own sun light.
+
+name = "sky"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[sky]
+clouds = 0.35
+cloud_scale = 8
+sun_glow = 0.3
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Camera aimed up at the sky: low position, look target up toward the
+# preset sun direction (sun at [5, 9, -4]). One keyframe each (the scene
+# is 1 frame); the look-at pairs with the position track by the
+# `<name>_target` convention.
+[[track]]
+name = "cam_sky"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 1.0, 9.0]
+
+[[track]]
+name = "cam_sky_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [10.5, 8.5, 8.1]

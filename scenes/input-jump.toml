@@ -1,0 +1,90 @@
+# input-jump — loop 12 (Team 1) scripted-input pin.
+# A 12-frame scene whose ONLY motion comes from the [input] timeline:
+# Space (jump) at tick 2, move_x = +1 at tick 3, move_x = 0 at tick 9,
+# and a mouse position event at tick 5. Hash-pinned via
+# `director run --headless`; replaying the produced input log must
+# reproduce the run exactly (the replay gate, `input.timeline`).
+# The player has no translation track — its base is the authored
+# position, axis motion accumulates into an offset, and the jump is a
+# parabola over jump_ticks computed from the tick, never wall time.
+
+name = "input-jump"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+[input]
+player = "player"
+axes = ["move_x", "move_z"]
+move_x_axis = "move_x"
+move_z_axis = "move_z"
+move_speed = 6.0
+jump_height = 1.0
+jump_ticks = 12
+
+# Jump at tick 2 (peak y = 1.0 at tick 8, lands at tick 14 — still
+# in flight when the 12-frame run ends).
+[[input.event]]
+tick = 2
+key = "Space"
+action = "press"
+
+# Walk +x from tick 3 (0.1 m/tick at move_speed 6.0) until tick 9.
+[[input.event]]
+tick = 3
+axis = "move_x"
+value = 1.0
+
+[[input.event]]
+tick = 9
+axis = "move_x"
+value = 0.0
+
+# Mouse position (normalized, never pixels) — recorded in the input
+# log, no gameplay effect.
+[[input.event]]
+tick = 5
+mouse = [0.5, 0.5]

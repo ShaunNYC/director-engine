@@ -1,0 +1,79 @@
+# track-noise-off — the control for track-noise.toml: the same scene
+# and keyframes with no noise keys. The camera holds its one pose, the
+# lamp burns at a steady 60000 and the ball moves in a straight line —
+# exactly the keyed values the noise layer of track-noise.toml adds
+# to. PBR, 640x360, 24 frames.
+
+name = "track-noise-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+name = "lamp"
+kind = "point"
+position = [0.0, 2.5, 1.5]
+intensity = 60000.0
+color = [255, 210, 160]
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 205]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, -1.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.35]
+position = [-2.5, 0.6, 0.8]
+color = [235, 120, 100]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 4.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]
+
+[[track]]
+name = "flicker"
+kind = "param"
+target = "light.lamp.intensity"
+[[track.keyframes]]
+frame = 0
+value = 60000.0
+
+[[track]]
+name = "ball_path"
+kind = "translation"
+target = "ball"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.6, 0.8]
+[[track.keyframes]]
+frame = 23
+value = [2.5, 0.6, 0.8]

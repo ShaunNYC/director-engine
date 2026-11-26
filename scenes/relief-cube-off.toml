@@ -1,0 +1,60 @@
+# Control for relief-cube.toml: same cube, no displacement table.
+# The cube is flat; the grid pattern only tints the surface.
+name = "relief-cube-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.7, -0.6, -0.4]
+intensity = 4000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [-3.0, 3.0, 3.0]
+intensity = 300.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [190, 110, 80]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [2.0, 2.0, 2.0]
+position = [0.0, 1.0, 0.0]
+color = [150, 170, 200]
+
+[entity.material.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.12
+bevel = 0.1
+roundness = 0.5
+resolution = 256
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.0
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [2.2, 2.0, 3.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]

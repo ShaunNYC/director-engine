@@ -1,0 +1,348 @@
+# volumetric-point-slats — volumetric point light example
+# (mechanisms.toml `volumetrics.point-light` + `volumetrics.density-noise`).
+# A point light with `volumetric = true` sits inside a closed box built
+# from slats (2 m cube, 0.12 m bars with 0.18 m gaps on every side and
+# the top). The fog raymarch samples the light's own shadow cubemap, so
+# the light leaves the box only through the gaps: fans of shafts on all
+# sides and above. The fog density is modulated by a seeded fBm noise
+# texture that scrolls with the frame index (frame 12 differs from
+# frame 0 only through the scroll). Control:
+# scenes/volumetric-point-slats-off.toml (no [volumetrics], the light
+# not volumetric).
+
+name = "volumetric-point-slats"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[volumetrics]
+density = 0.35
+absorption = 0.1
+scattering = 0.4
+ambient_intensity = 0.0
+step_count = 96
+center = [0.0, 2.5, 0.0]
+size = [14.0, 5.0, 14.0]
+
+[volumetrics.density_noise]
+seed = 9
+resolution = 32
+frequency = 3
+octaves = 2
+persistence = 0.5
+contrast = 3.0
+amount = 1.0
+scroll = [0.25, 0.0, 0.12]
+
+# The preset sun (first light of an [environment] scene), kept faint.
+[[light]]
+kind = "point"
+position = [0.0, 10.0, 0.0]
+intensity = 20.0
+
+[[light]]
+kind = "point"
+position = [0.0, 1.1, 0.0]
+intensity = 60000.0
+color = [255, 214, 160]
+volumetric = true
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [16.0, 0.1, 16.0]
+position = [0.0, -0.05, 0.0]
+color = [90, 90, 95]
+
+[[entity]]
+name = "slat_s0"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.9, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s1"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.6, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s2"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.3, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s3"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.0, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s4"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.3, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s5"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.6, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_s6"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.9, 1.0, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n0"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.9, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n1"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.6, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n2"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.3, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n3"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [-0.0, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n4"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.3, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n5"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.6, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_n6"
+shape = "cube"
+size = [0.12, 2.0, 0.08]
+position = [0.9, 1.0, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e0"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, -0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e1"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, -0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e2"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, -0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e3"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, -0.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e4"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, 0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e5"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, 0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_e6"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [1.0, 1.0, 0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w0"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, -0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w1"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, -0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w2"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, -0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w3"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, -0.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w4"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, 0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w5"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, 0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_w6"
+shape = "cube"
+size = [0.08, 2.0, 0.12]
+position = [-1.0, 1.0, 0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t0"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, -0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t1"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, -0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t2"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, -0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t3"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, -0.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t4"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, 0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t5"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, 0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "slat_t6"
+shape = "cube"
+size = [2.08, 0.08, 0.12]
+position = [0.0, 2.04, 0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "post_0"
+shape = "cube"
+size = [0.16, 2.08, 0.16]
+position = [1.0, 1.04, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "post_1"
+shape = "cube"
+size = [0.16, 2.08, 0.16]
+position = [1.0, 1.04, -1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "post_2"
+shape = "cube"
+size = [0.16, 2.08, 0.16]
+position = [-1.0, 1.04, 1.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "post_3"
+shape = "cube"
+size = [0.16, 2.08, 0.16]
+position = [-1.0, 1.04, -1.0]
+color = [60, 55, 50]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [5.5, 2.6, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.4, 0.0]

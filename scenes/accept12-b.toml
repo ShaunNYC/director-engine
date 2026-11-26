@@ -1,0 +1,115 @@
+name = "accept12-b"
+style = "pbr"
+duration_frames = 8
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-2.0, 0.5, 0.0]
+color = [220, 60, 40]
+
+[entity.gameplay]
+health = 100.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [2.8, 0.0, -1.0]
+scale = [0.01, 0.01, 0.01]
+rotation = [0.0, -30.0, 0.0]
+
+# Damage over time: 10 HP at ticks 2, 3, 4 -> HP 100 -> 90 -> 80 -> 70.
+[[gameplay.damage]]
+tick = 2
+target = "hero"
+amount = 10.0
+
+[[gameplay.damage]]
+tick = 3
+target = "hero"
+amount = 10.0
+
+[[gameplay.damage]]
+tick = 4
+target = "hero"
+amount = 10.0
+
+# Trigger zone: hero slides along x from -2 to +2; gate spans x 0.5..1.5.
+[[gameplay.trigger]]
+name = "gate"
+shape = "aabb"
+center = [1.0, 0.5, 0.0]
+size = [1.0, 2.0, 1.0]
+target = "hero"
+
+# State machine: idle -> hurt on damaged, hurt -> inside on enter:gate,
+# inside -> idle on exit:gate.
+[[gameplay.state-machine]]
+entity = "hero"
+initial = "idle"
+
+[[gameplay.state-machine.transition]]
+on = "damaged"
+from = "idle"
+to = "hurt"
+
+[[gameplay.state-machine.transition]]
+on = "enter:gate"
+from = "hurt"
+to = "inside"
+
+[[gameplay.state-machine.transition]]
+on = "exit:gate"
+from = "inside"
+to = "idle"
+
+[hud]
+enabled = true
+
+[[hud.text]]
+id = "hp"
+template = "HP {health:hero} / {max_health:hero}"
+position = [16.0, 16.0]
+font_size = 24.0
+color = [255, 255, 255]
+
+[[hud.text]]
+id = "state"
+template = "STATE {state:hero} TICK {tick}"
+position = [16.0, 48.0]
+font_size = 24.0
+color = [255, 220, 0]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+mode = "loop"
+speed = 1.0
+weight = 1.0
+start_frame = 0
+
+[[track]]
+name = "hero_move"
+kind = "translation"
+target = "hero"
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 7
+value = [2.0, 0.5, 0.0]

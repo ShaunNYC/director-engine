@@ -1,0 +1,50 @@
+# probe-reflection-file-off — control for probe-reflection-file.toml:
+# the same scene without the probe and its track. Both chrome spheres
+# reflect the [skybox] sky. 640x360, 12 frames.
+name = "probe-reflection-file-off"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-equirect.png"
+brightness = 1000.0
+environment_light = true
+
+[[light]]
+kind = "directional"
+direction = [0.0, -0.42, 0.9]
+intensity = 2000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "chrome_left"
+shape = "sphere"
+size = [0.7]
+position = [-0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "chrome_right"
+shape = "sphere"
+size = [0.7]
+position = [0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[camera]]
+position = [0.0, 1.1, 4.0]
+look_at = [0.0, 1.0, 0.0]

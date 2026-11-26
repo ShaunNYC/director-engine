@@ -1,0 +1,72 @@
+# preview-transparent-ties — WP-K K2 shard gate for the render-phase
+# order. Twelve red and twelve blue alpha-blended tiles in coincident
+# pairs (equal view depth, so the depth sort ties and the blend order
+# is the phase's insertion order), and a camera that pans so tiles
+# leave the view. Bevy keeps the phases from frame to frame and
+# removes an item by swapping the last one into its place, so before
+# the K2 fork hunk the order of a tied pair at frame N depended on
+# which tiles had left the view in earlier frames: a `--frame-range`
+# shard blended some pairs the other way round. The hunk rebuilds the
+# phases in entity order every frame. Gate: tests/preview_identity.rs.
+
+name = "preview-transparent-ties"
+style = "pbr"
+duration_frames = 9
+width = 320
+height = 180
+
+[[light]]
+kind = "directional"
+direction = [0.2, -0.8, -0.6]
+intensity = 3000.0
+
+[[entity]]
+name = "red"
+shape = "plane"
+size = [0.8, 0.8]
+position = [-6.0, 0.0, 0.0]
+color = [230, 40, 40]
+count = 12
+placement = "line"
+step = [1.0, 0.0, 0.0]
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.5
+
+[[entity]]
+name = "blue"
+shape = "plane"
+size = [0.8, 0.8]
+position = [-6.0, 0.0, 0.0]
+color = [40, 60, 230]
+count = 12
+placement = "line"
+step = [1.0, 0.0, 0.0]
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.5
+
+[[camera]]
+fov = 0.9
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-0.5, 6.0, 0.01]
+[[track.keyframes]]
+frame = 8
+value = [3.5, 6.0, 0.01]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-0.5, 0.0, 0.0]
+[[track.keyframes]]
+frame = 8
+value = [3.5, 0.0, 0.0]

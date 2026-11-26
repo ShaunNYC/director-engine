@@ -1,0 +1,98 @@
+# grammar-camera — registry example for scene.camera (mechanisms.toml).
+# Cameras are just named tracks: cam_a + cam_a_target pair by name, cam_b
+# + cam_b_target are the cut target at frame 24, and the scalar fov track
+# (RADIANS, default 45 degrees = 0.78539816) applies at frame 0 because
+# the active camera HAS a look-at track — without one the fov track would
+# be a silent no-op. Pinned frame-0 raw hash lives in mechanisms.toml.
+
+name = "grammar-camera"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [6.0, 3.0, 6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.5, 0.0]
+
+[[track]]
+name = "cam_b"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [-4.0, 5.0, -6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [4.0, 5.0, -6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_b_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.5, 0.0]
+
+# FOV in radians: 0.6 at frame 0 (narrower than the 45-degree default),
+# opening to 1.0 by frame 47.
+[[track]]
+name = "fov"
+kind = "scalar"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = 0.6
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = 1.0
+easing = "linear"
+
+[[cut]]
+frame = 24
+camera = "cam_b"

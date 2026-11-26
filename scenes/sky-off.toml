@@ -1,0 +1,44 @@
+# sky-off — control scene for `sky.procedural` (loop 10).
+# Identical to scenes/sky.toml except the `[sky]` table is removed:
+# the flat preset clear colour, from the same up-aimed camera.
+# `director diff` between the two renders is the sky mechanism's pixel
+# footprint (gradient + sun glow + clouds).
+
+name = "sky-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_sky"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 1.0, 9.0]
+
+[[track]]
+name = "cam_sky_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [10.5, 8.5, 8.1]

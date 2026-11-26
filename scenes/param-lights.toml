@@ -1,0 +1,149 @@
+# param-lights — registry example for param.light / param.entity
+# (mechanisms.toml). Generic `kind = "param"` tracks drive two NAMED
+# point lights (colour + intensity, each light by its `name`), the
+# centre cube's scale (one number = uniform) and the small marker's
+# visibility (a bool track: step only). The control scene
+# param-lights-off.toml is the same file without the param tracks —
+# same light names, same static values — so any pixel difference is
+# the animation. PBR, 640x360, 36 frames.
+
+name = "param-lights"
+style = "pbr"
+duration_frames = 36
+width = 640
+height = 360
+
+[[light]]
+name = "warm"
+kind = "point"
+position = [-3.0, 3.0, 2.0]
+intensity = 30000.0
+color = [255, 220, 180]
+
+[[light]]
+name = "cool"
+kind = "point"
+position = [3.0, 3.0, 2.0]
+intensity = 30000.0
+color = [180, 200, 255]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [230, 230, 230]
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [0.25]
+position = [1.4, 0.25, 0.8]
+color = [255, 200, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.6, 5.5]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 2.6, 5.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 0.5, 0.0]
+
+# --- param tracks: param-lights-off.toml is this file without this block ---
+[[track]]
+name = "warm_color"
+kind = "param"
+target = "light.warm.color"
+[[track.keyframes]]
+frame = 0
+value = [255, 220, 180]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 35
+value = [255, 60, 20]
+
+[[track]]
+name = "warm_intensity"
+kind = "param"
+target = "light.warm.intensity"
+[[track.keyframes]]
+frame = 0
+value = 30000.0
+easing = "quadratic_in"
+[[track.keyframes]]
+frame = 35
+value = 120000.0
+
+[[track]]
+name = "cool_color"
+kind = "param"
+target = "light.cool.color"
+[[track.keyframes]]
+frame = 0
+value = [180, 200, 255]
+easing = "cubic_out"
+[[track.keyframes]]
+frame = 35
+value = [40, 90, 255]
+
+[[track]]
+name = "cool_intensity"
+kind = "param"
+target = "light.cool.intensity"
+[[track.keyframes]]
+frame = 0
+value = 30000.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 35
+value = 3000.0
+
+[[track]]
+name = "cube_scale"
+kind = "param"
+target = "entity.cube.scale"
+[[track.keyframes]]
+frame = 0
+value = 1.0
+easing = "back_out"
+[[track.keyframes]]
+frame = 24
+value = 1.6
+[[track.keyframes]]
+frame = 35
+value = [1.6, 0.6, 1.6]
+
+[[track]]
+name = "marker_visible"
+kind = "param"
+target = "entity.marker.visible"
+[[track.keyframes]]
+frame = 0
+value = true
+[[track.keyframes]]
+frame = 12
+value = false
+[[track.keyframes]]
+frame = 24
+value = true

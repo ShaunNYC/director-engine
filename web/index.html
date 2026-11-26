@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Director — web preview (loop 11)</title>
+<style>
+  body { margin: 0; background: #181820; color: #ddd; font: 14px/1.5 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+  canvas { display: block; width: 640px; max-width: 100%; height: auto; background: #000; }
+  #status { margin-top: 12px; color: #aaa; white-space: pre-wrap; }
+  button { margin: 4px 8px 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Director — web preview</h1>
+  <p>Render/preview-only build (loop 11). No MCP, no CLI, no hashes:
+  browser pixels are <strong>not</strong> hash-deterministic — the
+  pinned-hash criterion stays on native lavapipe. The scene is the
+  same function of the frame index as on native; only the pixels differ
+  across GPUs, drivers and browsers.</p>
+  <canvas id="director" width="640" height="360"></canvas>
+  <div>
+    <button id="demo">Demo scene (spinning cube)</button>
+    <button id="orbit">Orbit scene (scenes/orbit.toml)</button>
+    <button id="capture" disabled>Capture frame (PNG)</button>
+  </div>
+  <p id="status">Loading wasm…</p>
+  <p>Capture: saves the canvas as a PNG plus a <code>.params.json</code>
+  file (scene, size, backend hint) for the trust team's perceptual
+  comparison — move both into <code>renders/web-verify/</code> (see its
+  README). The capture runs inside <code>requestAnimationFrame</code>
+  so it reads the drawing buffer in the same frame Bevy rendered it;
+  a plain <code>toBlob()</code> outside a frame can come back blank.
+  The preview loops, so the captured frame number is not recorded —
+  capture the frame you want and note which loop pass it was.</p>
+  <script type="module">
+    import init, { director_start_demo, director_start_default_scene, director_start } from './pkg/director_web.js';
+    const status = document.getElementById('status');
+    const canvas = document.getElementById('director');
+    let sceneName = null;   // 'demo' | 'orbit' — set when a scene starts
+    let captureCount = 0;
+    function download(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    // Capture harness for the loop-11 trust team (perceptual web-vs-lavapipe
+    // comparison): the click schedules the read for the next animation
+    // frame, after Bevy's own rAF callback has rendered into the canvas
+    // for that frame and before the browser composites — that is the only
+    // moment the drawing buffer is guaranteed to hold the frame.
+    // Unverified without a live browser: if a capture comes back blank,
+    // use a browser screenshot (or headless-Chromium --screenshot)
+    // instead and note that in renders/web-verify/.
+    document.getElementById('capture').onclick = () => {
+      if (!sceneName) return;
+      captureCount += 1;
+      const n = captureCount;
+      requestAnimationFrame(() => {
+        canvas.toBlob((blob) => {
+          if (!blob) { status.textContent = 'Capture failed: empty blob (drawing buffer already cleared?). Try again or use a browser screenshot.'; return; }
+          download(blob, `web-frame-${sceneName}-${String(n).padStart(2, '0')}.png`);
+          const params = {
+            scene: sceneName,
+            scene_file: sceneName === 'orbit' ? 'scenes/orbit.toml' : '(built-in M1 demo scene)',
+            width: canvas.width, height: canvas.height,
+            capture_index: n,
+            // Hint only: wgpu chooses the backend internally; this records
+            // what the browser offered, not what was used.
+            navigator_gpu_present: typeof navigator.gpu !== 'undefined',
+            user_agent: navigator.userAgent,
+            captured_at: new Date().toISOString(),
+            note: 'Preview loops, so no frame number is recorded. Compare perceptually (SSIM / mean-abs-diff), never by exact hash: browser pixels are not hash-deterministic.',
+          };
+          download(new Blob([JSON.stringify(params, null, 2)], { type: 'application/json' }),
+            `web-frame-${sceneName}-${String(n).padStart(2, '0')}.params.json`);
+          status.textContent = `Captured web-frame-${sceneName}-${String(n).padStart(2, '0')}.png (+ .params.json). Move both into renders/web-verify/.`;
+        }, 'image/png');
+      });
+    };
+    try {
+      await init('./pkg/director_web_bg.wasm');
+      window.director_start = director_start;
+      status.textContent = 'Wasm loaded. Pick a scene — the preview loops its frames.';
+      document.getElementById('demo').onclick = () => {
+        sceneName = 'demo';
+        document.getElementById('capture').disabled = false;
+        status.textContent = 'Starting demo scene… (one start per page load: reload to switch scenes)';
+        director_start_demo();
+      };
+      document.getElementById('orbit').onclick = () => {
+        sceneName = 'orbit';
+        document.getElementById('capture').disabled = false;
+        status.textContent = 'Starting orbit scene… (one start per page load: reload to switch scenes)';
+        director_start_default_scene();
+      };
+    } catch (e) {
+      status.textContent = 'Failed to load/start: ' + e + '\nWebGPU (navigator.gpu) or WebGL2 is required. Check the browser console for the Rust panic message.';
+      console.error(e);
+    }
+  </script>
+</main>
+</body>
+</html>

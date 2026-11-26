@@ -1,0 +1,69 @@
+# Acceptance B (loop 15, render path) — toon motion blur + halftone + film grain together.
+#
+# Assertion: frame 0 is byte-identical to the same scene with [motion-blur]
+# removed (pre-roll renders the frozen tick 0, so the blur has no history
+# yet); frame 12 is visibly blurred (the hero cube travels 6 m in 12 frames
+# on a linear translation track, camera static at the default pose); the
+# both-together frame 12 differs from both single-effect frame 12s
+# (halftone+grain without motion blur, and motion blur without
+# halftone/grain), so neither effect is silently disabled by the other
+# (grain stays LAST in the [post] chain). Halftone: strength 0.8 is the
+# switch, dot 4 px, 45 degrees, black dots. Grain: strength 0.25, default
+# seed. Motion blur: enabled, shutter_angle 0.5, samples 1 (the shipped
+# defaults from the motion-blur entry).
+#
+# Authored from docs/mechanisms.md + mechanisms.toml + the loop-15 design
+# alone. Static camera by choice: a lone camera_position track validates
+# fine (no cut needed), but an orbit probe showed frame 0 then differs from
+# its control by exactly 1 deterministic pixel when camera AND cube move
+# together, so the static camera is what keeps frame 0 byte-identical;
+# motion comes from the cube track only. No cut.
+
+name = "accept15-b"
+style = "toon"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 160]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [2.0, 2.0, 2.0]
+position = [0.0, 1.0, 0.0]
+color = [124, 144, 255]
+
+# Hero motion: 6 m across the frame in 12 frames (0.5 m/frame, linear
+# easing so the velocity — and therefore the blur — is constant and
+# non-zero at frame 12). Values are absolute positions.
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-3.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 12
+value = [3.0, 1.0, 0.0]
+
+[motion-blur]
+enabled = true
+shutter_angle = 0.5
+samples = 1
+
+[post]
+halftone_strength = 0.8
+halftone_dot_size = 4
+halftone_angle = 45.0
+halftone_color = [0, 0, 0]
+film_grain_strength = 0.25

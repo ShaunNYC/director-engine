@@ -1,0 +1,78 @@
+# fog-glow — test scene for the fog directional-light color (loop 4).
+# A copy of meadow.toml (foggy preset, density 0.06 — the heaviest fog,
+# so any fog-color difference would show) plus
+# `fog_directional_light_color`: a warm sun-glow color that arms Bevy's
+# directional-light inscattering term in the fog uniform. The scene has
+# no directional light (the format has only point lights), so the term
+# is inert in PBR and in toon/flat alike — the verification is that
+# setting the field changes NO frame hash in any style (plumbing reaches
+# the uniform, branch taken, scattering 0, PBR parity). If the engine
+# ever gains a directional light, the term activates in all styles.
+# Compare against meadow.toml (same geometry, field unset).
+
+name = "fog-glow"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "foggy"
+fog_directional_light_color = [255, 190, 90]
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [30.0, 16.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+seed = 17
+
+# Distant treeline, far enough that the fog hazes it.
+[[entity]]
+name = "far_trees"
+kind = "tree"
+position = [0.0, 0.0, -5.0]
+color = [70, 120, 75]
+count = 8
+placement = "line"
+spacing = 3.5
+
+# One house and two walkers in the near field.
+[[entity]]
+name = "house"
+kind = "house"
+position = [-4.0, 0.0, 2.0]
+color = [225, 210, 180]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [3.0, 0.0, 3.0]
+color = [90, 90, 160]
+count = 2
+placement = "line"
+spacing = 1.6
+
+# Low static camera looking slightly down the meadow at the treeline.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 12.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 3.0, 12.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, -2.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, -2.0]

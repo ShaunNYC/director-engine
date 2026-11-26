@@ -1,0 +1,34 @@
+# particles-smoke — smoke proof scene (loop 10, `particles.cpu`).
+# Not a registry example (rain is the pinned one); the frame-12
+# hash is not pinned. One smoke
+# emitter (60 particles, 4x4 m area, 6 m column) over a white
+# ground disc, 13 frames. Smoke rises 0.8 m/s and grows as it
+# rises (0.6x to 2.0x), so frame 12 shows the growth.
+
+name = "particles-smoke"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "smoke"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+seed = 7
+area = [4.0, 4.0]
+
+[entity.particles]
+effect = "smoke"
+particles = 60
+height = 6.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

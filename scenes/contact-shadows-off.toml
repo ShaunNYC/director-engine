@@ -1,0 +1,45 @@
+# contact-shadows-off — control for contact-shadows.toml: the same
+# scene without [shadows], without the light's contact_shadows flag and
+# without the contact_length track, so the light casts no shadow at all.
+name = "contact-shadows-off"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.7, -0.45, -0.55]
+intensity = 1500.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 195]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.7, 0.7, 0.7]
+position = [-1.1, 0.35, 0.0]
+color = [200, 90, 70]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.45]
+position = [0.3, 0.45, 0.3]
+color = [90, 150, 210]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.25, 1.4, 0.25]
+position = [1.4, 0.7, -0.3]
+color = [120, 190, 110]
+
+[[camera]]
+position = [0.0, 1.8, 4.2]
+look_at = [0.0, 0.3, 0.0]

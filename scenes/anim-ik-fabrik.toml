@@ -1,0 +1,109 @@
+# anim-ik-fabrik — registry example for animation.ik-fabrik (loop 12).
+# A 5-sphere chain (bones 0.8 m each, total reach 3.2 m) solved every
+# tick by the custom bounded FABRIK solver toward the "ftarget"
+# entity, which a translation track moves across the 6 frames. The
+# iteration cap (10) is pinned in this file: convergence depends on
+# it, so changing it changes the pin. Epsilon 0.001 m. Pinned
+# frame-5 raw hash lives in mechanisms.toml (mechanism
+# animation.ik-fabrik); the pin must also pass render-twice.
+
+name = "anim-ik-fabrik"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "f0"
+shape = "sphere"
+size = [0.12]
+position = [0.0, 1.0, 0.0]
+color = [220, 60, 60]
+
+[[entity]]
+name = "f1"
+shape = "sphere"
+size = [0.12]
+position = [0.8, 1.0, 0.0]
+color = [220, 120, 60]
+
+[[entity]]
+name = "f2"
+shape = "sphere"
+size = [0.12]
+position = [1.6, 1.0, 0.0]
+color = [220, 200, 60]
+
+[[entity]]
+name = "f3"
+shape = "sphere"
+size = [0.12]
+position = [2.4, 1.0, 0.0]
+color = [60, 180, 60]
+
+[[entity]]
+name = "f4"
+shape = "sphere"
+size = [0.12]
+position = [3.2, 1.0, 0.0]
+color = [60, 60, 220]
+
+[[entity]]
+name = "ftarget"
+shape = "sphere"
+size = [0.08]
+position = [2.0, 2.5, 0.5]
+color = [230, 200, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[ik]]
+name = "chain"
+kind = "fabrik"
+joints = ["f0", "f1", "f2", "f3", "f4"]
+target_entity = "ftarget"
+iterations = 10
+epsilon = 0.001
+
+[[track]]
+name = "ftarget_move"
+kind = "translation"
+target = "ftarget"
+[[track.keyframes]]
+frame = 0
+value = [2.0, 2.5, 0.5]
+[[track.keyframes]]
+frame = 5
+value = [1.0, 2.0, -1.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.6, 1.8, -5.5]
+[[track.keyframes]]
+frame = 5
+value = [1.6, 1.8, -5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.6, 1.3, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [1.6, 1.3, 0.0]

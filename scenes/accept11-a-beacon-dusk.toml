@@ -1,0 +1,57 @@
+name = "accept11-a-beacon-dusk"
+style = "pbr"
+duration_frames = 4
+width = 640
+height = 360
+
+[environment]
+preset = "sunset"
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [7.0]
+position = [0.0, 0.0, 0.0]
+color = [210, 205, 190]
+
+[[entity]]
+name = "tower"
+shape = "cube"
+size = [1.2, 4.0, 1.2]
+position = [0.0, 2.0, 0.0]
+color = [180, 60, 50]
+
+[[entity]]
+name = "beacon"
+shape = "sphere"
+size = [0.55]
+position = [0.0, 4.6, 0.0]
+color = [255, 220, 90]
+
+[[entity]]
+name = "cottage"
+kind = "house"
+position = [-3.2, 0.0, -1.5]
+color = [200, 180, 140]
+
+[[entity]]
+name = "pine"
+kind = "tree"
+position = [3.0, 0.0, -2.0]
+color = [40, 110, 60]
+
+[shader-patch]
+hook = "post.color"
+code = """
+let d = length(uv - vec2<f32>(0.5, 0.5));
+let pulse = 0.5 + 0.5 * sin(patch_frame * 0.9);
+color = color * (1.0 - vignette * pulse * d * d * 2.0);
+"""
+
+[shader-patch.uniforms]
+vignette = 0.8

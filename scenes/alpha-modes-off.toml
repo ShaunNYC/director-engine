@@ -1,0 +1,98 @@
+# alpha-modes-off — control for scenes/alpha-modes.toml: the same panes
+# without the alpha keys (all opaque).
+# alpha-modes — every Bevy AlphaMode on a shape (WP-B4,
+# `material.alpha-mode`). Six tinted panes stand in a row in front of
+# a striped backdrop, each with one [entity.material] alpha_mode and
+# alpha 0.5 (mask: 0.6 with alpha_cutoff 0.5, so it stays solid):
+# mask, blend, premultiplied, add, multiply and alpha_to_coverage (the
+# default MSAA 4x spreads it over half the samples). The control
+# scenes/alpha-modes-off.toml is the same scene without the alpha keys:
+# six opaque panes.
+
+name = "alpha-modes-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[camera]]
+position = [0.0, 1.2, 5.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.2, -0.8, -0.6]
+intensity = 3000.0
+
+[[entity]]
+name = "backdrop"
+shape = "cube"
+size = [7.0, 2.4, 0.1]
+position = [0.0, 1.2, -0.8]
+color = [255, 255, 255]
+
+[entity.material.pattern]
+kind = "stripes"
+cells = [12, 1]
+gap_width = 0.45
+
+[entity.material.maps.base_color]
+pattern = "color"
+
+[[entity]]
+name = "mask"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [-2.75, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "blend"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [-1.65, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "premultiplied"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [-0.55, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "add"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [0.55, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "multiply"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [1.65, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "coverage"
+shape = "cube"
+size = [0.9, 1.4, 0.02]
+position = [2.75, 1.0, 0.0]
+color = [255, 80, 60]
+
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

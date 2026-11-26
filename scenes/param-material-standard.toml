@@ -1,0 +1,131 @@
+# param-material-standard — kind = "param" tracks over the
+# StandardMaterial scalars (WP-B2), 24 frames: the left sphere's
+# clear coat fades in and sharpens (clearcoat 0.05 -> 1,
+# clearcoat_perceptual_roughness 0.5 -> 0.05), the brushed metal
+# sphere's streak turns a quarter turn (anisotropy_rotation 0 ->
+# 1.5708 rad), the right sphere starts to glow (emissive 0 ->
+# [3, 1, 0.2]) and its highlight brightens and turns gold
+# (reflectance 0 -> 1, specular_tint white -> gold). Control:
+# scenes/param-material-standard-off.toml (every track removed, the
+# static values unchanged: it matches frame 0 only). Registry:
+# material.param-tracks (render-twice).
+
+name = "param-material-standard"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "coat"
+shape = "sphere"
+size = [0.8]
+position = [-1.8, 1.0, 0.0]
+color = [170, 30, 30]
+[entity.material]
+roughness = 0.7
+clearcoat = 0.05
+clearcoat_perceptual_roughness = 0.5
+
+[[entity]]
+name = "brush"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 1.0, 0.0]
+color = [200, 200, 210]
+[entity.material]
+roughness = 0.35
+metalness = 1.0
+anisotropy_strength = 0.9
+
+[[entity]]
+name = "glow"
+shape = "sphere"
+size = [0.8]
+position = [1.8, 1.0, 0.0]
+color = [30, 40, 90]
+[entity.material]
+roughness = 0.25
+emissive = [0.0, 0.0, 0.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "coat-on"
+kind = "param"
+target = "entity.coat.material.clearcoat"
+[[track.keyframes]]
+frame = 0
+value = 0.05
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[[track]]
+name = "coat-gloss"
+kind = "param"
+target = "entity.coat.material.clearcoat_perceptual_roughness"
+[[track.keyframes]]
+frame = 0
+value = 0.5
+[[track.keyframes]]
+frame = 23
+value = 0.05
+
+[[track]]
+name = "brush-turn"
+kind = "param"
+target = "entity.brush.material.anisotropy_rotation"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 23
+value = 1.5708
+
+[[track]]
+name = "glow-up"
+kind = "param"
+target = "entity.glow.material.emissive"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [3.0, 1.0, 0.2]
+
+[[track]]
+name = "glow-reflect"
+kind = "param"
+target = "entity.glow.material.reflectance"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[[track]]
+name = "glow-tint"
+kind = "param"
+target = "entity.glow.material.specular_tint"
+[[track.keyframes]]
+frame = 0
+value = [255, 255, 255]
+[[track.keyframes]]
+frame = 23
+value = [255, 190, 60]

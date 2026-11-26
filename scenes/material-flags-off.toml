@@ -1,0 +1,67 @@
+# material-flags-off — control for scenes/material-flags.toml (WP-B2): the same
+# scene with the WP-B2 material keys removed. Its frame must
+# differ from the material-flags pin (the knobs move pixels).
+
+name = "material-flags-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "foggy"
+fog_density = 0.06
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[entity]]
+name = "lit"
+shape = "sphere"
+size = [0.6]
+position = [-2.4, 1.0, 1.0]
+color = [60, 170, 90]
+
+[[entity]]
+name = "unlit"
+shape = "sphere"
+size = [0.6]
+position = [-1.0, 1.0, 1.0]
+color = [60, 170, 90]
+
+[[entity]]
+name = "back-plane"
+shape = "plane"
+size = [1.6, 1.6]
+position = [0.8, 1.2, 1.0]
+rotation = [-90.0, 0.0, 0.0]
+color = [230, 160, 40]
+
+[[entity]]
+name = "inside-out"
+shape = "sphere"
+size = [0.6]
+position = [2.5, 1.0, 1.0]
+color = [80, 120, 220]
+
+[[entity]]
+name = "far-fogged"
+shape = "sphere"
+size = [1.2]
+position = [-4.0, 4.0, -14.0]
+color = [200, 40, 40]
+
+[[entity]]
+name = "far-clear"
+shape = "sphere"
+size = [1.2]
+position = [4.0, 4.0, -14.0]
+color = [200, 40, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [24.0]
+position = [0.0, 0.0, -6.0]
+color = [200, 200, 200]

@@ -1,0 +1,72 @@
+# sss-leaf — subsurface scattering / diffuse transmission (loop 10, Engineer F).
+# A PBR scene lit from BEHIND the subjects, so the camera sees the unlit
+# side: without transmission that side is near-black (ambient floor only);
+# with [entity.material] diffuse_transmission it glows with transmitted light.
+# The wax ball (sphere, skin colour) and the leaf (standing plane, green)
+# carry the knob; the plain ball (same colour, no knob) is the control.
+# Registry: material.sss (pinned frame 0).
+#
+# Light choice, measured (not the spike's first guess): the spike scene
+# used a 600-intensity point light behind the subjects, but probes showed
+# the transmitted lobe at that intensity is ~1/255 — the engine's ambient
+# floor (~50/255 on these colours) swallows it whole, and the leaf showed
+# zero change at all. A directional back-light at 2000 lux (a fifth of
+# Bevy's 10000-lux daylight default; 10000 clips the wax ball to white)
+# makes the glow unmistakable: wax-ball centre (144,118,92) vs plain
+# (50,40,31) in the probe, leaf centre (64,127,48) green. Directional
+# light has no distance falloff, so there is no hot spot on the ground
+# behind the subjects either.
+
+name = "sss-leaf"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+# Directional back-light: travels toward +Z (toward the camera) and
+# slightly down, so it hits the subjects' far sides. Intensity is
+# illuminance in lux.
+[[light]]
+kind = "directional"
+direction = [0.0, -0.25, 1.0]
+intensity = 2000.0
+
+# Wax ball: skin colour, most of its diffuse light transmitted.
+[[entity]]
+name = "wax"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [232, 190, 150]
+
+[entity.material]
+diffuse_transmission = 0.8
+
+# Leaf: a standing plane facing the camera (rotation [90,0,0] turns the
+# flat XZ plane's +Y normal to +Z), green, almost fully transmissive.
+[[entity]]
+name = "leaf"
+shape = "plane"
+size = [1.2, 1.8]
+position = [-1.8, 1.2, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [80, 160, 60]
+
+[entity.material]
+diffuse_transmission = 0.9
+
+# Control: same skin colour as the wax ball, no transmission knob — its
+# camera side stays dark under the same back light.
+[[entity]]
+name = "plain"
+shape = "sphere"
+size = [1.0]
+position = [1.9, 1.0, 0.0]
+color = [232, 190, 150]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

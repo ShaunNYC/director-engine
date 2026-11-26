@@ -1,0 +1,21 @@
+# placement-point-ring-align-neg — WP-H1 negative: `ring_align` on a point-light row is a hard error (a point light has no orientation).
+
+name = "placement-point-ring-align-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "point"
+position = [2.0, 4.0, 3.0]
+intensity = 800.0
+
+[[light]]
+kind = "point"
+position = [0.0, 1.0, 0.0]
+intensity = 100.0
+count = 4
+placement = "ring"
+ring_radius = 1.0
+ring_align = true

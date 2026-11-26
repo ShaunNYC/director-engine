@@ -1,0 +1,60 @@
+# material-emissive — StandardMaterial emissive (linear RGB, Bevy's
+# emissive field) and emissive_exposure_weight (WP-B2). Three grey
+# spheres: left no emission, middle emissive = [4, 1.2, 0.2] (glows
+# orange regardless of light), right the same emission with
+# emissive_exposure_weight = 1 (the emission is multiplied by the
+# camera exposure, so it reads far dimmer). Control:
+# scenes/material-emissive-off.toml (both keys removed). Registry:
+# material.emissive (pinned frame 0).
+
+name = "material-emissive"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "dark"
+shape = "sphere"
+size = [0.8]
+position = [-1.8, 1.0, 0.0]
+color = [90, 90, 90]
+[entity.material]
+roughness = 0.6
+
+[[entity]]
+name = "glow"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 1.0, 0.0]
+color = [90, 90, 90]
+[entity.material]
+roughness = 0.6
+emissive = [4.0, 1.2, 0.2]
+
+[[entity]]
+name = "glow-exposed"
+shape = "sphere"
+size = [0.8]
+position = [1.8, 1.0, 0.0]
+color = [90, 90, 90]
+[entity.material]
+roughness = 0.6
+emissive = [4.0, 1.2, 0.2]
+emissive_exposure_weight = 1.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

@@ -1,0 +1,22 @@
+# pattern-polar-twist-neg — negative (WP-I5): `twist` on a grid
+# pattern (it only applies to kind "polar"). Must exit 1 with no frame.
+
+name = "pattern-polar-twist-neg"
+style = "pbr"
+duration_frames = 1
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -0.5, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "w"
+shape = "plane"
+position = [0.0, 0.0, 0.0]
+size = [2.0, 2.0]
+[entity.material.pattern]
+kind = "grid"
+twist = 0.5
+[entity.material.maps.base_color]
+pattern = "color"

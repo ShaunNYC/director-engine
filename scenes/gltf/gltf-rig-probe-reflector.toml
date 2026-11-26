@@ -1,0 +1,155 @@
+# gltf-rig-probe-reflector — WP-E interaction scene: character rig
+# tracks seen by a baked reflection probe and by a planar reflector.
+#
+# Every rig change happens as a step at frame 4 and nothing else moves:
+#   * Fox.glb plays "Walk" scrubbed by a time track (0.0 s -> 0.5 s),
+#   * its neck "b_Neck_04" turns by a bone track (0 -> 45 degrees),
+#   * a blue sphere hangs from its head "b_Head_05" (parent = node),
+#   * MorphStressTest.glb's "Key 5" morph weight steps 0 -> 1 (the
+#     orange bar: visible to the camera and to the probe).
+# The bars' clip is frozen by a constant time track. So frames 0..3
+# are one pose and frames 4..7 another. The floor is an
+# [entity.reflector]: a mirror image that lagged one frame behind the
+# direct pose would make frame 4 differ from frame 5. The chrome sphere
+# shows the baked probe "room", captured at bake_frame = 4: the capture
+# holds the frame clock at 4, so it sees the new pose (bake_frame 3
+# gives the old one). The bake cache key hashes the scene text, so
+# editing a rig track re-bakes.
+name = "gltf-rig-probe-reflector"
+style = "pbr"
+duration_frames = 8
+width = 480
+height = 270
+
+[[probe]]
+name = "room"
+kind = "reflection"
+source = "bake"
+position = [0.0, 0.6, 0.6]
+size = [6.0, 3.0, 6.0]
+bake_size = 64
+bake_frame = 4
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 40, 45]
+[entity.material]
+roughness = 0.3
+[entity.reflector]
+strength = 0.8
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [-1.1, 0.0, 0.0]
+rotation = [0.0, 60.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [10.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 120, 255]
+parent = "fox/b_Head_05"
+
+[[entity]]
+name = "bars"
+model = "models/MorphStressTest.glb"
+position = [1.2, 0.0, 0.0]
+rotation = [0.0, -20.0, 0.0]
+scale = [0.6, 0.6, 0.6]
+
+[[entity]]
+name = "chrome"
+shape = "sphere"
+size = [0.35]
+position = [0.0, 0.35, 1.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+# The bars' own clip is held at 0 s (a model without an [[animation]]
+# entry plays its clip 0, which animates the other morph weights).
+[[animation]]
+target = "bars"
+clip = "Individuals"
+
+[[track]]
+name = "bars_hold"
+kind = "param"
+target = "entity.bars.clip.Individuals.time"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+
+[[track]]
+name = "walk_scrub"
+kind = "param"
+target = "entity.fox.clip.Walk.time"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "step"
+[[track.keyframes]]
+frame = 4
+value = 0.5
+
+[[track]]
+name = "neck"
+kind = "param"
+target = "entity.fox.bone.b_Neck_04.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+easing = "step"
+[[track.keyframes]]
+frame = 4
+value = [0.0, 0.0, 45.0]
+
+[[track]]
+name = "key5"
+kind = "param"
+target = "entity.bars.morph.Key 5"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "step"
+[[track.keyframes]]
+frame = 4
+value = 1.0
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.3, 4.2]
+[[track.keyframes]]
+frame = 7
+value = [0.0, 1.3, 4.2]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]
+[[track.keyframes]]
+frame = 7
+value = [0.0, 0.3, 0.0]

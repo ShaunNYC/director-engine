@@ -1,0 +1,55 @@
+# gltf-morph-cube-toon — gltf-morph-cube.toml in toon (WP-A1 model gate).
+# Checks that the toon outline shell follows the morph: the shell gets
+# the mesh's MeshMorphWeights, so once the cube has thinned to a slab
+# the black shell is a thin rim around the slab, not a full cube.
+# fps = 8 puts that pose (clip time 1.5 s) at frame 12, the late frame
+# scripts/check-models.py renders.
+# Fetch the model first: ./scripts/fetch-models.sh
+
+name = "gltf-morph-cube-toon"
+style = "toon"
+fps = 8
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 1500.0
+
+[[entity]]
+name = "cube"
+model = "models/AnimatedMorphCube.glb"
+animation = "Square"
+position = [0.0, 0.5, 0.0]
+scale = [0.5, 0.5, 0.5]  # file units: the node scales 0.02-unit positions by 100 (a 2-unit cube); 0.5 -> 1 unit
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [2.2, 1.8, -2.8]
+[[track.keyframes]]
+frame = 47
+value = [2.2, 1.8, -2.8]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.6, 0.0]

@@ -1,0 +1,149 @@
+# pattern-cells — procedural cell patterns baked on the CPU and read
+# by material slots (no image files).
+# * ground: offset_rows (rows shifted half a cell), gaps + bevel,
+#   per-cell colour / height variation -> base_color + height
+#   (derived bump normal) + roughness;
+# * back wall: grid with rounded corners -> base_color + height;
+# * cube: voronoi cells, jittered sites -> base_color + height;
+# * sphere: hex cells -> base_color + roughness (gap rougher).
+# Control: scenes/pattern-cells-off.toml (same scene, no patterns).
+# Registry: material.pattern.
+
+name = "pattern-cells"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [3.0, 5.0, 4.0]
+intensity = 700.0
+
+[[light]]
+kind = "directional"
+direction = [-0.6, -0.8, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 120, 90]
+
+[entity.material.pattern]
+kind = "offset_rows"
+seed = 3
+cells = [4, 8]
+row_offset = 0.5
+gap_width = 0.08
+gap_depth = 1.0
+gap_color = [180, 175, 165]
+bevel = 0.06
+color_variation = 0.35
+height_variation = 0.3
+roughness = 0.55
+roughness_variation = 0.2
+gap_roughness = 0.95
+
+[entity.material.maps.base_color]
+pattern = "color"
+uv_scale = [2.0, 2.0]
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.02
+uv_scale = [2.0, 2.0]
+
+[entity.material.maps.roughness]
+pattern = "roughness"
+uv_scale = [2.0, 2.0]
+
+[[entity]]
+name = "wall"
+shape = "plane"
+size = [8.0, 3.0]
+position = [0.0, 1.5, -2.5]
+rotation = [90.0, 0.0, 0.0]
+color = [150, 170, 190]
+
+[entity.material.pattern]
+kind = "grid"
+cells = [8, 3]
+gap_width = 0.1
+roundness = 0.6
+bevel = 0.08
+gap_color = [40, 40, 50]
+
+[entity.material.maps.base_color]
+pattern = "color"
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.01
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-1.5, 0.6, 0.3]
+rotation = [0.0, 25.0, 0.0]
+color = [230, 230, 220]
+
+[entity.material.pattern]
+kind = "voronoi"
+seed = 11
+cells = [5, 5]
+jitter = 0.9
+gap_width = 0.12
+bevel = 0.1
+color_variation = 0.5
+gap_color = [50, 60, 50]
+
+[entity.material.maps.base_color]
+pattern = "color"
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.03
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.8]
+position = [1.4, 0.8, 0.4]
+color = [240, 200, 120]
+
+[entity.material]
+metalness = 0.6
+
+[entity.material.pattern]
+kind = "hex"
+cells = [12, 8]
+gap_width = 0.15
+roughness = 0.15
+gap_roughness = 1.0
+gap_color = [90, 60, 30]
+
+[entity.material.maps.base_color]
+pattern = "color"
+
+[entity.material.maps.roughness]
+pattern = "roughness"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.7, 0.0]

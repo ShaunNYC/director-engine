@@ -1,0 +1,79 @@
+# probe-reflector — light probes seen in a planar reflector (WP-C1 with
+# WP-D1). The set of probe-reflection-file.toml on a mirror floor
+# ([entity.reflector], strength 1). Bevy assigns light probes per view,
+# and the mirrored camera is a view of the same world, so the left
+# sphere shows the probe's checker cubemap both directly and in the
+# mirror, and the intensity track brightens both. The skybox environment
+# light reaches the mirror too (the right sphere reflects the sky in
+# both). 640x360, 12 frames.
+name = "probe-reflector"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-equirect.png"
+brightness = 1000.0
+environment_light = true
+
+[[probe]]
+name = "left"
+kind = "reflection"
+path = "../assets/textures/test-sky-stack.png"
+layout = "stack"
+position = [-0.8, 0.7, 0.0]
+size = [1.6, 1.6, 1.6]
+intensity = 800.0
+
+[[light]]
+kind = "directional"
+direction = [0.0, -0.42, 0.9]
+intensity = 2000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 40, 40]
+[entity.material]
+roughness = 0.3
+[entity.reflector]
+strength = 1.0
+
+[[entity]]
+name = "chrome_left"
+shape = "sphere"
+size = [0.7]
+position = [-0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "chrome_right"
+shape = "sphere"
+size = [0.7]
+position = [0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[camera]]
+position = [0.0, 2.0, 4.5]
+look_at = [0.0, 0.4, 0.0]
+
+[[track]]
+name = "probe_gain"
+kind = "param"
+target = "probe.left.intensity"
+[[track.keyframes]]
+frame = 0
+value = 800.0
+[[track.keyframes]]
+frame = 11
+value = 3000.0

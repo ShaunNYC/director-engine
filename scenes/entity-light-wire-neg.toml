@@ -1,0 +1,22 @@
+# entity-light-wire-neg — WP-H2 negative: [entity.light] in style "wire" is a hard error (wire faces are unlit).
+
+name = "entity-light-wire-neg"
+style = "wire"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "point"
+position = [2.0, 4.0, 3.0]
+intensity = 800.0
+
+[[entity]]
+name = "c"
+shape = "cube"
+size = [0.2, 0.2, 0.2]
+position = [0.0, 0.5, 0.0]
+color = [200, 200, 200]
+[entity.light]
+kind = "point"
+intensity = 100.0

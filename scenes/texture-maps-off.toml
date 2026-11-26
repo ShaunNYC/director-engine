@@ -1,0 +1,57 @@
+# texture-maps-off — control for scenes/texture-maps.toml: the same
+# scene with every [entity.material.maps.*] table removed. It must hash
+# differently from texture-maps (a map that moves no pixels is dead).
+
+name = "texture-maps-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [3.0, 6.0, 4.0]
+intensity = 600.0
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 2500.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.4, 1.4, 1.4]
+position = [-1.4, 0.7, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.9]
+position = [1.3, 0.9, 0.0]
+color = [200, 200, 210]
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.2, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]

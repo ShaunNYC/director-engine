@@ -1,0 +1,34 @@
+# gltf-anisotropy — KHR_materials_anisotropy on a glTF model (WP-B2).
+# AnisotropyStrengthTest.glb (CC0, Khronos sample): a grid of metal
+# spheres with anisotropyStrength rising across the rows; the file
+# carries TANGENT, which Bevy's anisotropy path needs. Needs the
+# pbr_anisotropy_texture Cargo feature (on). Registry:
+# gltf.material-extensions.
+
+name = "gltf-anisotropy"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.4]
+look_at = [0.0, 0.95, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/AnisotropyStrengthTest.glb"
+position = [0.0, 0.3, 0.0]
+scale = [0.25, 0.25, 0.25]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

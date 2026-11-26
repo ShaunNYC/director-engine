@@ -1,0 +1,104 @@
+# input-mouse-look — loop 13 (wave) pin for input.mouse-look.
+# A 12-frame scene: the camera starts looking at the player from
+# the front; TOML mouse-position events then drive mouse-look
+# (position DELTAS accumulate into yaw/pitch offsets applied to the
+# camera after apply_timeline). Tick 1 establishes the baseline
+# [0.5, 0.5] (no movement); tick 2 (+0.2 x) and tick 3 (+0.2 x)
+# yaw 72 degrees right in total (sensitivity 180 deg per 1.0 of
+# normalized delta); tick 4 (-0.2 y, mouse moved up) pitches 36
+# degrees up. Frame 11 is pinned with the camera yawed + pitched.
+# Landmark cubes (red +x, green -x, a tower at -z) make the yaw
+# visible. No player: mouse-look is camera-only.
+#
+# Hash-pinned via `director run --headless` (run-headless).
+
+name = "input-mouse-look"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+# Landmarks, so a yaw is visible in the frame.
+[[entity]]
+name = "red-east"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [3.0, 0.5, 0.0]
+color = [255, 80, 60]
+
+[[entity]]
+name = "green-west"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-3.0, 0.5, 0.0]
+color = [80, 220, 120]
+
+[[entity]]
+name = "tower-north"
+shape = "cube"
+size = [1.0, 3.0, 1.0]
+position = [0.0, 1.5, -4.0]
+color = [255, 220, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+[input]
+mouse_look = true
+
+# Tick 1: baseline (no movement). Tick 2-3: sweep right (+0.2 x
+# each). Tick 4: up (-0.2 y). Total: yaw +72 deg, pitch +36 deg.
+[[input.event]]
+tick = 1
+mouse = [0.5, 0.5]
+
+[[input.event]]
+tick = 2
+mouse = [0.7, 0.5]
+
+[[input.event]]
+tick = 3
+mouse = [0.9, 0.5]
+
+[[input.event]]
+tick = 4
+mouse = [0.9, 0.3]

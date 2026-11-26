@@ -1,0 +1,82 @@
+# anim-fox-bone-track — WP-E example: a param track on a bone.
+# Fox.glb plays "Survey"; `bone_mode = "add"` composes the track's
+# rotation after the clip's on the neck bone "b_Neck_04", so the fox
+# keeps its idle motion and turns its head 50 degrees over the shot.
+# The tail root "b_Tail01_012" gets a second track. Pose tracks are
+# written after Bevy's animation pass and before transform propagation
+# (rig::apply_pose_tracks); with "add", the rest pose is restored first
+# every frame, so frame N never sees frame N - 1.
+
+name = "anim-fox-bone-track"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+bone_mode = "add"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Survey"
+
+[[track]]
+name = "neck_turn"
+kind = "param"
+target = "entity.fox.bone.b_Neck_04.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.0, 50.0]
+
+[[track]]
+name = "tail_lift"
+kind = "param"
+target = "entity.fox.bone.b_Tail01_012.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [-40.0, 0.0, 0.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.8, 1.0, -1.8]
+[[track.keyframes]]
+frame = 11
+value = [1.8, 1.0, -1.8]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.4, 0.0]

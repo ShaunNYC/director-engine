@@ -1,0 +1,34 @@
+# particles-snow — snow proof scene (loop 10, `particles.cpu`).
+# Not a registry example (rain is the pinned one); the frame-12
+# hash is not pinned. One snow
+# emitter (80 particles, 10x10 m area, 6 m column) over a white
+# ground disc, 13 frames. Snow falls 1.2 m/s and sways, so frame 12
+# is mid-drift.
+
+name = "particles-snow"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "snow"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+seed = 7
+area = [10.0, 10.0]
+
+[entity.particles]
+effect = "snow"
+particles = 80
+height = 6.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

@@ -1,0 +1,39 @@
+# terrain-heightmap — heightmap terrain example scene (loop 10,
+# mechanisms.toml `terrain.heightmap`). PBR + the "day" environment
+# preset + one heightmap (20x20 m, amplitude 1.5 m, seed 7) and a
+# white sphere floating above it (y = 2.2, above the 1.5 m maximum
+# height — entities do not snap to the terrain in this round). The
+# same scene with the flat `kind = "terrain"` kit instead
+# (scenes/terrain-heightmap-off.toml) is the control: the diff is
+# the displacement itself. No [[light]] section: the preset
+# synthesises its own sun light. No camera tracks: the default pose
+# (-2.5, 4.5, 9.0) looking at the origin.
+
+name = "terrain-heightmap"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "hills"
+kind = "heightmap"
+position = [0.0, 0.0, 0.0]
+seed = 7
+size = [20.0, 20.0]
+
+[entity.heightmap]
+amplitude = 1.5
+resolution = 48
+noise_scale = 4
+noise_octaves = 3
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 2.2, 0.0]
+color = [255, 255, 255]

@@ -1,0 +1,65 @@
+# grammar-kit — registry example for scene.entity-kit (mechanisms.toml).
+# All four kit kinds in one scene, with the instancing fields exercised:
+# a terrain (seeded hills), a line of trees, one house, two walkers.
+# Kit parts are named name#<i>_<part> even at count 1 (ground#0_ground),
+# so tracks would target e.g. "far_trees#2_foliage". Pinned frame-0 raw
+# hash lives in mechanisms.toml (mechanism scene.entity-kit).
+
+name = "grammar-kit"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [24.0, 14.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+seed = 5
+
+[[entity]]
+name = "far_trees"
+kind = "tree"
+position = [0.0, 0.0, -4.0]
+color = [70, 120, 75]
+count = 5
+placement = "line"
+spacing = 2.5
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [-4.0, 0.0, 2.0]
+color = [225, 210, 180]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [3.0, 0.0, 3.0]
+color = [90, 90, 160]
+count = 2
+placement = "line"
+spacing = 1.6
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 12.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, -2.0]

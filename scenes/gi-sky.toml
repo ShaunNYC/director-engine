@@ -1,0 +1,36 @@
+# gi-sky — GI example scene (loop 9, mechanisms.toml `gi.sky`).
+# PBR + the "day" environment preset + `[gi] mode = "sky"`.
+# A white sphere over a white disc: with no albedo variation the only
+# shading is the lighting itself, so the GI directionality reads
+# directly — the top of the sphere takes sky light, the underside
+# takes dark ground light, and the ground disc takes sky light. The
+# same scene without `[gi]` (flat `AmbientLight`) is the control:
+# uniform ambient, no top/bottom difference. No [[light]] section:
+# the preset synthesises its own sun light. No camera tracks: the
+# default pose (-2.5, 4.5, 9.0) looking at the origin.
+
+name = "gi-sky"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[gi]
+mode = "sky"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

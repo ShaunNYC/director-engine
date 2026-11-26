@@ -1,0 +1,56 @@
+# gltf-model-factors-toon — WP-I1 in toon: the toon re-materialing
+# derives its bands from the base colour and the base-colour texture,
+# so a model takes `base_color` / `base_color_texture` (and
+# per_material) there; roughness / metalness are refused (the toon
+# shader has no such model). Middle: steel-blue factor on the texture;
+# right: texture dropped, flat cream.
+
+name = "gltf-model-factors-toon"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.1, 4.2]
+look_at = [0.0, 0.75, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.6, -1.0]
+intensity = 4000.0
+
+[[light]]
+kind = "point"
+position = [-2.5, 2.5, 2.0]
+intensity = 3000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "plain"
+model = "models/CesiumMan.glb"
+position = [-1.3, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[entity]]
+name = "factor"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+base_color = [110, 130, 170]
+
+[[entity]]
+name = "flat"
+model = "models/CesiumMan.glb"
+position = [1.3, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+base_color = [235, 228, 215]
+base_color_texture = "drop"

@@ -1,0 +1,59 @@
+# reflections-probe — reflection-probe example scene (loop 10, wave 2,
+# mechanisms.toml `reflections.probe`). PBR + the "day" environment
+# preset + one `[reflections.probe]` carrying a contrasting "sunset"
+# cubemap over a 4x3x4 box around the origin.
+#
+# Two identical polished metal spheres (roughness 0.15, metalness 1.0):
+# the one INSIDE the probe box reflects the warm sunset sky, the one
+# OUTSIDE it has no env map at all (no `[gi]` — the view carries only
+# flat ambient, which has no diffuse term on a pure metal), so the
+# inside/outside contrast reads the probe directly. The mid-grey ground
+# disc inside the box also takes the probe's diffuse. The same scene
+# without the probe (scenes/reflections-probe-off.toml) is the control.
+# No [[light]] section: the preset synthesises its own sun light. No
+# camera tracks: the default pose (-2.5, 4.5, 9.0) looking at the origin.
+
+name = "reflections-probe"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[reflections.probe]
+preset = "sunset"
+position = [0.0, 1.0, 0.0]
+size = [4.0, 3.0, 4.0]
+falloff = 0.25
+intensity = 1.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [128, 128, 128]
+
+[[entity]]
+name = "ball-in"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "ball-out"
+shape = "sphere"
+size = [1.0]
+position = [3.5, 1.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0

@@ -1,0 +1,19 @@
+# level-two-file-room — loop 12 (§9) include fragment.
+# A mergeable fragment: entities only. It is NOT a runnable scene
+# (no name/style/duration) — it is pulled into `level-two-file.toml`
+# via [[include]] and must render identically to the same entities
+# inlined in `level-two-file-inlined.toml`.
+
+[[entity]]
+name = "crate"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.0, 0.5, 0.0]
+color = [200, 120, 60]
+
+[[entity]]
+name = "pillar"
+shape = "cube"
+size = [0.5, 2.0, 0.5]
+position = [-2.0, 1.0, 0.0]
+color = [120, 120, 140]

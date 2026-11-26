@@ -1,0 +1,80 @@
+# camera-lens-roll — registry example for camera.lens and camera.roll.
+# One unnamed [[camera]] in the lens form: focal_length (mm) on a
+# sensor_height (mm) gate gives the vertical fov
+# 2 atan(sensor_height / (2 focal_length)) (three.js
+# PerspectiveCamera.setFocalLength / filmGauge). A
+# `camera.focal_length` param track zooms 24 mm -> 70 mm while the
+# camera holds its pose, and a `camera.roll` param track tilts the
+# horizon from 0 to 20 degrees about the view axis (applied after the
+# look-at). The row of posts and the ground edge show the horizon
+# tilt; the zoom narrows the view onto the cube. PBR, 640x360, 16
+# frames.
+
+name = "camera-lens-roll"
+style = "pbr"
+duration_frames = 16
+width = 640
+height = 360
+
+[[camera]]
+focal_length = 24.0
+sensor_height = 24.0
+position = [0.0, 1.6, 9.0]
+look_at = [0.0, 1.0, 0.0]
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 3000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [40.0, 40.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 170, 120]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [0.0, 0.6, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.3, 2.0, 0.3]
+position = [0.0, 1.0, -3.0]
+color = [235, 120, 100]
+count = 9
+placement = "line"
+spacing = 1.5
+
+[[track]]
+name = "zoom"
+kind = "param"
+target = "camera.focal_length"
+[[track.keyframes]]
+frame = 0
+value = 24.0
+easing = "cubic_in_out"
+[[track.keyframes]]
+frame = 15
+value = 70.0
+
+[[track]]
+name = "tilt"
+kind = "param"
+target = "camera.roll"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 15
+value = 20.0

@@ -1,0 +1,84 @@
+# entity-lights-oit — WP-H2 with order-independent transparency: three
+# alpha-blended glass lanterns (a `placement = "line"` row of spheres,
+# `alpha_mode = "blend"`) each carry a warm point light at their
+# centre, behind a blended blue pane. The lights are ordinary clustered
+# point lights; OIT only changes how the transparent surfaces resolve,
+# so the lanterns light the opaque floor and posts and are seen through
+# the pane.
+name = "entity-lights-oit"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[transparency]
+order_independent = true
+
+[[camera]]
+position = [0.6, 2.4, 4.2]
+look_at = [0.0, 0.8, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 300.0
+
+[[entity]]
+name = "pane"
+shape = "cube"
+size = [3.0, 1.6, 0.02]
+position = [0.0, 0.8, 0.8]
+color = [40, 90, 255]
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.45
+cull_mode = "none"
+
+[[entity]]
+name = "lantern"
+shape = "sphere"
+size = [0.22]
+position = [-1.2, 0.7, -0.4]
+color = [255, 200, 140]
+count = 3
+placement = "line"
+step = [1.2, 0.0, 0.0]
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.35
+cull_mode = "none"
+unlit = true
+[entity.light]
+kind = "point"
+intensity = 20000.0
+color = [255, 190, 120]
+range = 6.0
+radius = 0.05
+
+[[entity]]
+name = "post"
+shape = "cylinder"
+size = [0.12, 1.8]
+position = [-1.8, 0.9, -1.4]
+color = [220, 220, 220]
+count = 4
+placement = "line"
+step = [1.2, 0.0, 0.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "bob"
+kind = "translation"
+target = "pane"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.8, 0.8]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 1.0, 1.0]

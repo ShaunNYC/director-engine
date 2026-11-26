@@ -1,0 +1,48 @@
+# gltf-model-per-material — WP-I1: [entity.material.per_material]
+# targets single materials of a multi-material model by glTF name or
+# "#<index>". CompareClearcoat.glb has three materials ("green glossy"
+# #0, "green rough" #1, "green clearcoat" #2, all textured). Table-wide:
+# roughness 0.6 for every material. "green glossy": a red base-colour
+# factor over its texture. "#2": gold, metal, texture-free (both
+# textures dropped), its own roughness winning over the table-wide one.
+# "green rough" keeps the file's colour with the table-wide roughness.
+# Control: gltf-clearcoat.toml (no table). Registry:
+# gltf.material-factors.
+
+name = "gltf-model-per-material"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CompareClearcoat.glb"
+position = [0.0, 0.6, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+roughness = 0.6
+[entity.material.per_material."green glossy"]
+base_color = [255, 80, 70]
+[entity.material.per_material."#2"]
+base_color = [255, 190, 90]
+base_color_texture = "drop"
+metallic_roughness_texture = "drop"
+metalness = 1.0
+roughness = 0.2
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

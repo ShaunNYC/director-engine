@@ -1,0 +1,26 @@
+# Negative (WP-E1): a clip weight track on an entry that also has a
+# fade_in — two drivers for one weight. Must exit 1 naming the rule.
+name = "gltf-crossfade-conflict-neg"
+style = "pbr"
+duration_frames = 8
+width = 160
+height = 90
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+fade_in = 4
+
+[[track]]
+name = "w"
+kind = "param"
+target = "entity.fox.clip.Walk.weight"
+[[track.keyframes]]
+frame = 0
+value = 0.5

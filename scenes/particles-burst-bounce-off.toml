@@ -1,0 +1,35 @@
+# particles-burst-bounce-off — control for
+# scenes/particles-burst-bounce.toml: identical except both simulated
+# emitters are removed.
+
+name = "particles-burst-bounce-off"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 110, 120]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]

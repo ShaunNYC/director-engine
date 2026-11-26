@@ -1,0 +1,60 @@
+# material-clearcoat — StandardMaterial clearcoat (WP-B2).
+# Three rough red spheres under one sun: left plain, middle a glossy
+# clear coat (clearcoat = 1, clearcoat_perceptual_roughness = 0.08,
+# a sharp second highlight over the rough base), right a satin coat
+# (clearcoat_perceptual_roughness = 0.45, a broad sheen). Control:
+# scenes/material-clearcoat-off.toml (the clearcoat keys removed).
+# Registry: material.clearcoat (pinned frame 0).
+
+name = "material-clearcoat"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "plain"
+shape = "sphere"
+size = [0.8]
+position = [-1.8, 1.0, 0.0]
+color = [170, 30, 30]
+[entity.material]
+roughness = 0.7
+
+[[entity]]
+name = "gloss-coat"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 1.0, 0.0]
+color = [170, 30, 30]
+[entity.material]
+roughness = 0.7
+clearcoat = 1.0
+clearcoat_perceptual_roughness = 0.08
+
+[[entity]]
+name = "satin-coat"
+shape = "sphere"
+size = [0.8]
+position = [1.8, 1.0, 0.0]
+color = [170, 30, 30]
+[entity.material]
+roughness = 0.7
+clearcoat = 1.0
+clearcoat_perceptual_roughness = 0.45
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

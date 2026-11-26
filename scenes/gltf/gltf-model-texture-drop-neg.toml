@@ -1,0 +1,23 @@
+# gltf-model-texture-drop-neg — negative (WP-I1): base_color_texture = "drop" on a model whose materials have no base-colour texture would do nothing: a hard error. Must exit 1 with no frame.
+
+name = "gltf-model-texture-drop-neg"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/Box.glb"
+position = [0.0, 0.6, 0.0]
+[entity.material]
+base_color_texture = "drop"

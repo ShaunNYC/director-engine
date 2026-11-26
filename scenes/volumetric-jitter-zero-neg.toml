@@ -1,0 +1,162 @@
+# Negative: jitter = 0 is the default (no dither) and would change nothing.
+name = "volumetric-jitter-zero-neg"
+style = "pbr"
+duration_frames = 3
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[light]]
+kind = "point"
+position = [0.0, 10.0, 0.0]
+intensity = 20.0
+
+[[light]]
+name = "beam"
+kind = "spot"
+position = [0.0, 16.5, -29.5]
+direction = [0.0, -0.75, 0.66]
+intensity = 1500000.0
+color = [200, 215, 255]
+outer_angle = 18.0
+inner_angle = 8.0
+range = 40.0
+volumetric = true
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [22.0, 0.1, 44.0]
+position = [0.0, -0.05, -11.0]
+color = [70, 70, 75]
+
+[[entity]]
+name = "bar_0"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [-1.0, 15.0, -28.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_1"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [-0.6, 15.0, -28.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_2"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [-0.2, 15.0, -28.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_3"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [0.2, 15.0, -28.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_4"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [0.6, 15.0, -28.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_5"
+shape = "cube"
+size = [0.12, 1.6, 0.12]
+position = [1.0, 15.0, -28.2]
+color = [60, 55, 50]
+
+
+[[entity]]
+name = "pier_0"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -30.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_1"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -26.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_2"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -22.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_3"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -18.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_4"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -14.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_5"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -10.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_6"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -6.0]
+color = [90, 88, 85]
+
+[[entity]]
+name = "pier_7"
+shape = "cube"
+size = [1.2, 22.0, 1.2]
+position = [-6.0, 11.0, -2.0]
+color = [90, 88, 85]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [7.0, 1.6, -8.0]
+[[track.keyframes]]
+frame = 2
+value = [7.0, 1.6, -7.4]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-1.0, 7.0, -24.0]
+
+[volumetrics]
+density = 0.035
+absorption = 0.05
+scattering = 0.5
+ambient_intensity = 0.0
+light_intensity = 3.0
+step_count = 48
+jitter = 0.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]

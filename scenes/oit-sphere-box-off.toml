@@ -1,0 +1,76 @@
+# oit-sphere-box-off — control for scenes/oit-sphere-box.toml: the same scene without the
+# [transparency] table, so Bevy sorts the transparent meshes by their
+# centres (the ordering artefact OIT fixes). Description of the scene:
+#
+# oit-sphere-box — order-independent transparency (WP-B4,
+# `transparency.order-independent`). A red alpha-blended sphere sits
+# inside an alpha-blended glass box whose six faces are all drawn
+# (cull_mode = "none"). Both meshes have the same centre, so Bevy's
+# per-mesh sort cannot put the sphere between the box's back and front
+# faces, and inside the box mesh the faces are drawn in index order,
+# not depth order. Without OIT (scenes/oit-sphere-box-off.toml, the same
+# scene without [transparency]) the far faces cover the near ones and
+# the sphere sits wholly in front of or behind the box; with
+# order_independent = true each pixel is blended far to near.
+
+name = "oit-sphere-box-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+
+[[camera]]
+position = [2.2, 2.4, 3.6]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [1.6, 1.6, 1.6]
+position = [0.0, 1.0, 0.0]
+color = [30, 90, 255]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.45
+cull_mode = "none"
+roughness = 0.1
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.55]
+position = [0.0, 1.0, 0.0]
+color = [255, 40, 30]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.85
+roughness = 0.2
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "box_turn"
+kind = "rotation_euler"
+target = "box"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 45.0, 0.0]

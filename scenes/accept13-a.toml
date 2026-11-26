@@ -1,0 +1,110 @@
+name = "accept13-a"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [80, 160, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 2.0, 0.0]
+color = [255, 80, 40]
+
+[entity.collider]
+shape = "ball"
+size = [0.5]
+
+[entity.rigid-body]
+kind = "dynamic"
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [10.0, 0.5, 10.0]
+position = [0.0, -0.25, 0.0]
+color = [255, 255, 255]
+
+[entity.collider]
+shape = "cuboid"
+size = [10.0, 0.5, 10.0]
+
+[entity.rigid-body]
+kind = "static"
+
+[physics]
+gravity = [0.0, -120.0, 0.0]
+substeps = 6
+
+[input]
+player = "player"
+axes = ["move_x", "move_z"]
+move_x_axis = "move_x"
+move_z_axis = "move_z"
+move_speed = 6.0
+
+[[input.event]]
+tick = 1
+axis = "move_x"
+value = 1.0
+
+[[input.event]]
+tick = 6
+axis = "move_x"
+value = 0.0
+
+[character]
+player = "player"
+half_extents = [0.5, 0.5, 0.5]
+gravity = 20.0
+
+[state.values]
+score = 0.0
+
+[[zone]]
+name = "goal"
+entity = "player"
+center = [0.35, 1.0, 0.0]
+size = [0.3, 2.0, 0.3]
+
+[[behaviour]]
+name = "score-on-goal"
+condition = { type = "zone", zone = "goal", on = "enter" }
+action = [
+  { type = "set_state", state = "score", value = 1.0 },
+  { type = "emit_event", event = "goal_reached" },
+]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 8.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 3.0, 8.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]

@@ -1,0 +1,94 @@
+# preview-reflector-auto-exposure — WP-K K2 shard gate. A planar
+# reflector (its mirrored camera renders before the main camera),
+# auto-exposure, volumetric fog and a moving camera. The same defect
+# as preview-reflector-channel-grade: before the K2 fix the
+# auto-exposure pass ran from inside every camera's render (a plain
+# query over all metered views), flipped the main camera's ping-pong
+# before its main pass and so marked the main texture as cleared: the main pass loaded the previous frame's pixels,
+# and a `--frame-range` shard differed from the full render.
+# Gate: tests/preview_identity.rs.
+
+name = "preview-reflector-auto-exposure"
+style = "pbr"
+duration_frames = 9
+width = 320
+height = 180
+
+[[camera]]
+look_at = [0.0, 0.6, -2.0]
+ev100 = 4.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 40.0
+
+[[light]]
+kind = "spot"
+position = [1.5, 5.0, -3.0]
+direction = [-0.3, -1.0, 0.2]
+intensity = 150000.0
+color = [190, 210, 255]
+outer_angle = 22.0
+inner_angle = 10.0
+range = 20.0
+volumetric = true
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [16.0, 16.0]
+position = [0.0, 0.0, -2.0]
+color = [12, 12, 14]
+[entity.material]
+roughness = 0.3
+
+[entity.reflector]
+strength = 0.9
+fresnel = 0.3
+volumetrics = true
+
+[[entity]]
+name = "back"
+shape = "cube"
+size = [16.0, 4.0, 0.4]
+position = [0.0, 2.0, -9.0]
+color = [40, 42, 50]
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.05]
+count = 7
+placement = "line"
+step = [1.2, 0.0, -0.9]
+position = [-3.6, 0.5, 0.5]
+color = [40, 30, 20]
+[entity.material]
+emissive = [60.0, 30.0, 8.0]
+[entity.light]
+kind = "point"
+intensity = 120.0
+color = [255, 170, 90]
+range = 6.0
+
+[volumetrics]
+density = 0.08
+center = [0.0, 3.0, -3.0]
+size = [16.0, 6.0, 14.0]
+ambient_intensity = 0.0
+step_count = 48
+
+[post]
+auto_exposure = true
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 6.0]
+[[track.keyframes]]
+frame = 8
+value = [0.8, 1.4, 5.2]

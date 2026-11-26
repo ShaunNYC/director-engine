@@ -1,0 +1,63 @@
+# reflector-streaks — WP-I4: an anisotropic reflection blur. A dark
+# glossy floor reflects a line of small emissive flames (each carrying a
+# point light). `blur = 0.004` with `blur_stretch = 12`: the kernel is
+# 12x longer along the on-screen direction of the floor's normal
+# (vertical here) than across, so each flame's reflection becomes a
+# vertical streak, the wet-floor look built from a generic knob.
+# Control: reflector-streaks-off.toml (no blur_stretch: the same blur,
+# round). Registry: reflections.planar-blur.
+
+name = "reflector-streaks"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.2, 6.0]
+look_at = [0.0, 0.6, -2.0]
+ev100 = 4.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 40.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [16.0, 16.0]
+position = [0.0, 0.0, -2.0]
+color = [12, 12, 14]
+[entity.material]
+roughness = 0.3
+
+[entity.reflector]
+strength = 0.9
+fresnel = 0.3
+blur = 0.004
+blur_stretch = 12.0
+
+[[entity]]
+name = "back"
+shape = "cube"
+size = [16.0, 4.0, 0.4]
+position = [0.0, 2.0, -9.0]
+color = [40, 42, 50]
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.05]
+count = 7
+placement = "line"
+step = [1.2, 0.0, -0.9]
+position = [-3.6, 0.5, 0.5]
+color = [40, 30, 20]
+[entity.material]
+emissive = [60.0, 30.0, 8.0]
+[entity.light]
+kind = "point"
+intensity = 120.0
+color = [255, 170, 90]
+range = 6.0

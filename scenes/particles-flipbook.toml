@@ -1,0 +1,84 @@
+# particles-flipbook — simulated-emitter example (mechanisms.toml
+# `particles.flipbook`). The particle texture is the repo's 64x64 test
+# image assets/textures/test-tiles.png, read as a 4x4 sprite sheet
+# (flipbook = [4, 4]): its first row is red, yellow, blue, green, its
+# second row blue, green, red, yellow, and so on.
+#   * "sheet" (flipbook_mode = "loop", flipbook_fps = 8): one burst of
+#     particles at frame 0, all the same age, so they show the same
+#     cell and step to the next one every 3 frames at 24 fps
+#     (8 cells per second).
+#   * "life" (flipbook_mode = "lifetime"): continuous emission; each
+#     particle runs through all 16 cells once over its own 1 s life,
+#     so particles of different ages show different cells.
+# Control: scenes/particles-flipbook-off.toml (flipbook keys removed):
+# every particle shows the whole 4x4 sheet.
+
+name = "particles-flipbook"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0]
+position = [0.0, 0.0, 0.0]
+color = [60, 64, 70]
+
+[[entity]]
+name = "sheet"
+kind = "particles"
+position = [-1.4, 1.2, 0.0]
+size = [0.55]
+seed = 2
+[entity.emitter]
+shape = "box"
+shape_size = [1.6, 1.0, 0.4]
+speed = [0.05, 0.1]
+lifetime = [10.0, 10.0]
+blend = "opaque"
+texture = "../assets/textures/test-tiles.png"
+flipbook = [4, 4]
+flipbook_fps = 8.0
+flipbook_mode = "loop"
+[[entity.emitter.burst]]
+count = 6
+frame = 0
+
+[[entity]]
+name = "life"
+kind = "particles"
+position = [1.5, 0.3, 0.0]
+size = [0.35]
+seed = 4
+[entity.emitter]
+rate = 12
+prewarm_frames = 24
+direction = [0.0, 1.0, 0.0]
+spread = 15.0
+speed = [1.6, 1.8]
+lifetime = [1.0, 1.0]
+blend = "opaque"
+texture = "../assets/textures/test-tiles.png"
+flipbook = [4, 4]
+flipbook_mode = "lifetime"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.6, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 0.0]

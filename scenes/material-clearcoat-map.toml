@@ -1,0 +1,58 @@
+# material-clearcoat-map — the clearcoat texture slot (WP-B2).
+# Two matte blue panels lit by two point lights: left, a stripes
+# pattern drives [entity.material.maps.clearcoat] (pattern = "mask",
+# Bevy clearcoat_texture, red channel): only the stripes carry the
+# glossy coat, so the highlights break up into bands; right, a uniform
+# clearcoat = 1 for reference. Needs the
+# pbr_multi_layer_material_textures Cargo feature (on). Control:
+# scenes/material-clearcoat-map-off.toml (both panels uncoated).
+# Registry: material.clearcoat-map (pinned frame 0).
+
+name = "material-clearcoat-map"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.5, 5.0]
+look_at = [0.0, 1.5, 0.0]
+
+[[light]]
+kind = "point"
+position = [-2.0, 1.5, 3.0]
+intensity = 20000.0
+
+[[light]]
+kind = "point"
+position = [2.0, 1.5, 3.0]
+intensity = 20000.0
+
+[[entity]]
+name = "mapped"
+shape = "plane"
+size = [2.2, 2.2]
+position = [-1.25, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [40, 60, 160]
+[entity.material]
+roughness = 0.9
+clearcoat_perceptual_roughness = 0.35
+[entity.material.pattern]
+kind = "stripes"
+cells = [6, 1]
+gap_width = 0.45
+[entity.material.maps.clearcoat]
+pattern = "mask"
+
+[[entity]]
+name = "plain"
+shape = "plane"
+size = [2.2, 2.2]
+position = [1.25, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [40, 60, 160]
+[entity.material]
+roughness = 0.9
+clearcoat = 1.0
+clearcoat_perceptual_roughness = 0.35

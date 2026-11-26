@@ -1,0 +1,83 @@
+# material-flags — StandardMaterial switches (WP-B2), fog preset.
+# Front row: lit sphere vs unlit = true (flat base colour, no
+# lighting); an orange plane turned AWAY from the camera that is
+# visible only because cull_mode = "none" + double_sided = true (the
+# back face is drawn and lit with the flipped normal); a sphere with
+# cull_mode = "front" (its inside is drawn). Back row, deep in the
+# fog: a fogged sphere vs fog_enabled = false (unfogged). Control:
+# scenes/material-flags-off.toml (the keys removed: the plane
+# disappears, every sphere is lit and fogged). Registry:
+# material.flags (pinned frame 0).
+
+name = "material-flags"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "foggy"
+fog_density = 0.06
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[entity]]
+name = "lit"
+shape = "sphere"
+size = [0.6]
+position = [-2.4, 1.0, 1.0]
+color = [60, 170, 90]
+
+[[entity]]
+name = "unlit"
+shape = "sphere"
+size = [0.6]
+position = [-1.0, 1.0, 1.0]
+color = [60, 170, 90]
+[entity.material]
+unlit = true
+
+[[entity]]
+name = "back-plane"
+shape = "plane"
+size = [1.6, 1.6]
+position = [0.8, 1.2, 1.0]
+rotation = [-90.0, 0.0, 0.0]
+color = [230, 160, 40]
+[entity.material]
+cull_mode = "none"
+double_sided = true
+
+[[entity]]
+name = "inside-out"
+shape = "sphere"
+size = [0.6]
+position = [2.5, 1.0, 1.0]
+color = [80, 120, 220]
+[entity.material]
+cull_mode = "front"
+
+[[entity]]
+name = "far-fogged"
+shape = "sphere"
+size = [1.2]
+position = [-4.0, 4.0, -14.0]
+color = [200, 40, 40]
+
+[[entity]]
+name = "far-clear"
+shape = "sphere"
+size = [1.2]
+position = [4.0, 4.0, -14.0]
+color = [200, 40, 40]
+[entity.material]
+fog_enabled = false
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [24.0]
+position = [0.0, 0.0, -6.0]
+color = [200, 200, 200]

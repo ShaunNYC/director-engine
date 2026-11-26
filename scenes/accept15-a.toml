@@ -1,0 +1,54 @@
+# Acceptance A (loop 15) — speedlines + halftone, from the docs alone.
+# ASSERTION: a toon scene with a speedlines emitter (yaw 90 aims travel along
+# world -Z; area[0]=12 is the travel extent, height=2.0 the vertical
+# cross-section, area[1]=3.0 the depth cross-section; stretch OMITTED so the
+# 12.0 per-effect default applies) and a static hero cube over a dark ground
+# disc, plus a [post] halftone table (strength 0.8 is the switch, dot_size 4 px,
+# angle 45 deg, black dots), renders white streaks elongated along the travel
+# axis, deterministically, with the halftone dot pattern over the frame.
+# NOT a registry pin. 13 frames, 640x360, default camera pose, day preset.
+
+name = "accept15-a"
+style = "toon"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [30, 30, 40]
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "speedlines"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+rotation = [0.0, 90.0, 0.0]
+seed = 7
+area = [12.0, 3.0]
+size = [0.05]
+
+[entity.particles]
+effect = "speedlines"
+particles = 120
+height = 2.0
+speed = 1.0
+# stretch intentionally OMITTED: per-effect default for speedlines is 12.0.
+
+[post]
+halftone_strength = 0.8
+halftone_dot_size = 4
+halftone_angle = 45.0
+halftone_color = [0, 0, 0]

@@ -1,0 +1,81 @@
+# reflector-fog — WP-I4: volumetric fog in a planar reflection. A
+# volumetric spot light draws a shaft through a fog box over a mirror
+# floor; `volumetrics = true` on the reflector gives the mirrored camera
+# the main camera's VolumetricFog, so the shaft and the haze appear in
+# the reflection too (the fog march of the mirrored view starts at its
+# oblique near plane, the floor, so only the floor-to-object part of the
+# path is fogged there). Control: reflector-fog-off.toml (the key
+# removed: the haze stops at the waterline). Registry:
+# reflections.planar-fog.
+
+name = "reflector-fog"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.2, 6.0]
+look_at = [0.0, 0.6, -2.0]
+ev100 = 4.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 40.0
+
+[[light]]
+kind = "spot"
+position = [1.5, 5.0, -3.0]
+direction = [-0.3, -1.0, 0.2]
+intensity = 150000.0
+color = [190, 210, 255]
+outer_angle = 22.0
+inner_angle = 10.0
+range = 20.0
+volumetric = true
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [16.0, 16.0]
+position = [0.0, 0.0, -2.0]
+color = [12, 12, 14]
+[entity.material]
+roughness = 0.3
+
+[entity.reflector]
+strength = 0.9
+fresnel = 0.3
+volumetrics = true
+
+[[entity]]
+name = "back"
+shape = "cube"
+size = [16.0, 4.0, 0.4]
+position = [0.0, 2.0, -9.0]
+color = [40, 42, 50]
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.05]
+count = 7
+placement = "line"
+step = [1.2, 0.0, -0.9]
+position = [-3.6, 0.5, 0.5]
+color = [40, 30, 20]
+[entity.material]
+emissive = [60.0, 30.0, 8.0]
+[entity.light]
+kind = "point"
+intensity = 120.0
+color = [255, 170, 90]
+range = 6.0
+
+[volumetrics]
+density = 0.08
+center = [0.0, 3.0, -3.0]
+size = [16.0, 6.0, 14.0]
+ambient_intensity = 0.0
+step_count = 48

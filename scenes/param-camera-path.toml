@@ -1,0 +1,125 @@
+# param-camera-path — registry example for timeline.interpolation and
+# timeline.easings (mechanisms.toml). The camera flies through five
+# keys with `interpolation = "catmull_rom"` (Bevy's
+# CubicCardinalSpline::new_catmull_rom: the path passes through every
+# key with a continuous tangent), each segment timed by a different
+# easing (cubic_in_out, back_out, a cubic_bezier, sine_in_out). A
+# `kind = "param"` track on `camera.fov` zooms with quintic_out, and the
+# named lamp moves on its own Catmull-Rom path (`light.lamp.position`).
+# The control scene param-camera-path-off.toml uses the same keys and
+# easings with straight-line (linear) segments and no param tracks, so
+# the frames between keys differ while the key frames (0, 8, 16, 24,
+# 35) put the camera at the same positions. PBR, 640x360, 36 frames.
+
+name = "param-camera-path"
+style = "pbr"
+duration_frames = 36
+width = 640
+height = 360
+
+[[light]]
+name = "lamp"
+kind = "point"
+position = [2.0, 3.0, 2.0]
+intensity = 40000.0
+color = [255, 230, 200]
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 1500.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "pillar"
+shape = "cube"
+size = [0.4, 2.0, 0.4]
+position = [-1.8, 1.0, -1.2]
+color = [255, 120, 110]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.4]
+position = [1.6, 0.4, -1.0]
+color = [120, 220, 140]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [8.0]
+position = [0.0, 0.0, 0.0]
+color = [220, 220, 220]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+interpolation = "catmull_rom"
+[[track.keyframes]]
+frame = 0
+value = [-5.0, 2.0, 4.0]
+easing = "cubic_in_out"
+[[track.keyframes]]
+frame = 8
+value = [-1.0, 3.0, 5.5]
+easing = "back_out"
+[[track.keyframes]]
+frame = 16
+value = [3.5, 2.5, 4.0]
+easing = { cubic_bezier = [0.42, 0.0, 0.58, 1.0] }
+[[track.keyframes]]
+frame = 24
+value = [5.0, 1.5, 0.0]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 35
+value = [3.0, 4.0, -4.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 0.5, 0.0]
+
+# --- param tracks: param-camera-path-off.toml is this file without this block ---
+[[track]]
+name = "zoom"
+kind = "param"
+target = "camera.fov"
+[[track.keyframes]]
+frame = 0
+value = 0.78539816
+easing = "quintic_out"
+[[track.keyframes]]
+frame = 35
+value = 0.45
+
+[[track]]
+name = "lamp_path"
+kind = "param"
+target = "light.lamp.position"
+interpolation = "catmull_rom"
+[[track.keyframes]]
+frame = 0
+value = [2.0, 3.0, 2.0]
+[[track.keyframes]]
+frame = 12
+value = [-2.0, 2.0, 2.0]
+[[track.keyframes]]
+frame = 24
+value = [-2.0, 3.0, -2.0]
+[[track.keyframes]]
+frame = 35
+value = [2.0, 2.0, -2.0]

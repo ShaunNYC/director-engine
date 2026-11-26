@@ -1,0 +1,30 @@
+# grammar-minimal — registry example for scene.top-level (mechanisms.toml).
+# The smallest working scene: top-level keys only, one light, one cube on
+# a disc, no tracks at all. With no camera tracks the camera sits at the
+# default pose (-2.5, 4.5, 9.0) looking at the origin. Pinned frame-0 raw
+# hash lives in mechanisms.toml (mechanism scene.top-level).
+
+name = "grammar-minimal"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

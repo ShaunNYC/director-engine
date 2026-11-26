@@ -1,0 +1,63 @@
+# material-anisotropy — StandardMaterial anisotropy (WP-B2).
+# Three metal spheres: left isotropic, middle brushed
+# (anisotropy_strength = 0.9: the highlight stretches along the
+# sphere's tangent direction), right brushed and turned a quarter
+# turn (anisotropy_rotation = 1.5708 rad: the streak runs the other
+# way). Needs the pbr_anisotropy_texture Cargo feature (on).
+# Control: scenes/material-anisotropy-off.toml (anisotropy keys
+# removed). Registry: material.anisotropy (pinned frame 0).
+
+name = "material-anisotropy"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.6, 6.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "plain"
+shape = "sphere"
+size = [0.8]
+position = [-1.8, 1.0, 0.0]
+color = [200, 200, 210]
+[entity.material]
+roughness = 0.35
+metalness = 1.0
+
+[[entity]]
+name = "brushed"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 1.0, 0.0]
+color = [200, 200, 210]
+[entity.material]
+roughness = 0.35
+metalness = 1.0
+anisotropy_strength = 0.9
+
+[[entity]]
+name = "brushed-turned"
+shape = "sphere"
+size = [0.8]
+position = [1.8, 1.0, 0.0]
+color = [200, 200, 210]
+[entity.material]
+roughness = 0.35
+metalness = 1.0
+anisotropy_strength = 0.9
+anisotropy_rotation = 1.5708
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

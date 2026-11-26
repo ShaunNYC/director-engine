@@ -1,0 +1,34 @@
+# particles-fire — fire proof scene (loop 10, `particles.cpu`).
+# Not a registry example (rain is the pinned one); the frame-12
+# hash is not pinned. One fire
+# emitter (60 particles, 2x2 m area, 3 m column) over a white
+# ground disc, 13 frames. Fire rises 1.8 m/s, shrinks as it burns
+# out (1.3x to 0.4x) and flickers, so frame 12 shows the shrink.
+
+name = "particles-fire"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "fire"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+seed = 7
+area = [2.0, 2.0]
+
+[entity.particles]
+effect = "fire"
+particles = 60
+height = 3.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

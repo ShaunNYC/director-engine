@@ -1,0 +1,56 @@
+# ambient-light-off — control for scenes/ambient-light.toml: the same
+# room without the ambient keys, so the camera gets Bevy's default
+# flat ambient light (white x 80 cd/m²).
+
+name = "ambient-light-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.6, 5.0]
+look_at = [0.0, 0.8, 0.0]
+
+[[light]]
+name = "lamp"
+kind = "point"
+position = [1.6, 2.2, 1.2]
+intensity = 60000.0
+color = [255, 190, 130]
+range = 12.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 140, 130]
+
+[[entity]]
+name = "back-wall"
+shape = "cube"
+size = [10.0, 4.0, 0.2]
+position = [0.0, 2.0, -2.5]
+color = [170, 170, 180]
+
+[[entity]]
+name = "pillar"
+shape = "cylinder"
+size = [0.35, 2.4]
+position = [-1.2, 1.2, -0.4]
+color = [200, 200, 205]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.9, 0.9, 0.9]
+position = [0.6, 0.45, 0.2]
+color = [180, 60, 50]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [-0.2, 0.5, 1.2]
+color = [230, 230, 230]

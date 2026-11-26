@@ -1,0 +1,82 @@
+# anim-fox-attach — WP-E3 example: objects hanging from glTF nodes.
+# Fox.glb walks (its clip clock is the frame index). A small sphere
+# "marker" hangs from the head bone "b_Head_05" at the bone's origin, a
+# cube "tag" hangs from the tail tip "b_Tail03_014" with a local offset,
+# and the Box.glb model "crate" hangs from the right hand bone. The
+# attached objects inherit the node's global transform, the Fox's 0.01
+# scale included, so their local position / scale are in the bone's
+# units (centimetres here). Bevy's transform propagation runs after the
+# animation pass in the same frame: no lag between bone and object.
+
+name = "anim-fox-attach"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [12.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 120, 255]
+parent = "fox/b_Head_05"
+
+[[entity]]
+name = "tag"
+shape = "cube"
+size = [6.0, 6.0, 6.0]
+position = [0.0, 12.0, 0.0]
+color = [230, 40, 40]
+parent = "fox/b_Tail03_014"
+
+[[entity]]
+name = "crate"
+model = "models/Box.glb"
+position = [0.0, 8.0, 0.0]
+scale = [10.0, 10.0, 10.0]
+parent = "fox/b_RightHand_08"
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.8, 1.0, -1.8]
+[[track.keyframes]]
+frame = 11
+value = [1.8, 1.0, -1.8]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.4, 0.0]

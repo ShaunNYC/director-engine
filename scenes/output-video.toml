@@ -1,0 +1,76 @@
+# output-video — encode settings and audio for `director finish`
+# (mechanisms.toml `output.video`, `scene.fps`): 29.97 fps as the exact
+# pair [30000, 1001], an H.265 encode at crf 22 / preset fast, and a
+# supplied audio file (relative to this file, hashed into manifest.json;
+# padded with silence to the 24-frame video, 0.801 s). The settings are
+# recorded in manifest.json at render time; finish reads them:
+#   director render scenes/output-video.toml --out renders/ov
+#   director finish renders/ov renders/ov.mp4
+# Pixels do not depend on any of this (orbit-like content, no knob in
+# seconds), so there is no -off control: the render equals the same
+# scene without fps / [output].
+
+name = "output-video"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+fps = [30000, 1001]
+
+[output.video]
+codec = "h265"
+crf = 22
+preset = "fast"
+audio = "../assets/audio/chime.wav"
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [2.5, 0.5, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

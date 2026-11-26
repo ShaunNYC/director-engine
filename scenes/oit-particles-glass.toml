@@ -1,0 +1,72 @@
+# oit-particles-glass — order-independent transparency (WP-B4,
+# `transparency.order-independent`). An alpha-blended particle column
+# (one simulated emitter, soft disc sprites) rises through a vertical
+# blue glass pane (alpha_mode = "blend", alpha 0.45) that cuts it in
+# half. The emitter is one mesh and the pane another, so Bevy's
+# per-mesh sort draws every particle either before or after the pane:
+# without OIT (scenes/oit-particles-glass-off.toml, the same scene
+# without [transparency]) the particles behind the pane are drawn over
+# it as if they were in front. With order_independent = true each
+# particle fragment is blended at its own depth, so the particles
+# behind the pane are tinted blue and the ones in front are not.
+
+name = "oit-particles-glass"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[transparency]
+order_independent = true
+
+[[camera]]
+position = [2.6, 1.8, 3.6]
+look_at = [0.0, 1.2, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "pane"
+shape = "cube"
+size = [2.4, 2.4, 0.02]
+position = [0.0, 1.2, 0.0]
+color = [40, 90, 255]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.45
+cull_mode = "none"
+
+[[entity]]
+name = "smoke"
+kind = "particles"
+position = [0.0, 0.1, 0.0]
+seed = 11
+size = [0.22]
+color = [255, 210, 60]
+
+[entity.emitter]
+rate = 30
+prewarm_frames = 48
+shape = "box"
+shape_size = [1.2, 0.2, 1.2]
+direction = [0.0, 1.0, 0.0]
+spread = 15.0
+speed = [0.5, 0.8]
+lifetime = [2.5, 3.0]
+alpha_over_life = [[0.0, 0.0], [0.1, 0.9], [0.8, 0.9], [1.0, 0.0]]
+blend = "alpha"
+sprite = "soft"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

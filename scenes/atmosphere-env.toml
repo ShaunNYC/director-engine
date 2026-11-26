@@ -1,0 +1,51 @@
+# atmosphere-env — `[atmosphere] environment_light = true`: Bevy's
+# AtmosphereEnvironmentMapLight renders the atmosphere into a cubemap
+# and filters it into the diffuse and specular environment light, so
+# the white sphere takes the warm low-sun sky colour on its sun side
+# and the blue zenith on top. The sun sits 10 degrees above the
+# horizon, in frame. Static on purpose: Bevy 0.20.1 filters this light
+# one frame behind the sky, so the engine refuses it next to anything
+# that changes the sky (sun / atmosphere tracks, a moving or cutting
+# camera). Compare with atmosphere.toml frame 0 minus the light, or
+# render this file without the environment_light line. 640x360, 1 frame.
+name = "atmosphere-env"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[atmosphere]
+environment_light = true
+
+[[light]]
+name = "sun"
+kind = "directional"
+direction = [0.0, -0.17, 0.985]
+intensity = 3000.0
+shadows = true
+sun_disk_angle = 2.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [40.0, 40.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 125, 110]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.8]
+position = [-1.0, 0.8, 0.0]
+color = [235, 235, 235]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [1.2, 0.5, -0.5]
+color = [200, 90, 70]
+
+[[camera]]
+position = [0.0, 1.2, 5.0]
+look_at = [0.0, 2.2, -5.0]

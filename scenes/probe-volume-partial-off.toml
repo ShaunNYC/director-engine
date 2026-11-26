@@ -1,0 +1,45 @@
+# probe-volume-partial-off — control for probe-volume-partial.toml: the
+# same skybox-lit set (Bevy's GeneratedEnvironmentMapLight on the view,
+# no direct light) without the irradiance volume. Both matte spheres take
+# their diffuse light from the sky. 640x360, 1 frame.
+name = "probe-volume-partial-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-equirect.png"
+brightness = 1000.0
+environment_light = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+[entity.material]
+roughness = 1.0
+
+[[entity]]
+name = "inside"
+shape = "sphere"
+size = [0.6]
+position = [-1.0, 0.7, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 1.0
+
+[[entity]]
+name = "outside"
+shape = "sphere"
+size = [0.6]
+position = [1.0, 0.7, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 1.0
+
+[[camera]]
+position = [0.0, 1.6, 4.2]
+look_at = [0.0, 0.7, 0.0]

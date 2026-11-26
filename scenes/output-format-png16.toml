@@ -1,0 +1,76 @@
+# output-format-png16 — [output] format = "png16" (mechanisms.toml
+# `output.format`): 16-bit sRGB RGBA PNG frames. The pipeline is the
+# png8 one (same tonemapping, same dither); only the render target is
+# Rgba16Unorm, and the CPU applies the sRGB curve at 16 bits, so
+# round(v / 257) of each sample is the png8 value or one code away:
+#   director render scenes/output-format-png16.toml --out renders/ofp
+#   director render scenes/output-format-png16.toml --format png8 --out renders/ofp8
+# The same scene as scene-linear EXR: scenes/output-format-exr.toml.
+
+name = "output-format-png16"
+style = "pbr"
+duration_frames = 12
+width = 320
+height = 180
+
+[output]
+format = "png16"
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 40000.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [1.4, 0.6, 0.4]
+color = [255, 140, 60]
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [60, 70, 80]
+
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-1.0, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 11
+value = [0.3, 0.5, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.5, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

@@ -1,0 +1,29 @@
+# particles-speedlines-off — control scene for
+# `particles.speedlines` (loop 15). Identical to
+# scenes/particles-speedlines.toml except the speedlines emitter
+# is removed: the hero cube over the dark ground disc under the
+# day preset. `director diff` between the two renders is the
+# speedlines mechanism's pixel footprint.
+
+name = "particles-speedlines-off"
+style = "toon"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "hero"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [30, 30, 40]

@@ -1,0 +1,32 @@
+# skybox-toon — `[skybox]` in style toon with the "stack" layout:
+# assets/textures/test-sky-stack.png holds six 32x32 checker faces
+# stacked vertically in cubemap layer order (+X, -X, +Y, -Y, +Z, -Z).
+# The skybox draws behind the toon-shaded objects; the toon shader
+# does not sample environment maps, so `environment_light` is refused
+# here (pbr only). 640x360, 1 frame.
+name = "skybox-toon"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-stack.png"
+layout = "stack"
+brightness = 800.0
+
+[[light]]
+kind = "directional"
+direction = [0.4, -0.8, -0.4]
+intensity = 2000.0
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.8]
+position = [0.0, 0.8, 0.0]
+color = [220, 120, 80]
+
+[[camera]]
+position = [2.5, 1.5, 3.5]
+look_at = [0.0, 1.2, 0.0]

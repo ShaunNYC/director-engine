@@ -1,0 +1,99 @@
+# light-cookie-color-fog — colour cookies cut coloured volumetric shafts (fork: RGB bake + fog sampling).
+# * spot light straight above the set, masked by a procedural grid pattern with a red cell
+#   colour and a blue gap colour, output = "color", color = true: the cone is cut into a
+#   red/blue grille of shafts in the fog;
+# * directional light slanted across the fog box, masked by a procedural 6x6 grid with the
+#   same red/blue colours: a broad red/blue striped shaft slants through the fog.
+# No `occludes` anywhere: the cut comes from the fog shader alone.
+# Control: scenes/light-cookie-color-fog-off.toml (same cookies with only the two
+# `color = true` lines deleted: the same shafts and floor projection in greyscale luma).
+# Registry: light.cookie-color, light.cookie-fog.
+
+name = "light-cookie-color-fog"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[volumetrics]
+density = 0.35
+absorption = 0.1
+scattering = 0.4
+ambient_intensity = 0.0
+step_count = 96
+center = [0.0, 3.0, 0.0]
+size = [10.0, 6.0, 10.0]
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.5, 0.0]
+direction = [0.0, -1.0, 0.0]
+intensity = 250000.0
+range = 20.0
+inner_angle = 0.0
+outer_angle = 28.0
+volumetric = true
+
+[light.cookie]
+color = true
+output = "color"
+scale = [1.0, 1.0]
+rotation = 20.0
+contrast = 1.5
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.25
+bevel = 0.02
+cell_color = [255, 0, 0]
+gap_color = [0, 0, 255]
+resolution = 256
+
+[[light]]
+kind = "directional"
+direction = [0.4, -0.8, -0.45]
+intensity = 10000.0
+shadows = true
+volumetric = true
+
+[light.cookie]
+color = true
+output = "color"
+size = [18.0, 18.0]
+tiled = false
+center = [0.0, 0.0, 0.0]
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [6, 6]
+gap_width = 0.25
+bevel = 0.02
+cell_color = [255, 0, 0]
+gap_color = [0, 0, 255]
+resolution = 256
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [5.5, 2.6, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 0.0]

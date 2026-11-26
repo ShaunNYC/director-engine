@@ -1,0 +1,60 @@
+# shader-patch-flat — pinned example for `shader-patch.flat`
+# (mechanisms.toml). Same sphere scene as spec-sphere-flat.toml; the
+# only difference is the [shader-patch] table (a blue mix at 0.5).
+# Base scene: spec-sphere-flat.toml.
+
+name = "shader-patch-flat"
+style = "flat"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [255, 80, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 7.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 2.0, 7.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 1.0, 0.0]
+
+[shader-patch]
+hook = "flat.fragment_color"
+code = """
+color = mix(color, vec3<f32>(0.2, 0.5, 1.0), tint);
+"""
+
+[shader-patch.uniforms]
+tint = 0.5

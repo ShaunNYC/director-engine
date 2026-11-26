@@ -1,0 +1,45 @@
+name = "gltf-fox-nooutline"
+style = "toon"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 1000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Same Fox as gltf-fox-toon.toml, but `outline = false`: no shell on any
+# Fox mesh. Loop-7 proof scene: its f0 hash must equal the pre-loop-7 Fox
+# toon pin (e488c4e1…, rendered when glTF meshes got no outline at all) —
+# bit-identical, proving outline=false restores the old render exactly.
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+animation = "Walk"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+outline = false
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.7, 3.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.35, 0.0]

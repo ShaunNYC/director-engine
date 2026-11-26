@@ -1,0 +1,71 @@
+# style-toon-many-lights — twelve coloured point lights in the toon
+# style (WP9). One [[light]] row expands (count + placement = "ring")
+# into 12 short-range point lights around two white props, each with a
+# seeded hue across the colour wheel. The per-light `color` / `range` /
+# `count` keys switch the toon shader onto the general light loop
+# (Bevy's clustered point lights): every light that reaches a fragment
+# adds to the summed light the cel bands quantise, and the bands take
+# the hue of the light mix, so each light paints its own coloured patch
+# on the floor and the props, with its own shadow cubemap.
+# Twin: scenes/style-toon-many-lights-pbr.toml (same set, style pbr).
+# Registry: light.many.
+
+name = "style-toon-many-lights"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[lighting]
+max_shadowed_point_lights = 12
+point_shadow_map_size = 256
+
+[[light]]
+kind = "point"
+position = [0.0, 1.5, 0.0]
+intensity = 12000.0
+count = 12
+placement = "ring"
+ring_radius = 2.6
+range = 4.0
+color = [255, 70, 50]
+hue_variation = 180.0
+seed = 3
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 205]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-0.7, 0.5, 0.0]
+rotation = [0.0, 20.0, 0.0]
+color = [230, 230, 230]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.55]
+position = [0.8, 0.55, 0.2]
+color = [230, 230, 230]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 6.5, 8.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]

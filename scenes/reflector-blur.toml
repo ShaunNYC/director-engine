@@ -1,0 +1,123 @@
+# reflector-blur — reflections.planar with every look knob (WP-D1):
+# the reflector.toml scene with a noise normal map on the floor, the
+# reflection blurred (blur 0.012 of the frame height), offset by the
+# normal map's tilt (distortion 0.03), a Fresnel term (0.5) and a cool
+# tint; `strength` is animated by a param track (0.7 -> 0.3) — a
+# rippled wet floor built from generic knobs.
+# 640x360, 12 frames.
+name = "reflector-blur"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.5, -0.8, -0.4]
+intensity = 2500.0
+shadows = true
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [14.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [25, 25, 30]
+[entity.material]
+roughness = 0.25
+normal_strength = 0.5
+noise_scale = 12
+noise_seed = 7
+[entity.reflector]
+strength = 0.7
+blur = 0.012
+distortion = 0.03
+fresnel = 0.5
+tint = [200, 210, 255]
+resolution_scale = 0.5
+
+[[entity]]
+name = "glow_a"
+shape = "sphere"
+size = [0.3]
+position = [-2.2, 0.9, -1.5]
+color = [40, 40, 40]
+[entity.material]
+emissive = [6.0, 1.5, 0.3]
+
+[[entity]]
+name = "glow_b"
+shape = "sphere"
+size = [0.3]
+position = [0.0, 1.4, -2.2]
+color = [40, 40, 40]
+[entity.material]
+emissive = [0.3, 2.5, 6.0]
+
+[[entity]]
+name = "glow_c"
+shape = "sphere"
+size = [0.3]
+position = [2.2, 0.7, -1.2]
+color = [40, 40, 40]
+[entity.material]
+emissive = [1.0, 6.0, 1.0]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.8, 0.8, 0.8]
+position = [0.9, 0.4, 0.2]
+rotation = [0.0, 30.0, 0.0]
+color = [210, 60, 50]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.35]
+position = [-2.0, 0.6, 0.8]
+color = [60, 120, 230]
+
+[[track]]
+name = "ball_move"
+kind = "translation"
+target = "ball"
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 0.6, 0.8]
+[[track.keyframes]]
+frame = 11
+value = [1.5, 1.0, 1.0]
+
+[[track]]
+name = "cam_dolly"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-1.0, 1.8, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [1.2, 1.4, 5.5]
+
+[[track]]
+name = "cam_dolly_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.5, 0.0]
+
+[[track]]
+name = "refl_strength"
+kind = "param"
+target = "entity.floor.reflector.strength"
+[[track.keyframes]]
+frame = 0
+value = 0.7
+[[track.keyframes]]
+frame = 11
+value = 0.3

@@ -1,0 +1,119 @@
+# hierarchy-parent: `parent = "<entity>"` builds a group. The hub
+# (a cylinder) slides and turns on two tracks; its children follow,
+# with their position / rotation / scale (and tracks) local to the
+# parent: an arm with a ball on its end (a grandchild), a cone cap,
+# and a torus that also spins on its own local track.
+# Control: hierarchy-parent-off.toml (same entities, transforms
+# pre-composed to world space at frame 0, no parent keys) renders
+# frame 0 byte-identical; from frame 1 only the hub moves there.
+name = "hierarchy-parent"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.6, -0.7, -0.4]
+intensity = 4000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [-3.0, 3.0, 4.0]
+intensity = 300.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 6.0]
+position = [0.0, 0.0, 0.0]
+color = [170, 160, 150]
+
+[[entity]]
+name = "hub"
+shape = "cylinder"
+size = [0.375, 1.0]
+position = [-1.5, 0.5, 0.0]
+color = [200, 200, 210]
+
+[[entity]]
+name = "arm"
+shape = "cube"
+size = [1.5, 0.125, 0.125]
+position = [1.0, 0.25, 0.0]
+color = [220, 120, 60]
+parent = "hub"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.25]
+position = [0.75, 0.0, 0.0]
+color = [90, 150, 220]
+parent = "arm"
+
+[[entity]]
+name = "cap"
+shape = "cone"
+size = [0.375, 0.5]
+position = [0.0, 0.75, 0.0]
+color = [230, 190, 60]
+parent = "hub"
+
+[[entity]]
+name = "ring"
+shape = "torus"
+size = [0.375, 0.125]
+position = [-0.75, 0.25, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [120, 200, 120]
+parent = "hub"
+
+[[track]]
+kind = "translation"
+target = "hub"
+[[track.keyframes]]
+frame = 0
+value = [-1.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [1.5, 0.5, 0.0]
+
+[[track]]
+kind = "rotation_euler"
+target = "hub"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 180.0, 0.0]
+
+# A child's own track is local to its parent.
+[[track]]
+kind = "rotation_euler"
+target = "ring"
+[[track.keyframes]]
+frame = 0
+value = [90.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [90.0, 0.0, 270.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

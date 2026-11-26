@@ -1,0 +1,52 @@
+# soft-shadows-toon — `soft_shadow_size` in style "toon": the scene
+# has one directional light and nothing that turns the toon light loop
+# on, so toon takes its key-light path, which mixes Bevy's shadow
+# factor (here the PCSS result, from Bevy's own shadow fetch) into the
+# shadow colour and keeps the gradient. Under the light loop (a spot
+# light, a cookie, `lights = "scene"`, ...) the cel bands would
+# quantise the penumbra away, so soft keys are refused there. Compare
+# with the same file without `soft_shadow_size`. 640x360, 1 frame.
+name = "soft-shadows-toon"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.55, -0.6, -0.58]
+intensity = 1500.0
+shadows = true
+soft_shadow_size = 3.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 195]
+
+[[entity]]
+name = "post_a"
+shape = "cube"
+size = [0.2, 2.4, 0.2]
+position = [-1.2, 1.2, 0.0]
+color = [200, 90, 70]
+
+[[entity]]
+name = "post_b"
+shape = "cube"
+size = [0.2, 2.4, 0.2]
+position = [0.4, 1.2, -0.4]
+color = [90, 150, 210]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.35]
+position = [1.5, 0.35, 0.6]
+color = [120, 190, 110]
+
+[[camera]]
+position = [0.0, 3.2, 5.5]
+look_at = [0.0, 0.5, -0.5]

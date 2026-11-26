@@ -1,0 +1,38 @@
+# material-normal — noise normal map (loop 9, Engineer C).
+# A PBR sphere with a normal map derived from the same seeded
+# value-noise fBm heightfield (normal_strength = 1.5, seed 42, 4 cells,
+# 3 octaves). The map perturbs the surface normal per texel, so the
+# sphere's shading breaks up instead of shading smooth. PBR only:
+# toon/flat have no normal model. Registry: material.normal-map
+# (pinned frame 0).
+
+name = "material-normal"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [150, 140, 130]
+
+[entity.material]
+noise_seed = 42
+noise_scale = 4
+noise_octaves = 3
+normal_strength = 1.5
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

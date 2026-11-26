@@ -1,0 +1,44 @@
+# material-clearcoat-map-off — control for scenes/material-clearcoat-map.toml
+# (WP-B2): the same panels with the clearcoat keys, the clearcoat map
+# and its pattern removed. Its frame must differ from the
+# material-clearcoat-map pin.
+
+name = "material-clearcoat-map-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.5, 5.0]
+look_at = [0.0, 1.5, 0.0]
+
+[[light]]
+kind = "point"
+position = [-2.0, 1.5, 3.0]
+intensity = 20000.0
+
+[[light]]
+kind = "point"
+position = [2.0, 1.5, 3.0]
+intensity = 20000.0
+
+[[entity]]
+name = "mapped"
+shape = "plane"
+size = [2.2, 2.2]
+position = [-1.25, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [40, 60, 160]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "plain"
+shape = "plane"
+size = [2.2, 2.2]
+position = [1.25, 1.5, 0.0]
+rotation = [90.0, 0.0, 0.0]
+color = [40, 60, 160]
+[entity.material]
+roughness = 0.9

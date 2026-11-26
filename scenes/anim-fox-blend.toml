@@ -1,0 +1,72 @@
+# anim-fox-blend — registry example for animation.blending (loop 12).
+# Fox.glb playing "Walk" (weight 0.7) and "Run" (weight 0.3) at the
+# same time, from the same start frame, in PBR over 6 frames. Both
+# clips seek from FrameTick ((N/24) mod duration each); Bevy mixes
+# the active animations normalized by the weight sum (a 70/30 mix;
+# see docs/mechanisms.md §19 — the loop-12 comment here called it a
+# sequential lerp, which was wrong). Pinned frame-5 raw hash lives in
+# mechanisms.toml (mechanism animation.blending). The frame-5 hash
+# must differ from animation.skeletal's frame 5: that difference IS
+# the blend proof.
+
+name = "anim-fox-blend"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+mode = "loop"
+speed = 1.0
+weight = 0.7
+start_frame = 0
+
+[[animation]]
+target = "fox"
+clip = "Run"
+mode = "loop"
+speed = 1.0
+weight = 0.3
+start_frame = 0
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, -5.5]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 1.5, -5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 0.5, 0.0]

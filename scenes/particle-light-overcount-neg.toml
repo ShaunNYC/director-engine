@@ -1,0 +1,19 @@
+# particle-light-overcount-neg — WP-H3 negative: light_count above max_particles is a hard error (lights that could never carry a particle).
+
+name = "particle-light-overcount-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.0, 1.0, 0.0]
+size = [0.05]
+[entity.emitter]
+max_particles = 16
+rate = 50.0
+light_count = 32
+light_intensity = 100.0
+light_range = 1.0

@@ -1,0 +1,54 @@
+# shadow-point — test scene for point-light shadows in toon/flat
+# (loop 10, wave 2). A minimal night-ish scene: one cube on a white
+# ground disc, ONE point light low to the side at [5, 2, 3], no
+# [environment] preset (so no preset sun is synthesised and nothing
+# overrides the authored light). The cube casts a long shadow across
+# the disc toward -X/-Z.
+#
+# PBR has shown this shadow since loop 6 (every PointLight spawns
+# with shadow_maps_enabled: true); toon/flat did not sample it until
+# loop 10. Compare the same scene across styles: the shadow patch
+# must now darken in all three. Compare against the pre-loop-10
+# binary's toon/flat renders to prove the mechanism moves pixels.
+# `intensity` is in candela-ish units (600 = the loop-6 reference).
+
+name = "shadow-point"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [5.0, 2.0, 3.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

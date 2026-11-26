@@ -1,0 +1,114 @@
+# spring-fox-walk — WP-J1: a spring tail on a walking Fox, with the
+# passes that must see the same pose. The Fox plays "Walk" and moves
+# along a translation track, so the chain is driven by the clip and by
+# the model's motion through the world (the simulation is in world
+# space). gravity droops the tail, a gusty wind (deterministic noise of
+# scene time, wind_turbulence / wind_frequency / wind_seed) pushes it
+# sideways. A marker sphere hangs from the tip node "b_Tail03_014": it
+# follows the simulated tail in the same frame (the step runs before
+# transform propagation). The floor is a planar reflector and a
+# reflection probe is baked at frame 12: both see the simulated pose
+# (the bake run re-simulates frames 0..11 first).
+
+name = "spring-fox-walk"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[probe]]
+name = "room"
+kind = "reflection"
+source = "bake"
+position = [0.0, 0.6, 0.0]
+size = [6.0, 3.0, 6.0]
+bake_size = 32
+bake_frame = 12
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 40, 45]
+[entity.material]
+roughness = 0.3
+[entity.reflector]
+strength = 0.8
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, -1.2]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "chrome"
+shape = "sphere"
+size = [0.3]
+position = [-0.8, 0.3, 0.4]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 120, 255]
+parent = "fox/b_Tail03_014"
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+stiffness = 0.8
+damping = 0.3
+gravity = 0.6
+wind = [1.5, 0.0, 0.0]
+wind_turbulence = 0.6
+wind_frequency = 1.5
+wind_seed = 7
+
+[[track]]
+name = "fox_path"
+kind = "translation"
+target = "fox"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, -1.2]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.0, 1.2]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [2.0, 0.9, 0.6]
+[[track.keyframes]]
+frame = 47
+value = [2.0, 0.9, 0.6]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.3, 0.0]

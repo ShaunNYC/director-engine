@@ -1,0 +1,62 @@
+# anim-fox-mask — WP-E1 example: bone masks (Bevy AnimationGraph mask
+# groups). "Run" animates the whole Fox except the subtree of
+# "b_Spine02_03" (chest, neck, head, front legs); "Survey" animates only
+# that subtree. The back half runs while the front half looks around.
+# Each masked entry gets its own mask group; the targets it must not
+# touch join the group (the subtrees are found by node name).
+
+name = "anim-fox-mask"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Run"
+exclude_bones = ["b_Spine02_03"]
+
+[[animation]]
+target = "fox"
+clip = "Survey"
+bones = ["b_Spine02_03"]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.6, 0.9, -1.6]
+[[track.keyframes]]
+frame = 11
+value = [1.6, 0.9, -1.6]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.35, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.35, 0.0]

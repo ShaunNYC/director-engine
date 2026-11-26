@@ -1,0 +1,61 @@
+# input-declared — loop 12 (Team 1) input-declaration scene.
+# An [input] table with NO events: it renders under `director render`
+# (the render-path guard only hard-errors on [input] EVENTS,
+# [[behaviour]] or [[zone]]), so it is the `renders` example scene
+# for `input.keyboard` / `input.mouse` — the declaration parses, the
+# render path tolerates it, and the live path is covered by the
+# windowed smoke test in check_game_loop (xvfb). Live input itself
+# is never pinned: it is wall-clock event-driven by nature.
+
+name = "input-declared"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+
+[input]
+player = "player"
+axes = ["move_x", "move_z"]
+move_x_axis = "move_x"
+move_z_axis = "move_z"
+move_speed = 6.0
+jump_height = 1.0
+jump_ticks = 12
+dead_zone = 0.2
+axis_curve = "smoothstep"
+key_repeat = true

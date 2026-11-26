@@ -1,0 +1,72 @@
+# phys-drop-run — loop 13 (stepping): physics + gameplay in `director run`.
+# A dynamic ball (radius 0.5) dropped from y = 2.0 under pure gravity
+# (no initial velocity — the fall is entirely the solver's doing, so a
+# frozen physics clock shows up as a frozen ball). It rests on the
+# static ground at y ≈ 0.5 after ~33 ticks (1.5 m fall at 9.81 m/s²).
+# 60 frames: the gate asserts the run-mode frame at tick 45 differs
+# from tick 0 AND the state trace shows the ball's y falling from 2.0
+# to ≈0.5 — both must fail on the loop-12 code, where the physics
+# clock stays paused forever in run mode. The frame-5 pin is the only
+# pinned hash (short horizon: long-horizon pixel pins are forbidden
+# for physics scenes — the solver amplifies ±1 LSB across ticks, see
+# mechanisms.toml physics.determinism). The same scene renders under
+# `director render`; render-mode hashes are the untouched-path check.
+
+name = "phys-drop-run"
+style = "pbr"
+duration_frames = 60
+width = 640
+height = 360
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+restitution_iterations = 1
+sleep_threshold_linear = 0.15
+sleep_threshold_angular = 0.15
+time_to_sleep = 0.5
+sleeping = true
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 1.0, 8.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 2.0, 0.0]
+color = [255, 80, 60]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [3.5, 2.8, 5.5]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 0.0]

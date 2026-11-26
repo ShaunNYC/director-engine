@@ -1,0 +1,55 @@
+# spec-sphere-toon — knob-sensitivity probe scene (mechanisms.toml).
+# A sphere has every surface normal, so NdotL and NdotH sweep
+# continuously across it: every toon band/spec knob moves pixels here.
+# (On orbit's cube the faces sit at fixed NdotL 0.873 / +/-0.436 /
+# -0.873 and NdotH never reaches 0.92 in 24 frames, so the spec/shadow
+# knobs are unobservable there.) No
+# [style-params] table: this is the unmoved baseline; the probes add
+# one knob at a time (see scripts/check-mechanisms.py).
+
+name = "spec-sphere-toon"
+style = "toon"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [255, 80, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 7.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 2.0, 7.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 1.0, 0.0]

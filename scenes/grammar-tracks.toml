@@ -1,0 +1,108 @@
+# grammar-tracks — registry example for scene.tracks (mechanisms.toml).
+# A toon scene with every track kind the grammar has: the cube slides
+# left-to-right (translation, smoothstep), turns 180 degrees
+# (rotation_euler — RADIANS, [0, 0, 0] to [0, 3.14159, 0] — while the
+# entity `rotation` field would be degrees), and the key light swells
+# (scalar on "key_light"). The [style-params] knobs are deliberately
+# off-default and the outline is widened, so this frame differs from
+# plain toon orbit. Pinned frame-24 raw hash (25-frame render) lives in
+# mechanisms.toml (mechanism scene.tracks).
+
+name = "grammar-tracks"
+style = "toon"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[style-params]
+toon_spec_threshold = 0.97
+toon_rim_strength = 0.7
+
+[outline]
+width = 1.12
+
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [2.5, 0.5, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cube_rotation"
+kind = "rotation_euler"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+easing = "linear"
+[[track.keyframes]]
+frame = 47
+value = [0.0, 3.14159, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [6.0, 3.0, 6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.5, 0.0]
+
+[[track]]
+name = "key_light_intensity"
+kind = "scalar"
+target = "key_light"
+[[track.keyframes]]
+frame = 0
+value = 600.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 24
+value = 1200.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = 600.0
+easing = "linear"

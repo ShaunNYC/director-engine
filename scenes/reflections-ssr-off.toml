@@ -1,0 +1,60 @@
+# reflections-ssr-off — control for scenes/reflections-ssr.toml: the
+# identical scene with the `[reflections]` table removed. The floor
+# and metal sphere lose their reflections, so `director diff` between
+# the two renders isolates SSR. Not registered in mechanisms.toml; it
+# exists only as the control.
+
+name = "reflections-ssr-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [-2.0, 6.0, 6.0]
+intensity = 100000.0
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "red-ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.2, 0.0]
+color = [255, 40, 40]
+
+[entity.material]
+roughness = 0.3
+metalness = 0.0
+
+[[entity]]
+name = "metal-ball"
+shape = "sphere"
+size = [1.0]
+position = [2.2, 1.0, 0.5]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "white-block"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-2.2, 0.6, -1.0]
+color = [240, 240, 240]
+
+[entity.material]
+roughness = 0.6
+metalness = 0.0

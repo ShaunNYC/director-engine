@@ -1,0 +1,103 @@
+# particles-burst-bounce — simulated-emitter example (mechanisms.toml
+# `particles.emitter`). One burst of 60 particles at frame 0 from a
+# small sphere 2.5 m up, thrown outward in a 70-degree cone; gravity
+# pulls them down, they bounce on the ground plane (bounce 0.55,
+# friction 0.2) and every contact spawns 3 short-lived additive
+# children (`sub_emitter on = "collision"` -> the "sparks" emitter,
+# which has no emission of its own). The parents shrink and fade over
+# their 3 s life. A second sub-emitter fires on each parent's death.
+# Everything is a pure function of the frame index: rendering frame
+# 30 alone (--frame-range 30 30) steps the world from frame 0.
+# Control: scenes/particles-burst-bounce-off.toml (no emitters).
+
+name = "particles-burst-bounce"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 110, 120]
+
+[[entity]]
+name = "burst"
+kind = "particles"
+position = [0.0, 2.5, 0.0]
+size = [0.14]
+seed = 11
+[entity.emitter]
+max_particles = 60
+shape = "sphere"
+shape_size = [0.2]
+direction = [0.0, 1.0, 0.0]
+spread = 70.0
+speed = [2.0, 4.5]
+gravity = [0.0, -9.81, 0.0]
+drag = 0.1
+lifetime = [2.5, 3.0]
+size_over_life = [[0.0, 1.0], [1.0, 0.4]]
+color_over_life = [[0.0, 120, 200, 255], [1.0, 60, 90, 255]]
+alpha_over_life = [[0.0, 1.0], [0.8, 1.0], [1.0, 0.0]]
+sprite = "soft"
+blend = "alpha"
+emissive = 2.0
+collide_ground = true
+bounce = 0.55
+friction = 0.2
+[[entity.emitter.burst]]
+frame = 0
+count = 60
+[[entity.emitter.sub_emitter]]
+on = "collision"
+emitter = "sparks"
+count = 3
+inherit_velocity = 0.3
+[[entity.emitter.sub_emitter]]
+on = "death"
+emitter = "sparks"
+count = 4
+
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [0.06]
+seed = 12
+[entity.emitter]
+max_particles = 1200
+direction = [0.0, 1.0, 0.0]
+spread = 80.0
+speed = [1.0, 2.5]
+gravity = [0.0, -6.0, 0.0]
+lifetime = [0.25, 0.5]
+color_over_life = [[0.0, 255, 250, 210], [1.0, 255, 120, 20]]
+alpha_over_life = [[0.0, 1.0], [1.0, 0.0]]
+size_over_life = [[0.0, 1.0], [1.0, 0.3]]
+sprite = "soft"
+blend = "additive"
+emissive = 4.0
+collide_ground = true
+bounce = 0.3
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]

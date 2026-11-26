@@ -1,0 +1,67 @@
+# param-lights-off — control for param-lights.toml: the same scene with every
+# `kind = "param"` track removed and every static value unchanged, so
+# a frame of the animated scene that differs from this one shows the
+# param tracks took effect.
+
+name = "param-lights-off"
+style = "pbr"
+duration_frames = 36
+width = 640
+height = 360
+
+[[light]]
+name = "warm"
+kind = "point"
+position = [-3.0, 3.0, 2.0]
+intensity = 30000.0
+color = [255, 220, 180]
+
+[[light]]
+name = "cool"
+kind = "point"
+position = [3.0, 3.0, 2.0]
+intensity = 30000.0
+color = [180, 200, 255]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [230, 230, 230]
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [0.25]
+position = [1.4, 0.25, 0.8]
+color = [255, 200, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.6, 5.5]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 2.6, 5.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 0.5, 0.0]

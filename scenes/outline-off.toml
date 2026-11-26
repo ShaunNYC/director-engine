@@ -1,0 +1,70 @@
+# outline-off — same geometry as outline.toml, outlines disabled at the
+# scene level (`[outline] enabled = false`, the master switch). No entity
+# gets a shell, whatever its per-entity `outline` key says (none is set
+# here). The f0 hash differs from outline.toml's exactly by the shells;
+# pixel-check: no red shell pixels anywhere in the frame.
+# Same file rendered before loop 7 shows default black 1.06 shells (the
+# `[outline]` table was an unknown key then, silently ignored).
+name = "outline-off"
+style = "toon"
+duration_frames = 6
+width = 640
+height = 360
+
+[outline]
+enabled = false
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-1.5, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [1.5, 0.6, 0.0]
+color = [90, 200, 120]
+
+[[entity]]
+name = "plain"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, -2.0]
+color = [240, 200, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.5, 9.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 3.5, 9.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 0.5, 0.0]

@@ -1,0 +1,62 @@
+# style-toon-many-lights-pbr — the pbr twin of style-toon-many-lights
+# (WP9): the same twelve coloured point lights, set and camera.
+
+name = "style-toon-many-lights-pbr"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[lighting]
+max_shadowed_point_lights = 12
+point_shadow_map_size = 256
+
+[[light]]
+kind = "point"
+position = [0.0, 1.5, 0.0]
+intensity = 12000.0
+count = 12
+placement = "ring"
+ring_radius = 2.6
+range = 4.0
+color = [255, 70, 50]
+hue_variation = 180.0
+seed = 3
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [5.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 205]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-0.7, 0.5, 0.0]
+rotation = [0.0, 20.0, 0.0]
+color = [230, 230, 230]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.55]
+position = [0.8, 0.55, 0.2]
+color = [230, 230, 230]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 6.5, 8.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]

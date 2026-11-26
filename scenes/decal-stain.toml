@@ -1,0 +1,52 @@
+# decal-stain — forward decals (loop 10, Engineer F).
+# A ground stain (irregular seeded noise blotch, soft alpha falloff) and
+# a wall poster (hard-edged rect with a darker border frame), both as
+# [[decal]] quads floating just above their surfaces — no model edits.
+# Registry: decal.forward (pinned frame 0).
+
+name = "decal-stain"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+# Plain ground the stain lands on.
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [14.0, 14.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+# Wall the poster lands on: thin box, front face at z = -1.9.
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [4.0, 2.5, 0.2]
+position = [0.0, 1.25, -2.0]
+color = [180, 170, 150]
+
+# Ground stain: dark blotch on the floor in front of the wall.
+[[decal]]
+name = "stain"
+kind = "stain"
+position = [0.8, 0.02, 1.2]
+size = [3.0, 3.0]
+color = [70, 45, 25]
+seed = 11
+
+# Wall poster: red sign on the wall face (rotation [90,0,0] turns the
+# flat quad's +Y normal to +Z, facing the camera).
+[[decal]]
+name = "poster"
+kind = "poster"
+position = [0.0, 1.3, -1.88]
+rotation = [90.0, 0.0, 0.0]
+size = [1.6, 1.0]
+color = [200, 60, 50]
+seed = 0

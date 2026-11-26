@@ -1,0 +1,135 @@
+# room-chrome — a chrome sphere reflecting its room through a baked
+# reflection probe (WP-C2). The room of room-bounce-off.toml with a
+# mirror sphere on the floor; the probe is baked at the room centre
+# (128 x 128 faces, frame 0) and Bevy applies it parallax-corrected
+# against the room box, so the sphere shows the red and green walls,
+# the sunlit floor patch and the ceiling opening where they are. The
+# sphere is in the bake too (static scene at bake_frame). The control
+# room-chrome-off.toml has no probe: the sphere then reflects only
+# Bevy's flat ambient. 640x360, 1 frame.
+name = "room-chrome"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[probe]]
+name = "room"
+kind = "reflection"
+source = "bake"
+position = [0.0, 1.5, 0.0]
+# The influence box reaches into the walls (so no wall fragment sits
+# on its edge, where Bevy's weight is 0); the reflections are
+# projected onto a box 0.1 m outside the room's inner faces (a surface
+# lying exactly on the projection box flickers between two samples).
+size = [6.4, 3.4, 6.4]
+parallax_size = [6.2, 3.2, 6.2]
+bake_size = 128
+
+[[light]]
+name = "sun"
+kind = "directional"
+direction = [0.35, -1.0, 0.25]
+intensity = 100000.0
+shadows = true
+
+# The room: 6 x 3 x 6 m inside, 0.2 m thick walls, a 1.6 m square
+# opening in the ceiling (the only way in for the sun).
+[[entity]]
+name = "floor"
+shape = "cube"
+size = [6.4, 0.2, 6.4]
+position = [0.0, -0.1, 0.0]
+color = [200, 200, 200]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "ceiling_n"
+shape = "cube"
+size = [6.4, 0.2, 2.4]
+position = [0.0, 3.1, -2.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "ceiling_s"
+shape = "cube"
+size = [6.4, 0.2, 2.4]
+position = [0.0, 3.1, 2.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "ceiling_e"
+shape = "cube"
+size = [2.4, 0.2, 1.6]
+position = [2.0, 3.1, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "ceiling_w"
+shape = "cube"
+size = [2.4, 0.2, 1.6]
+position = [-2.0, 3.1, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "wall_red"
+shape = "cube"
+size = [0.2, 3.4, 6.4]
+position = [-3.1, 1.5, 0.0]
+color = [200, 40, 40]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "wall_green"
+shape = "cube"
+size = [0.2, 3.4, 6.4]
+position = [3.1, 1.5, 0.0]
+color = [40, 180, 60]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "wall_back"
+shape = "cube"
+size = [6.4, 3.4, 0.2]
+position = [0.0, 1.5, -3.1]
+color = [200, 200, 200]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "wall_front"
+shape = "cube"
+size = [6.4, 3.4, 0.2]
+position = [0.0, 1.5, 3.1]
+color = [200, 200, 200]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "block"
+shape = "cube"
+size = [0.8, 1.2, 0.8]
+position = [-1.4, 0.6, -1.2]
+rotation = [0.0, 20.0, 0.0]
+color = [200, 200, 200]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "chrome"
+shape = "sphere"
+size = [0.6]
+position = [0.6, 0.6, -0.6]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[camera]]
+position = [2.4, 1.7, 2.7]
+look_at = [-1.2, 1.0, -2.0]
+fov = 1.2
+ev100 = 14.0

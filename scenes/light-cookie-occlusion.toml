@@ -1,0 +1,96 @@
+# light-cookie-occlusion — cookie occlusion ([light.cookie] occludes = true).
+# * spot light (kind = "spot", 0 / 28 degree inner / outer cone) straight above the
+#   set, masked by a procedural grid pattern rotated 20 degrees, occludes = true:
+#   the cone is cut into a grille of shafts in the fog (the floor ellipse
+#   shows the same grid in both — a binary mask is unchanged by the 0.5 threshold);
+# * directional light slanted across the fog box, masked by a procedural grid
+#   (6x6 cells on an 18 m tile, tiled = false), occludes = true: a broad
+#   striped shaft slants through the fog. The tile (18 m) covers the fog box
+#   as seen along the light (needs 15.54 x 16.91 m).
+# Control: scenes/light-cookie-occlusion-off.toml (same lights and cookies,
+# occludes removed from both).
+# Registry: light.cookie-occlusion.
+
+name = "light-cookie-occlusion"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[volumetrics]
+density = 0.35
+absorption = 0.1
+scattering = 0.4
+ambient_intensity = 0.0
+step_count = 96
+center = [0.0, 3.0, 0.0]
+size = [10.0, 6.0, 10.0]
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.5, 0.0]
+direction = [0.0, -1.0, 0.0]
+intensity = 250000.0
+range = 20.0
+inner_angle = 0.0
+outer_angle = 28.0
+volumetric = true
+
+[light.cookie]
+occludes = true
+output = "mask"
+scale = [1.0, 1.0]
+rotation = 20.0
+contrast = 1.5
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.25
+bevel = 0.02
+resolution = 256
+
+[[light]]
+kind = "directional"
+direction = [0.4, -0.8, -0.45]
+intensity = 10000.0
+shadows = true
+volumetric = true
+
+[light.cookie]
+occludes = true
+size = [18.0, 18.0]
+tiled = false
+center = [0.0, 0.0, 0.0]
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [6, 6]
+gap_width = 0.25
+bevel = 0.02
+resolution = 256
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [5.5, 2.6, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 0.0]

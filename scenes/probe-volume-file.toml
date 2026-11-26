@@ -1,0 +1,71 @@
+# probe-volume-file — registry example for probe.irradiance. A
+# `[[probe]] kind = "irradiance"` volume (Bevy IrradianceVolume) of one
+# voxel, read from assets/textures/test-irradiance-volume.png (1 x 6
+# texels: the ambient cube's +X, -X, +Y, -Y, +Z, -Z colours red, green,
+# white, dark grey, blue, yellow). The matte sphere and cube inside the
+# 4 m box take that colour per facing direction: red on their +X side,
+# green on -X, blue toward the camera (+Z). The ground disc lies
+# outside the box and gets no volume light. A param track fades the
+# volume from 0 to 600 cd/m^2. The control probe-volume-file-off.toml
+# is the same file without the probe. 640x360, 12 frames.
+name = "probe-volume-file"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[probe]]
+name = "cube"
+kind = "irradiance"
+path = "../assets/textures/test-irradiance-volume.png"
+resolution = [1, 1, 1]
+position = [0.0, 1.2, 0.0]
+size = [4.0, 2.0, 4.0]
+intensity = 600.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 300.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [-0.7, 0.9, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 0.9
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [0.9, 0.9, 0.9]
+position = [0.8, 0.9, 0.0]
+rotation = [0.0, 35.0, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 0.9
+
+[[camera]]
+position = [0.0, 1.6, 4.2]
+look_at = [0.0, 0.9, 0.0]
+
+[[track]]
+name = "volume_fade"
+kind = "param"
+target = "probe.cube.intensity"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 11
+value = 600.0

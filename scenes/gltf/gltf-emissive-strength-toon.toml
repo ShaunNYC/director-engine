@@ -1,0 +1,32 @@
+# gltf-emissive-strength-toon — the same model in the toon style
+# (WP-B2): the toon re-materialing copies base colour and emissive,
+# so KHR_materials_emissive_strength is the one material extension
+# allowed outside pbr. Registry: gltf.material-extensions.
+
+name = "gltf-emissive-strength-toon"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CompareEmissiveStrength.glb"
+position = [0.0, 0.6, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

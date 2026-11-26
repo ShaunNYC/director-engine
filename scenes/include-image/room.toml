@@ -1,0 +1,21 @@
+# Fragment of scenes/include-image.toml. Paths here are relative to
+# THIS file's directory (scenes/include-image/).
+[[entity]]
+name = "crate"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [0.0, 0.6, 0.0]
+color = [255, 255, 255]
+
+[entity.material.maps.base_color]
+path = "../../assets/textures/test-tiles.png"
+
+[[light]]
+kind = "spot"
+position = [-1.5, 4.0, 1.0]
+direction = [0.3, -1.0, -0.2]
+intensity = 400000.0
+outer_angle = 40.0
+
+[light.cookie]
+path = "../../assets/textures/test-tiles.png"

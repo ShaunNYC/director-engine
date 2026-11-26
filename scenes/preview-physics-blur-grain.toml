@@ -1,0 +1,85 @@
+# preview-physics-blur-grain — gate scene for the preview contract with
+# [physics] under motion blur and film grain: two dynamic balls thrown
+# across a static floor (they fall, bounce and roll), a camera that
+# dollies, [motion-blur] and film_grain_strength. The solver state is
+# its step history, so a strided render (--stride / --preview) and a
+# --frame-range shard render every frame from 0 (saving the sampled
+# ones) and must save the same bytes as the same frames of the full
+# render (tests/preview_identity.rs).
+
+name = "preview-physics-blur-grain"
+style = "pbr"
+duration_frames = 12
+width = 320
+height = 180
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 8000.0
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [10.0, 1.0, 10.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [-2.5, 2.0, 0.0]
+color = [255, 80, 60]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+velocity = [6.0, -4.0, 0.0]
+
+[[entity]]
+name = "ball2"
+shape = "sphere"
+size = [0.35]
+position = [2.0, 1.2, -1.0]
+color = [80, 140, 255]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+velocity = [-5.0, 3.0, 1.5]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 2.8, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [2.0, 2.4, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]
+
+[motion-blur]
+enabled = true
+shutter_angle = 0.5
+samples = 1
+
+[post]
+film_grain_strength = 0.25

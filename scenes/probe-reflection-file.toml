@@ -1,0 +1,77 @@
+# probe-reflection-file — registry example for probe.reflection
+# (mechanisms.toml). A `[[probe]] kind = "reflection"` box around the
+# left chrome sphere carries its own image (the six checker faces of
+# assets/textures/test-sky-stack.png), filtered by Bevy's
+# GeneratedEnvironmentMapLight. The view environment light comes from
+# `[skybox]` (the gradient sky). The left sphere, inside the box,
+# reflects the checkers; the right sphere, outside it, reflects the
+# sky. A param track raises the probe intensity from 800 to 3000 cd/m^2
+# over the shot. The control probe-reflection-file-off.toml is the
+# same file without the probe. 640x360, 12 frames.
+name = "probe-reflection-file"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-equirect.png"
+brightness = 1000.0
+environment_light = true
+
+[[probe]]
+name = "left"
+kind = "reflection"
+path = "../assets/textures/test-sky-stack.png"
+layout = "stack"
+position = [-0.8, 0.7, 0.0]
+size = [1.6, 1.6, 1.6]
+intensity = 800.0
+
+[[light]]
+kind = "directional"
+direction = [0.0, -0.42, 0.9]
+intensity = 2000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "chrome_left"
+shape = "sphere"
+size = [0.7]
+position = [-0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "chrome_right"
+shape = "sphere"
+size = [0.7]
+position = [0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[camera]]
+position = [0.0, 1.1, 4.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[track]]
+name = "probe_gain"
+kind = "param"
+target = "probe.left.intensity"
+[[track.keyframes]]
+frame = 0
+value = 800.0
+[[track.keyframes]]
+frame = 11
+value = 3000.0

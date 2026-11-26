@@ -1,0 +1,18 @@
+# particle-light-orphan-neg — WP-H3 negative: a light_* key without light_count is a hard error (inert key).
+
+name = "particle-light-orphan-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.0, 1.0, 0.0]
+size = [0.05]
+[entity.emitter]
+max_particles = 16
+rate = 50.0
+light_intensity = 100.0
+light_range = 1.0

@@ -1,0 +1,60 @@
+# anim-fox-walk — registry example for animation.skeletal (loop 12).
+# Fox.glb playing its "Walk" clip via [[animation]] (mode loop,
+# speed 1.0, weight 1.0, start_frame 0) in PBR over 6 frames. Clip
+# time is a pure function of FrameTick: frame N shows clip time
+# (N/24) mod duration. Pinned frame-5 raw hash lives in
+# mechanisms.toml (mechanism animation.skeletal).
+
+name = "anim-fox-walk"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]  # file units are centimetres (POSITION spans ~155); 0.01 -> ~1.5 units long
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+mode = "loop"
+speed = 1.0
+weight = 1.0
+start_frame = 0
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, -5.5]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 1.5, -5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 5
+value = [0.0, 0.5, 0.0]

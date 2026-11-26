@@ -1,0 +1,114 @@
+# oit-panes — order-independent transparency (WP-B4,
+# `transparency.order-independent`). Two alpha-blended panes (blue and
+# red, alpha 0.5) cross each other in an X, with a third green pane
+# cutting through both, in front of a white ground and three opaque
+# posts. Bevy sorts transparent meshes by their centres, so without OIT
+# (scenes/oit-panes-off.toml, the same scene without [transparency])
+# one pane is drawn wholly over the other and the crossing halves show
+# the wrong colour on top. With [transparency] order_independent = true
+# every pixel's fragments are sorted by depth, so each pane is in front
+# exactly where it is nearer. The panes slowly turn (24 frames) so
+# the crossing line moves across the frame.
+
+name = "oit-panes"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[transparency]
+order_independent = true
+
+[[camera]]
+position = [0.6, 3.0, 4.0]
+look_at = [0.0, 0.9, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "pane-blue"
+shape = "cube"
+size = [2.2, 1.6, 0.02]
+position = [0.0, 1.0, 0.0]
+rotation = [0.0, 35.0, 0.0]
+color = [40, 90, 255]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.5
+cull_mode = "none"
+
+[[entity]]
+name = "pane-red"
+shape = "cube"
+size = [2.2, 1.6, 0.02]
+position = [0.0, 1.0, 0.0]
+rotation = [0.0, -35.0, 0.0]
+color = [255, 50, 40]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.5
+cull_mode = "none"
+
+[[entity]]
+name = "pane-green"
+shape = "cube"
+size = [2.6, 0.02, 1.6]
+position = [0.0, 1.0, 0.0]
+rotation = [20.0, 0.0, 0.0]
+color = [40, 230, 80]
+
+[entity.material]
+alpha_mode = "blend"
+alpha = 0.45
+cull_mode = "none"
+
+[[entity]]
+name = "post-left"
+shape = "cylinder"
+size = [0.15, 2.0]
+position = [-1.6, 1.0, -1.5]
+color = [240, 200, 40]
+
+[[entity]]
+name = "post-right"
+shape = "cylinder"
+size = [0.15, 2.0]
+position = [1.6, 1.0, -1.5]
+color = [240, 200, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "turn_blue"
+kind = "rotation_euler"
+target = "pane-blue"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 35.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 80.0, 0.0]
+
+[[track]]
+name = "turn_red"
+kind = "rotation_euler"
+target = "pane-red"
+[[track.keyframes]]
+frame = 0
+value = [0.0, -35.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, -10.0, 0.0]

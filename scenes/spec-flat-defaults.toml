@@ -1,0 +1,123 @@
+# spec-flat-defaults — registry probe scene (mechanisms.toml).
+# One cube travelling left-to-right across a disc, two camera angles with a
+# cut at frame 24, and a key-light intensity swell. Renders in either style
+# (change `style` below to "toon" for the cel look).
+
+name = "spec-flat-defaults"
+style = "flat"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+# Cube translation: left -> right over the full 48 frames.
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [2.5, 0.5, 0.0]
+easing = "linear"
+
+# Camera A (front): orbits left -> right on the front side.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 3.0, 6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [6.0, 3.0, 6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.5, 0.0]
+
+# Camera B (back): the cut target. Keyframes start at the cut frame so the
+# switch is a hard viewpoint change, not a blend.
+[[track]]
+name = "cam_b"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [-4.0, 5.0, -6.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [4.0, 5.0, -6.0]
+easing = "linear"
+
+[[track]]
+name = "cam_b_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [0.0, 0.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.5, 0.0]
+
+# Key-light intensity swell, peaking at the cut.
+[[track]]
+name = "key_light_intensity"
+kind = "scalar"
+target = "key_light"
+[[track.keyframes]]
+frame = 0
+value = 600.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 24
+value = 1200.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = 600.0
+easing = "linear"
+
+[[cut]]
+frame = 24
+camera = "cam_b"
+
+[style-params]
+# Every flat knob at its default: this scene MUST render byte-identical
+# to orbit.toml in flat (same frame-0 raw hash). See mechanisms.toml
+# (mechanism style-params.flat) and docs/mechanisms.md.
+flat_ambient_floor = 0.35
+flat_diffuse_scale = 1.0

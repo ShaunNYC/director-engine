@@ -1,0 +1,87 @@
+# light-cookie — projected light masks ([light.cookie]).
+# * spot light (kind = "spot", 20 / 28 degree inner / outer cone) straight above the
+#   set, masked by a procedural grid pattern rotated 20 degrees: a
+#   window-grille of light falls across the floor and wraps over the
+#   cube and sphere;
+# * directional fill masked by an image file (test-stripes.png, luma),
+#   tiled every 3 m at half strength: soft bands across the floor.
+# Control: scenes/light-cookie-off.toml (same lights, no cookies).
+# Registry: light.cookie.
+
+name = "light-cookie"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.0, 0.5]
+direction = [0.0, -1.0, -0.1]
+intensity = 250000.0
+range = 20.0
+inner_angle = 20.0
+outer_angle = 28.0
+
+[light.cookie]
+output = "mask"
+scale = [1.0, 1.0]
+rotation = 20.0
+contrast = 1.5
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.25
+bevel = 0.02
+resolution = 256
+
+[[light]]
+kind = "directional"
+direction = [0.4, -0.8, -0.45]
+intensity = 600.0
+
+[light.cookie]
+path = "../assets/textures/test-stripes.png"
+channel = "luma"
+size = [3.0, 3.0]
+strength = 0.5
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-1.0, 0.6, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [210, 120, 90]
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.7]
+position = [1.1, 0.7, 0.3]
+color = [120, 160, 210]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 4.2, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]

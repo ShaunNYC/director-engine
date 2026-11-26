@@ -1,0 +1,111 @@
+# spring-fox-tip-light — WP-J1 preview-contract gate: a point light
+# carried by the marker on the spring tail's tip ([entity.light] on an
+# entity parented to the simulated node "b_Tail03_014"), under motion
+# blur. The carried light must follow the simulated tail in the same
+# frame in every render mode: stride == preview == shard == full
+# (tests/spring_shard.rs).
+name = "spring-fox-tip-light"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 40, 45]
+[entity.material]
+roughness = 0.3
+[entity.reflector]
+strength = 0.8
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, -1.2]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "chrome"
+shape = "sphere"
+size = [0.3]
+position = [-0.8, 0.3, 0.4]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "marker"
+shape = "sphere"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [40, 120, 255]
+parent = "fox/b_Tail03_014"
+[entity.light]
+kind = "point"
+offset = [0.0, 0.0, 0.0]
+intensity = 3000.0
+color = [120, 170, 255]
+range = 3.0
+radius = 0.02
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+
+[[spring]]
+model = "fox"
+chain = "b_Tail01_012"
+stiffness = 0.8
+damping = 0.3
+gravity = 0.6
+wind = [1.5, 0.0, 0.0]
+wind_turbulence = 0.6
+wind_frequency = 1.5
+wind_seed = 7
+
+[[track]]
+name = "fox_path"
+kind = "translation"
+target = "fox"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, -1.2]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.0, 1.2]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [2.0, 0.9, 0.6]
+[[track.keyframes]]
+frame = 47
+value = [2.0, 0.9, 0.6]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 0.3, 0.0]
+
+[motion-blur]
+enabled = true
+shutter_angle = 0.5
+samples = 1

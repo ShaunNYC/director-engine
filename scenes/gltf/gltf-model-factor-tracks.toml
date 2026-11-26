@@ -1,0 +1,73 @@
+# gltf-model-factor-tracks — WP-I1: `param` tracks on a model's
+# colour / roughness / metalness (the shape equivalents are animatable,
+# so the model factors are too). A track writes the factor of EVERY
+# material of the model each frame (no per-material addressing for
+# tracks); a static key for the same factor is then a hard error.
+# CesiumMan walks while its base colour goes from white to copper, its
+# metalness from 0 to 1 and its roughness from 0.8 to 0.2.
+
+name = "gltf-model-factor-tracks"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.1, 3.4]
+look_at = [0.0, 0.75, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.6, -1.0]
+intensity = 4000.0
+
+[[light]]
+kind = "point"
+position = [-2.0, 2.5, 2.0]
+intensity = 3000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "man"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.0, 0.0]
+scale = [1.2, 1.2, 1.2]
+
+[[track]]
+name = "tint"
+kind = "param"
+target = "entity.man.color"
+[[track.keyframes]]
+frame = 0
+value = [255, 255, 255]
+[[track.keyframes]]
+frame = 23
+value = [230, 140, 90]
+
+[[track]]
+name = "metal"
+kind = "param"
+target = "entity.man.material.metalness"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[[track]]
+name = "rough"
+kind = "param"
+target = "entity.man.material.roughness"
+[[track.keyframes]]
+frame = 0
+value = 0.8
+[[track.keyframes]]
+frame = 23
+value = 0.2

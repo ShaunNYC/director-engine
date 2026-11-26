@@ -1,0 +1,102 @@
+# track-noise — registry example for timeline.noise. The noise layer is
+# generic: noise_amplitude / noise_frequency / noise_seed /
+# noise_octaves on any number or [x, y, z] track add seeded value-noise
+# fBm to the keyed value, a pure function of (seed, frame, component).
+# Here it is on three different kinds of track:
+# * camera_position and camera_look_at tracks with ONE keyframe each
+#   (a constant pose plus drift: per-axis amplitudes, 1.5 Hz with 2
+#   octaves on the position, 1 Hz on the aim point);
+# * a param track on a light's intensity with one keyframe (the lamp
+#   flickers around 60000 at 6 Hz);
+# * a translation track on the ball, keyed left -> right, with a
+#   vertical-only wobble ([0, 0.25, 0] amplitude) on top.
+# The control track-noise-off.toml is this file without the noise keys:
+# a static camera, a steady lamp and a straight ball path. PBR,
+# 640x360, 24 frames.
+
+name = "track-noise"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[light]]
+name = "lamp"
+kind = "point"
+position = [0.0, 2.5, 1.5]
+intensity = 60000.0
+color = [255, 210, 160]
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 205]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, -1.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.35]
+position = [-2.5, 0.6, 0.8]
+color = [235, 120, 100]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+noise_amplitude = [0.3, 0.2, 0.2]
+noise_frequency = 1.5
+noise_seed = 7
+noise_octaves = 2
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 4.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+noise_amplitude = [0.3, 0.2, 0.0]
+noise_frequency = 1.0
+noise_seed = 8
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]
+
+[[track]]
+name = "flicker"
+kind = "param"
+target = "light.lamp.intensity"
+noise_amplitude = 45000.0
+noise_frequency = 6.0
+noise_seed = 3
+[[track.keyframes]]
+frame = 0
+value = 60000.0
+
+[[track]]
+name = "ball_path"
+kind = "translation"
+target = "ball"
+noise_amplitude = [0.0, 0.25, 0.0]
+noise_frequency = 3.0
+noise_seed = 11
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 0.6, 0.8]
+[[track.keyframes]]
+frame = 23
+value = [2.5, 0.6, 0.8]

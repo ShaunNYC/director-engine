@@ -1,0 +1,81 @@
+# entity-lights-rig — WP-H2 with a rigged model: CesiumMan walks (clip
+# "#0"); a small sphere hangs from its right hand joint (`parent =
+# "man/Skeleton_arm_joint_R__3_"`) and carries a warm point light, so
+# the light swings with the arm every frame; the model itself carries
+# a cool point light 0.4 m in front of its root (`[entity.light]` on a
+# model entity, attached to the model root once it is spawned).
+
+name = "entity-lights-rig"
+style = "pbr"
+duration_frames = 24
+width = 480
+height = 270
+
+[[camera]]
+ev100 = 6.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 30.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [160, 160, 165]
+
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [8.0, 3.0, 0.2]
+position = [0.0, 1.5, -1.2]
+color = [160, 150, 140]
+
+[[entity]]
+name = "man"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.0, 0.0]
+[entity.light]
+kind = "point"
+offset = [0.0, 0.4, 0.6]
+intensity = 400.0
+color = [120, 170, 255]
+range = 5.0
+
+[[entity]]
+name = "torch"
+shape = "sphere"
+size = [0.04]
+position = [0.0, 0.0, 0.0]
+color = [255, 200, 120]
+parent = "man/Skeleton_arm_joint_R__3_"
+[entity.material]
+unlit = true
+[entity.light]
+kind = "point"
+intensity = 600.0
+color = [255, 160, 70]
+range = 5.0
+shadows = true
+
+[[animation]]
+target = "man"
+clip = "#0"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.2, 1.2, 2.6]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.8, 0.0]

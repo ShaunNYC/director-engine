@@ -1,0 +1,434 @@
+diff --git a/src/material.rs b/src/material.rs
+index 201b9a9..92d9edb 100644
+--- a/src/material.rs
++++ b/src/material.rs
+@@ -1245,6 +1245,14 @@ pub fn queue_material_meshes(
+             transmissive_phase.remove(Entity::PLACEHOLDER, main_entity);
+             transparent_phase.remove(Entity::PLACEHOLDER, main_entity);
+         }
++        // director fork (K2): rebuild the bins in a canonical order every
++        // frame (see `canonical_queue_order`).
++        for (_, main_entity) in render_visible_mesh_entities.iter_visible() {
++            opaque_phase.remove(*main_entity);
++            alpha_mask_phase.remove(*main_entity);
++            transmissive_phase.remove(Entity::PLACEHOLDER, *main_entity);
++            transparent_phase.remove(Entity::PLACEHOLDER, *main_entity);
++        }
+ 
+         // Fetch the pending mesh material queues for this view.
+         let view_pending_mesh_material_queues = pending_mesh_material_queues
+@@ -1255,12 +1263,13 @@ pub fn queue_material_meshes(
+             );
+ 
+         // Now iterate through all newly-visible entities and those needing respecialization.
+-        for (render_entity, visible_entity) in dirty_specializations.iter_to_queue(
+-            view.retained_view_entity,
++        for (render_entity, visible_entity) in canonical_queue_order(
+             render_visible_mesh_entities,
+             &view_pending_mesh_material_queues.prev_frame,
+             &mut mesh_instances_queued_this_iteration_scratch_space,
+-        ) {
++        )
++        .iter()
++        {
+             let Some(pipeline_id) = view_specialized_material_pipeline_cache
+                 .get(visible_entity)
+                 .copied()
+@@ -1844,3 +1853,32 @@ impl MaterialPropertiesExt for MaterialProperties {
+             || self.get_shader(PrepassFragmentShader).is_some()
+     }
+ }
++
++/// director fork (K2): the entities to queue into a view's render phases
++/// this frame, in a canonical order: every visible mesh entity sorted by
++/// `(render entity, main entity)` (the order of Bevy's sorted visible
++/// lists), then the entities still pending from last frame, sorted the
++/// same way, each entity once. The queue systems remove every visible
++/// entity from their phases and re-add them in this order every frame,
++/// so the order of the instances inside a bin (and of the bins, and of
++/// the items before a stable sort) is a function of the current frame
++/// only. Upstream re-queues only the entities that became visible or
++/// changed and removes with `swap_remove`, so the order depended on
++/// which entities entered and left the view on earlier frames (a
++/// `--frame-range` shard then rendered tie-broken pixels differently
++/// from the full render).
++pub fn canonical_queue_order(
++    visible: &bevy_render::view::RenderVisibleEntitiesClass,
++    prev_pending: &HashSet<(Entity, MainEntity)>,
++    scratch: &mut MainEntityHashSet,
++) -> Vec<(Entity, MainEntity)> {
++    scratch.clear();
++    let mut seen: Vec<(Entity, MainEntity)> =
++        visible.iter_visible().map(|(e, m)| (*e, *m)).collect();
++    seen.sort_unstable();
++    let mut pending: Vec<(Entity, MainEntity)> = prev_pending.iter().copied().collect();
++    pending.sort_unstable();
++    seen.extend(pending);
++    seen.retain(|(_, m)| scratch.insert(*m));
++    seen
++}
+diff --git a/src/prepass/mod.rs b/src/prepass/mod.rs
+index 0840e6d..deced96 100644
+--- a/src/prepass/mod.rs
++++ b/src/prepass/mod.rs
+@@ -1371,14 +1371,32 @@ pub fn queue_prepass_material_meshes(
+                 alpha_mask_deferred_phase.remove(main_entity);
+             }
+         }
++        // director fork (K2): canonical rebuild, see
++        // `crate::material::canonical_queue_order`.
++        for (_, main_entity) in render_visible_mesh_entities.iter_visible() {
++            let main_entity = *main_entity;
++            if let Some(ref mut opaque_phase) = opaque_phase {
++                opaque_phase.remove(main_entity);
++            }
++            if let Some(ref mut alpha_mask_phase) = alpha_mask_phase {
++                alpha_mask_phase.remove(main_entity);
++            }
++            if let Some(ref mut opaque_deferred_phase) = opaque_deferred_phase {
++                opaque_deferred_phase.remove(main_entity);
++            }
++            if let Some(ref mut alpha_mask_deferred_phase) = alpha_mask_deferred_phase {
++                alpha_mask_deferred_phase.remove(main_entity);
++            }
++        }
+ 
+         // Now iterate through all newly-visible entities and those needing respecialization.
+-        for (render_entity, visible_entity) in dirty_specializations.iter_to_queue(
+-            extracted_view.retained_view_entity,
++        for (render_entity, visible_entity) in crate::material::canonical_queue_order(
+             render_visible_mesh_entities,
+             &view_pending_prepass_mesh_material_queues.prev_frame,
+             &mut mesh_instances_queued_this_iteration_scratch_space,
+-        ) {
++        )
++        .iter()
++        {
+             let Some(&(_, pipeline_id, draw_function)) =
+                 view_specialized_material_pipeline_cache.get(visible_entity)
+             else {
+diff --git a/src/render/light.rs b/src/render/light.rs
+index 5ef9d9d..b20e5c0 100644
+--- a/src/render/light.rs
++++ b/src/render/light.rs
+@@ -2715,14 +2715,20 @@ pub fn queue_shadows(
+         {
+             shadow_phase.remove(main_entity);
+         }
++        // director fork (K2): canonical rebuild, see
++        // `crate::material::canonical_queue_order`.
++        for (_, main_entity) in visible_entities.iter_visible() {
++            shadow_phase.remove(*main_entity);
++        }
+ 
+         // Now iterate through all newly-visible entities and those needing respecialization.
+-        for (render_entity, main_entity) in dirty_specializations.iter_to_queue(
+-            extracted_view_light.retained_view_entity,
++        for (render_entity, main_entity) in canonical_queue_order(
+             visible_entities,
+             &view_pending_shadow_queues.prev_frame,
+             &mut mesh_instances_queued_this_iteration_scratch_space,
+-        ) {
++        )
++        .iter()
++        {
+             let Some(&(pipeline_id, draw_function, is_depth_only_opaque)) =
+                 view_specialized_material_pipeline_cache.get(main_entity)
+             else {
+diff --git a/src/render/pbr_lighting.wesl b/src/render/pbr_lighting.wesl
+index eca19b1..d8b0a0f 100644
+--- a/src/render/pbr_lighting.wesl
++++ b/src/render/pbr_lighting.wesl
+@@ -771,7 +771,7 @@ fn point_light(
+ @else   // STANDARD_MATERIAL_CLEARCOAT
+     color_times_NdotL = diffuse * derived_input.NdotL + specular_light * specular_derived_input.NdotL;
+ 
+-    var texture_sample = 1f;
++    var texture_sample = vec3<f32>(1.0);
+ 
+ @if(LIGHT_TEXTURES)
+     if enable_texture && (*light).decal_index != 0xFFFFFFFFu {
+@@ -785,7 +785,7 @@ fn point_light(
+             view_bindings::clustered_decal_sampler,
+             decal_uv,
+             0.0
+-        ).r;
++        ).rgb;
+     }
+ 
+     return color_times_NdotL * (*light).color_inverse_square_range.rgb *
+@@ -817,7 +817,7 @@ fn spot_light(
+     let attenuation = saturate(cd * (*light).light_custom_data.z + (*light).light_custom_data.w);
+     let spot_attenuation = attenuation * attenuation;
+ 
+-    var texture_sample = 1f;
++    var texture_sample = vec3<f32>(1.0);
+ 
+ @if(LIGHT_TEXTURES)
+     if (*light).decal_index != 0xFFFFFFFFu {
+@@ -832,7 +832,7 @@ fn spot_light(
+                 view_bindings::clustered_decal_sampler,
+                 decal_uv,
+                 0.0
+-            ).r;
++            ).rgb;
+         }
+     }
+ 
+@@ -897,7 +897,7 @@ fn directional_light(
+ @else   // STANDARD_MATERIAL_CLEARCOAT
+     color = (diffuse + specular_light) * derived_input.NdotL;
+ 
+-    var texture_sample = 1f;
++    var texture_sample = vec3<f32>(1.0);
+ 
+ @if(LIGHT_TEXTURES)
+     if (*light).decal_index != 0xFFFFFFFFu {
+@@ -916,9 +916,9 @@ fn directional_light(
+                 view_bindings::clustered_decal_sampler,
+                 decal_uv - floor(decal_uv),
+                 0.0
+-            ).r;
++            ).rgb;
+         } else {
+-            texture_sample = 0f;
++            texture_sample = vec3<f32>(0.0);
+         }
+     }
+ 
+diff --git a/src/volumetric_fog/render.rs b/src/volumetric_fog/render.rs
+index e086f47..bafa656 100644
+--- a/src/volumetric_fog/render.rs
++++ b/src/volumetric_fog/render.rs
+@@ -33,7 +33,7 @@ use bevy_render::{
+         SpecializedRenderPipeline, SpecializedRenderPipelines, StoreOp, TextureFormat,
+         TextureSampleType, TextureUsages, VertexState,
+     },
+-    renderer::{RenderContext, RenderDevice, RenderQueue, ViewQuery},
++    renderer::{RenderAdapter, RenderContext, RenderDevice, RenderQueue, ViewQuery},
+     sync_world::RenderEntity,
+     texture::GpuImage,
+     view::{ExtractedView, Msaa, ViewDepthStencilTexture, ViewTarget},
+@@ -45,6 +45,7 @@ use bevy_utils::prelude::default;
+ use bitflags::bitflags;
+ 
+ use crate::{MeshPipelineViewLayoutKey, MeshPipelineViewLayouts, MeshViewBindGroup, ViewKeyCache};
++use crate::decal::clustered::clustered_decals_are_usable;
+ 
+ use super::FogAssets;
+ 
+@@ -80,6 +81,9 @@ static UVW_FROM_LOCAL: Mat4 = Mat4::from_cols(
+ pub struct VolumetricFogPipeline {
+     /// A reference to the shared set of mesh pipeline view layouts.
+     mesh_view_layouts: MeshPipelineViewLayouts,
++    /// Whether clustered decals (hence light textures) are usable on this
++    /// device. When false the fork-local `FOG_LIGHT_TEXTURES` def is off.
++    clustered_decals_are_usable: bool,
+ 
+     /// All bind group layouts.
+     ///
+@@ -183,6 +187,8 @@ pub struct VolumetricFogUniformBuffer(pub DynamicUniformBuffer<VolumetricFogUnif
+ pub fn init_volumetric_fog_pipeline(
+     mut commands: Commands,
+     mesh_view_layouts: Res<MeshPipelineViewLayouts>,
++    render_device: Res<RenderDevice>,
++    render_adapter: Res<RenderAdapter>,
+     asset_server: Res<AssetServer>,
+ ) {
+     // Create the bind group layout entries common to all bind group
+@@ -231,6 +237,7 @@ pub fn init_volumetric_fog_pipeline(
+ 
+     commands.insert_resource(VolumetricFogPipeline {
+         mesh_view_layouts: mesh_view_layouts.clone(),
++        clustered_decals_are_usable: clustered_decals_are_usable(&render_device, &render_adapter),
+         volumetric_view_bind_group_layouts: bind_group_layouts,
+         shader: load_embedded_asset!(asset_server.as_ref(), "volumetric_fog.wesl"),
+     });
+@@ -432,6 +439,7 @@ pub fn volumetric_fog(
+             &volumetric_view_bind_group,
+             &[view_fog_volume.uniform_buffer_offset],
+         );
++        render_pass.set_bind_group(2, &view_bind_group.binding_array, &[]);
+ 
+         // Draw elements or arrays, as appropriate.
+         match &render_mesh.buffer_info {
+@@ -512,12 +520,16 @@ impl SpecializedRenderPipeline for VolumetricFogPipeline {
+             shader_defs.push("DENSITY_TEXTURE".into());
+         }
+ 
++        if self.clustered_decals_are_usable && cfg!(feature = "pbr_light_textures") {
++            shader_defs.push("FOG_LIGHT_TEXTURES".into());
++        }
+         let layout = self
+             .mesh_view_layouts
+             .get_view_layout(key.mesh_pipeline_view_key);
+         let layout = vec![
+             layout.main_layout,
+             volumetric_view_bind_group_layout.clone(),
++            layout.binding_array_layout,
+         ];
+ 
+         RenderPipelineDescriptor {
+diff --git a/src/volumetric_fog/volumetric_fog.wesl b/src/volumetric_fog/volumetric_fog.wesl
+index 00c8b0f..29b07cb 100644
+--- a/src/volumetric_fog/volumetric_fog.wesl
++++ b/src/volumetric_fog/volumetric_fog.wesl
+@@ -24,6 +24,7 @@ import package::render::mesh_view_bindings::{
+     atmosphere, atmosphere_transmittance_texture, atmosphere_transmittance_sampler
+ };
+ import package::render::mesh_view_types::{
++    ClusteredDecals,
+     DIRECTIONAL_LIGHT_FLAGS_VOLUMETRIC_BIT,
+     POINT_LIGHT_FLAGS_SHADOWS_ENABLED_BIT,
+     POINT_LIGHT_FLAGS_VOLUMETRIC_BIT,
+@@ -45,8 +46,28 @@ import package::render::view_transformations::{
+ };
+ import bevy_render::maths::orthonormalize;
+ import package::render::clustered_forward as clustering;
+-import package::render::pbr_lighting::getDistanceAttenuation;
++import package::render::pbr_lighting::{
++    getDistanceAttenuation,
++    cubemap_uv,
++    CUBEMAP_TYPE_CROSS_VERTICAL,
++    CUBEMAP_TYPE_CROSS_HORIZONTAL,
++    CUBEMAP_TYPE_SEQUENCE_VERTICAL,
++    CUBEMAP_TYPE_SEQUENCE_HORIZONTAL,
++    X_PLUS,
++    X_MINUS,
++    Y_PLUS,
++    Y_MINUS,
++    Z_MINUS,
++    Z_PLUS,
++};
+ 
++@if(FOG_LIGHT_TEXTURES)
++enable wgpu_binding_array;
++@if(FOG_LIGHT_TEXTURES) {
++@group(2) @binding(5) var<storage> fog_clustered_decals: ClusteredDecals;
++@group(2) @binding(6) var fog_clustered_decal_textures: binding_array<texture_2d<f32>, 8u>;
++@group(2) @binding(7) var fog_clustered_decal_sampler: sampler;
++}
+ /// The GPU version of [`VolumetricFog`]. See the comments in
+ /// `volumetric_fog/mod.rs` for descriptions of the fields here.
+ struct VolumetricFog {
+@@ -133,14 +154,29 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
+     // sample 0; this is approximate but good enough.
+     let frag_coord = position;
+     let ndc_end_depth_from_buffer = textureLoad(depth_texture, vec2<i32>(frag_coord.xy), 0);
+-    let view_end_depth_from_buffer = -position_ndc_to_view(
++    var view_end_depth_from_buffer = -position_ndc_to_view(
+         frag_coord_to_ndc(vec4(position.xy, ndc_end_depth_from_buffer, 1.0))).z;
+ 
+     // Build the view ray from the near plane so this works for orthographic
+     // projections too, then clip it against the six face planes.
+     let ndc_xy = frag_coord_to_ndc(frag_coord).xy;
+     let Ro_view = position_ndc_to_view(vec3(ndc_xy, 1.0));
+-    let Rd_view = normalize(position_ndc_to_view(vec3(ndc_xy, 0.5)) - Ro_view);
++    var Rd_view = normalize(position_ndc_to_view(vec3(ndc_xy, 0.5)) - Ro_view);
++    // director fork (WP-I4): an oblique near plane (a planar-reflection
++    // camera, `PerspectiveProjection::near_clip_plane`) also tilts the far
++    // plane, so along some rays NDC depth never falls to 0.5 (or to the
++    // cleared 0) in front of the eye and those NDC points lie behind it.
++    // In a perspective view every forward ray has view z < 0: turn a
++    // reversed direction around and treat a depth behind the eye as "no
++    // surface". Never taken for a standard projection (unchanged output).
++    if (view.clip_from_view[3][3] == 0.0) {
++        if (Rd_view.z > 0.0) {
++            Rd_view = -Rd_view;
++        }
++        if (view_end_depth_from_buffer < 0.0) {
++            view_end_depth_from_buffer = 3.402823e+38;
++        }
++    }
+ 
+     var t_enter = 0.0;
+     var t_exit = 3.402823e+38;
+@@ -190,7 +226,14 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
+     let Rd_world = normalize(direction_view_to_world(Rd_view));
+ 
+     // Offset by jitter.
+-    let jitter = interleaved_gradient_noise(position.xy, globals.frame_count) * jitter_strength;
++    // director fork (WP-J3): `jitter_strength` is a fraction of one march
++    // step (0..1), not a world distance, and the noise is a function of
++    // the pixel alone (frame 0 of the interleaved gradient noise), so a
++    // frame never depends on how many frames ran before it. A dithered
++    // start turns the step-aliasing blotches of a long, shadow-sliced
++    // ray into fine per-pixel noise. 0 (the engine default) leaves
++    // Ro_world unchanged.
++    let jitter = interleaved_gradient_noise(position.xy, 0u) * jitter_strength * step_size_world;
+     Ro_world += Rd_world * jitter;
+ 
+     // Use Beer's law [1] [2] to calculate the maximum amount of light that each
+@@ -320,8 +363,30 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
+                 // light color, light tint.
+                 let light_color_per_step = (*light).color.rgb * phase * light_factors_per_step;
+ 
++                // Modulate by the light cookie, if any (fork: FOG_LIGHT_TEXTURES).
++                var cookie_sample = vec3(1.0);
++@if(FOG_LIGHT_TEXTURES) {
++                if ((*light).decal_index != 0xFFFFFFFFu) {
++                    let local_position = (fog_clustered_decals.decals[(*light).decal_index].local_from_world *
++                        vec4(P_world, 1.0)).xyz;
++                    let decal_uv = local_position.xy * vec2(-0.5, 0.5) + 0.5;
++                    if (fog_clustered_decals.decals[(*light).decal_index].tag != 0u)
++                            || all(clamp(decal_uv, vec2(0.0), vec2(1.0)) == decal_uv)
++                    {
++                        let image_index = fog_clustered_decals.decals[(*light).decal_index].base_color_texture_index;
++                        cookie_sample = textureSampleLevel(
++                            fog_clustered_decal_textures[image_index],
++                            fog_clustered_decal_sampler,
++                            decal_uv - floor(decal_uv),
++                            0.0
++                        ).rgb;
++                    } else {
++                        cookie_sample = vec3(0.0);
++                    }
++                }
++}
+                 // Accumulate the light.
+-                accumulated_color += light_color_per_step * local_light_attenuation *
++                accumulated_color += light_color_per_step * cookie_sample * local_light_attenuation *
+                     background_alpha;
+             }
+         }
+@@ -416,8 +481,39 @@ fn fragment(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
+             // light color, light tint.
+             let light_color_per_step = (*light).color_inverse_square_range.rgb * light_factors_per_step;
+ 
++            // Modulate by the light cookie, if any (fork: FOG_LIGHT_TEXTURES).
++            var cookie_sample = vec3(1.0);
++@if(FOG_LIGHT_TEXTURES) {
++            if ((*light).decal_index != 0xFFFFFFFFu) {
++                if (i < clusterable_object_index_ranges.first_spot_light_index_offset) {
++                    let relative_position = (fog_clustered_decals.decals[(*light).decal_index].local_from_world * vec4(P_world, 1.0)).xyz;
++                    let cubemap_type = fog_clustered_decals.decals[(*light).decal_index].tag;
++                    let decal_uv = cubemap_uv(relative_position, cubemap_type);
++                    let image_index = fog_clustered_decals.decals[(*light).decal_index].base_color_texture_index;
++                    cookie_sample = textureSampleLevel(
++                        fog_clustered_decal_textures[image_index],
++                        fog_clustered_decal_sampler,
++                        decal_uv,
++                        0.0
++                    ).rgb;
++                } else {
++                    let local_position = (fog_clustered_decals.decals[(*light).decal_index].local_from_world *
++                        vec4(P_world, 1.0)).xyz;
++                    if local_position.z < 0.0 {
++                        let decal_uv = (local_position.xy / (local_position.z * (*light).spot_light_tan_angle)) * vec2(-0.5, 0.5) + 0.5;
++                        let image_index = fog_clustered_decals.decals[(*light).decal_index].base_color_texture_index;
++                        cookie_sample = textureSampleLevel(
++                            fog_clustered_decal_textures[image_index],
++                            fog_clustered_decal_sampler,
++                            decal_uv,
++                            0.0
++                        ).rgb;
++                    }
++                }
++            }
++}
+             // Accumulate the light.
+-            sample_color += light_color_per_step * local_light_attenuation;
++            sample_color += light_color_per_step * cookie_sample * local_light_attenuation;
+         }
+ 
+         // Calculate absorption (amount of light absorbed by the fog) and

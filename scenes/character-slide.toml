@@ -1,0 +1,98 @@
+# character-slide — loop 13 (wave) pin for gameplay.character-slide.
+# A 12-frame scene: the player walks diagonally (+x and +z, 0.1
+# m/tick each at move_speed 6.0) into a wall whose face is at x =
+# 1.0. The X step is blocked (player centre stops at x = 0.5) while
+# the Z step still moves — the player slides along the wall with no
+# special-case slide code (per-axis resolution). Frame 11 is
+# pinned: player at about (0.5, 0.5, 1.1), visibly slid. The state
+# trace carries position / velocity / grounded per tick, and is the
+# primary gate. No [physics] table: wall and ground are static
+# colliders resolved as pure scene data.
+#
+# Hash-pinned via `director run --headless` (run-headless).
+
+name = "character-slide"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 1.0, 8.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+# Wall: face at x = 1.0, tall (y 0..4) and long (z -4..4), so the
+# player cannot walk around it inside the 12-frame horizon.
+[[entity]]
+name = "wall"
+shape = "cube"
+size = [1.0, 4.0, 8.0]
+position = [1.5, 2.0, 0.0]
+color = [220, 90, 90]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+# Static camera (front-right, so the slide along +z is visible).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-4.0, 3.0, 6.0]
+[[track.keyframes]]
+frame = 11
+value = [-4.0, 3.0, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.5, 0.5, 0.5]
+[[track.keyframes]]
+frame = 11
+value = [0.5, 0.5, 0.5]
+
+[input]
+player = "player"
+axes = ["move_x", "move_z"]
+move_x_axis = "move_x"
+move_z_axis = "move_z"
+move_speed = 6.0
+
+# Walk diagonally from tick 1 (both axes +1, held for the run).
+[[input.event]]
+tick = 1
+axis = "move_x"
+value = 1.0
+
+[[input.event]]
+tick = 1
+axis = "move_z"
+value = 1.0
+
+[character]
+gravity = 20.0

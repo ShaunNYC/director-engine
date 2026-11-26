@@ -1,0 +1,47 @@
+# include-image — WP8: image paths inside an [[include]] fragment
+# resolve against the FRAGMENT's directory (like its own [[include]]
+# paths), not the root scene's. The fragment lives one directory down
+# (scenes/include-image/room.toml) and names its texture and cookie as
+# "../../assets/textures/test-tiles.png". Must render identically to
+# include-image-inlined.toml, which inlines the same tables with the
+# root-relative spelling "../assets/textures/test-tiles.png".
+name = "include-image"
+style = "pbr"
+duration_frames = 4
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [170, 170, 170]
+
+[[include]]
+path = "include-image/room.toml"
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [3.0, 2.5, 4.0]
+[[track.keyframes]]
+frame = 3
+value = [2.0, 2.5, 4.5]
+
+[[track]]
+name = "cam_look"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]
+[[track.keyframes]]
+frame = 3
+value = [0.0, 0.6, 0.0]

@@ -1,0 +1,56 @@
+# post-bloom-anamorphic-off — control for post-bloom-anamorphic.toml:
+# the same lamps and bloom with Bevy's default scale [1, 1].
+
+name = "post-bloom-anamorphic-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.2, 7.0]
+look_at = [0.0, 1.0, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 300.0
+
+[[entity]]
+name = "lamp_left"
+shape = "sphere"
+size = [0.12]
+position = [-2.0, 1.4, 0.0]
+color = [40, 40, 40]
+[entity.material]
+emissive = [40.0, 30.0, 18.0]
+
+[[entity]]
+name = "lamp_mid"
+shape = "sphere"
+size = [0.12]
+position = [0.0, 0.9, 0.0]
+color = [40, 40, 40]
+[entity.material]
+emissive = [18.0, 30.0, 40.0]
+
+[[entity]]
+name = "lamp_right"
+shape = "sphere"
+size = [0.12]
+position = [2.0, 1.4, 0.0]
+color = [40, 40, 40]
+[entity.material]
+emissive = [40.0, 30.0, 18.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [60, 60, 70]
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.35

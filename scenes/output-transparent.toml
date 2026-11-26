@@ -1,0 +1,73 @@
+# output-transparent — [output] transparent_background (mechanisms.toml
+# `output.transparent-background`): the background clears to alpha 0, so
+# the frames carry coverage alpha (straight, non-premultiplied) for
+# compositing; the [environment] preset still lights the objects, only its
+# sky colour is not painted. The ProRes 4444 encode keeps the alpha:
+#   director render scenes/output-transparent.toml --out renders/ot
+#   director finish renders/ot renders/ot.mov
+# Control: scenes/output-transparent-off.toml (same scene, opaque).
+
+name = "output-transparent"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[output]
+transparent_background = true
+
+[output.video]
+codec = "prores"
+pix_fmt = "yuva444p10le"
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 3000.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.6]
+position = [1.4, 0.6, 0.4]
+color = [255, 140, 60]
+
+[[track]]
+name = "cube_translation"
+kind = "translation"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [-1.5, 0.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [0.5, 0.5, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.5, 6.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, 0.0]

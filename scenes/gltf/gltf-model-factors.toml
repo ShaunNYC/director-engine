@@ -1,0 +1,64 @@
+# gltf-model-factors — WP-I1: base colour / roughness / metalness
+# overrides on a glTF model ([entity.material], owner-approved). Three
+# CesiumMan instances: left untouched; middle `base_color` as a FACTOR
+# (Bevy multiplies it by the file's base-colour texture, so the texture
+# detail stays, darkened and tinted) with metalness 1 and roughness 0.35
+# (dark steel); right `base_color_texture = "drop"` (the texture is
+# removed and base_color is the flat colour) with a clear coat
+# (porcelain). Control: gltf-model-factors-off.toml (both tables
+# removed). Registry: gltf.material-factors.
+
+name = "gltf-model-factors"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.1, 4.2]
+look_at = [0.0, 0.75, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.6, -1.0]
+intensity = 4000.0
+
+[[light]]
+kind = "point"
+position = [-2.5, 2.5, 2.0]
+intensity = 3000.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "plain"
+model = "models/CesiumMan.glb"
+position = [-1.3, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[entity]]
+name = "factor"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+base_color = [90, 95, 110]
+metalness = 1.0
+roughness = 0.35
+
+[[entity]]
+name = "flat"
+model = "models/CesiumMan.glb"
+position = [1.3, 0.0, 0.0]
+scale = [1.0, 1.0, 1.0]
+[entity.material]
+base_color = [235, 228, 215]
+base_color_texture = "drop"
+roughness = 0.25
+clearcoat = 1.0
+clearcoat_perceptual_roughness = 0.1

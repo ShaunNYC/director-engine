@@ -1,0 +1,146 @@
+# param-grading — registry example for param.grading-lens (WP-B1).
+# Param tracks on the new knobs over 24 frames: the grading exposure
+# rises one stop, the midtones drain to grey, the hue turns a quarter
+# circle (it starts at 0.01 so the hue variant is on at every frame),
+# the camera ev100 closes 9.7 -> 11, the lens distortion swings from
+# barrel to pincushion through 0, and the sharpening strength rises.
+# Frame 0 equals the static values. PBR, 640x360.
+
+name = "param-grading"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 2.2, 7.5]
+look_at = [0.0, 0.8, 0.0]
+ev100 = 9.7
+
+[color-grading]
+hue = 0.01
+
+[color-grading.midtones]
+saturation = 1.0
+gain = 1.02
+
+[post]
+lens_distortion_intensity = 0.3
+
+[aa]
+sharpening_strength = 0.2
+
+[[track]]
+name = "grade_exposure"
+kind = "param"
+target = "color-grading.exposure"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[[track]]
+name = "grade_desaturate"
+kind = "param"
+target = "color-grading.midtones.saturation"
+[[track.keyframes]]
+frame = 0
+value = 1.0
+[[track.keyframes]]
+frame = 23
+value = 0.0
+
+[[track]]
+name = "grade_hue"
+kind = "param"
+target = "color-grading.hue"
+[[track.keyframes]]
+frame = 0
+value = 0.01
+[[track.keyframes]]
+frame = 23
+value = 1.5708
+
+[[track]]
+name = "close_down"
+kind = "param"
+target = "camera.ev100"
+[[track.keyframes]]
+frame = 0
+value = 9.7
+[[track.keyframes]]
+frame = 23
+value = 11.0
+
+[[track]]
+name = "lens_swing"
+kind = "param"
+target = "post.lens_distortion_intensity"
+[[track.keyframes]]
+frame = 0
+value = 0.3
+[[track.keyframes]]
+frame = 23
+value = -0.3
+
+[[track]]
+name = "sharpen"
+kind = "param"
+target = "aa.sharpening_strength"
+[[track.keyframes]]
+frame = 0
+value = 0.2
+[[track.keyframes]]
+frame = 23
+value = 1.0
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.5]
+intensity = 3000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [30.0, 30.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 170, 120]
+
+[[entity]]
+name = "red"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-2.0, 0.6, 0.0]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green"
+shape = "sphere"
+size = [0.7]
+position = [0.0, 0.7, 0.0]
+color = [60, 200, 80]
+
+[[entity]]
+name = "blue"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [2.0, 0.6, 0.0]
+color = [70, 90, 230]
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.15, 2.5, 0.15]
+position = [-4.0, 1.25, -3.0]
+color = [240, 240, 240]
+count = 9
+placement = "line"
+spacing = 1.0
+

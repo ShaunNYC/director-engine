@@ -1,0 +1,21 @@
+# volumetrics-volumes-neg — negative (WP-I5): a [[volumetrics.volumes]]
+# box with a zero side. Must exit 1 with no frame.
+
+name = "volumetrics-volumes-neg"
+style = "pbr"
+duration_frames = 1
+
+[volumetrics]
+density = 0.05
+
+[[volumetrics.volumes]]
+center = [0.0, 1.0, 0.0]
+size = [2.0, 0.0, 2.0]
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.0, 0.0]
+direction = [0.0, -1.0, 0.0]
+intensity = 100000.0
+outer_angle = 30.0
+volumetric = true

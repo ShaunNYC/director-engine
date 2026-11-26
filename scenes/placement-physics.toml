@@ -1,0 +1,78 @@
+# placement-physics — WP-H1 with physics: every instance of a placed
+# row is its own rigid body. A ring of 10 dynamic balls (`placement =
+# "ring"`) and a 3D scatter of 12 dynamic cubes (`scatter_size`, seed 4)
+# fall onto a static ground. Each expanded instance (`ball#0` ..) gets
+# its collider and body exactly like a hand-written entity.
+
+name = "placement-physics"
+style = "pbr"
+duration_frames = 24
+width = 480
+height = 270
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+
+[[light]]
+kind = "directional"
+direction = [0.4, -1.0, -0.3]
+intensity = 6000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [10.0, 1.0, 10.0]
+position = [0.0, -0.5, 0.0]
+color = [190, 190, 190]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.3]
+position = [0.0, 1.5, 0.0]
+color = [230, 90, 60]
+count = 10
+placement = "ring"
+ring_radius = 2.0
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+
+[[entity]]
+name = "crate"
+shape = "cube"
+size = [0.4, 0.4, 0.4]
+position = [0.0, 2.6, 0.0]
+color = [90, 140, 230]
+count = 12
+placement = "scatter"
+scatter_size = [2.4, 1.2, 2.4]
+seed = 4
+yaw_variation = 45.0
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "dynamic"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 4.5, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.8, 0.0]

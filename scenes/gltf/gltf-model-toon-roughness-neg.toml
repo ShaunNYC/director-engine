@@ -1,0 +1,23 @@
+# gltf-model-toon-roughness-neg — negative (WP-I1): roughness on a model in toon: the toon re-materialing keeps only the base colour and its texture, so a hard error naming the pbr-only key. Must exit 1 with no frame.
+
+name = "gltf-model-toon-roughness-neg"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CesiumMan.glb"
+position = [0.0, 0.6, 0.0]
+[entity.material]
+roughness = 0.3

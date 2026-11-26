@@ -1,0 +1,350 @@
+[package]
+name = "director"
+version = "0.1.0"
+edition = "2021"
+description = "Director: an AI-native render engine for video and games. Headless, deterministic 3D rendering driven by AI agents through TOML, a CLI and MCP."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ShaunNYC/director-engine"
+homepage = "https://director.doonutsaur.com"
+readme = "README.md"
+keywords = ["ai", "rendering", "3d", "video", "mcp"]
+categories = ["rendering", "command-line-utilities", "multimedia::video"]
+# Not published to crates.io (the binary depends on a vendored bevy_pbr
+# fork through [patch.crates-io], which crates.io does not honour).
+publish = false
+
+[[bin]]
+name = "director"
+path = "src/main.rs"
+
+# Loop 11 (web): the wasm library target. The native binary stays the
+# CLI/MCP program in src/main.rs; the web build is a cdylib with
+# #[wasm_bindgen] exports in src/web.rs, built with
+# `cargo build --release --target wasm32-unknown-unknown --lib`.
+# The lib re-uses the render modules (scene, scene_file, style, …) but
+# NOT mcp/finish/diff: those pull tokio/mio, std::process::Command and
+# std::os::unix, none of which exist on wasm32-unknown-unknown (tokio's
+# `net` feature pulls in mio, which does not build there). Native builds
+# also build this lib (cdylib); it changes no native behaviour.
+[lib]
+name = "director_web"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Pinned: Bevy 0.20 (released 2026-10-08). DO NOT upgrade during the build.
+# Minimal features on purpose: this VM has no GPU and ~1.3 GB free RAM;
+# full default features would blow up link memory/time.
+bevy = { version = "0.20", default-features = false, features = [
+  "bevy_render",
+  "bevy_pbr",
+  "bevy_core_pipeline",
+  "bevy_asset",
+  "bevy_window",
+  "bevy_winit",
+  # glTF spike (loop 4, Engineer B): single-file .glb loading + animation.
+  # bevy_gltf pulls the gltf crate + WorldAsset scene loading; gltf_animation
+  # enables bevy_animation + the AnimationClip sub-assets (Fox/CesiumMan).
+  # PBR-first: glTF materials arrive as StandardMaterial-derived assets.
+  "bevy_gltf",
+  "gltf_animation",
+  # Morph targets (WP-A1 model gate): `morph` = bevy_mesh/morph +
+  # bevy_render/morph; `morph_animation` = morph + bevy_animation's
+  # bevy_mesh dependency (the MorphWeights curves). Both were ALREADY
+  # on before this line: the vendored bevy_pbr enables bevy_render/morph
+  # and bevy_mesh/morph, and bevy_gltf enables bevy_animation/bevy_mesh.
+  # No crate below bevy_internal has a new feature, and neither
+  # bevy_internal nor bevy has code gated on these names, so listing
+  # them changes no compiled behaviour (checked with `cargo tree -e
+  # features`; every scene re-rendered byte-identical, see docs/models.md).
+  # They are listed so the dependency does not hinge on bevy_pbr/
+  # bevy_gltf internals. Example: scenes/gltf-morph-cube.toml.
+  "morph",
+  "morph_animation",
+  # reflect_auto_register is REQUIRED for WorldAsset spawning: Bevy's
+  # `#[derive(Reflect)]` types self-register into the AppTypeRegistry
+  # only with it (it is part of Bevy's default features). With
+  # default-features = false the registry stays nearly empty and the
+  # WorldAsset spawner panics on the first unregistered component type
+  # ("world contains the unregistered type ..."). Found the hard way in
+  # the spike: Transform/Visibility/Name/Mesh3d all unregistered.
+  "reflect_auto_register",
+  # Image decoders for glTF textures: Avocado/BoomBox/Fox embed PNG,
+  # CesiumMan embeds JPEG. Without these the GltfLoader fails with
+  # "invalid image mime type: image/png" (Box has no textures, so it
+  # rendered before these were added).
+  "png",
+  "jpeg",
+  # Loop 11 (web): WebGPU primary + WebGL2 fallback on wasm. Both are
+  # target-gated inside Bevy/wgpu (cfg(target_arch = "wasm32")), so the
+  # native lavapipe build is unaffected; without them a wasm build
+  # would have NO web backend at all (bevy_render enables neither by
+  # default: its wgpu dependency has no `webgpu` / `webgl` feature). The web runner
+  # (src/web.rs) requests BROWSER_WEBGPU | GL so WebGPU is preferred.
+  "webgl2",
+  "webgpu",
+  # winit needs a platform backend selected to compile at all, even though
+  # we disable WinitPlugin at runtime (headless). x11rb is pure Rust, so no
+  # system X11 dev packages are required.
+  "x11",
+  # Loop 7 post-processing: `bevy_post_process` brings Bevy's `Bloom`
+  # component + `PostProcessPlugin` (added to DefaultPlugins by the
+  # feature; inert without a `Bloom` component on the camera, so every
+  # existing render is untouched). `tonemapping_luts` ships the real 3D
+  # LUTs for AgX / TonyMcMapface / BlenderFilmic — without it those
+  # three modes sample a 1x1x1 magenta placeholder. Both are feature
+  # flags on the pinned Bevy 0.20, no upgrade.
+  "bevy_post_process",
+  "tonemapping_luts",
+  # `tonemapping_luts` pulls in ktx2, which enables bevy_image's zstd
+  # support — with default-features = false no zstd backend is selected
+  # and bevy_image fails to compile ("Choosing a zstd backend is
+  # required"). `zstd_rust` is the pure-Rust backend (no system libs).
+  "zstd_rust",
+  # Loop 12 (realtime, Team 1): live input comes from the `bevy_input`
+  # crate (`ButtonInput<KeyCode>`, `MouseButton`, `GamepadButton`,
+  # `GamepadAxis`) plus the `InputPlugin` that feeds them from winit.
+  # The crate arrives via `bevy_winit` / `bevy_window` above, but
+  # WITHOUT its keyboard/mouse/gamepad features — and `InputPlugin`
+  # only inits the `ButtonInput` / `AccumulatedMouseMotion` resources
+  # under those features (bevy_input 0.20.1 lib.rs `build`), so the
+  # features must be turned on explicitly: see the direct
+  # `bevy_input` dependency below (same pinned 0.20 line, already in
+  # Cargo.lock). Without them `capture_live_input` panics at windowed
+  # startup ("Resource does not exist") — found by the windowed smoke
+  # test, not by the headless path, which never runs that system.
+  # Live input is sampled once per fixed tick into a SimulatedInput-
+  # shaped buffer (see src/game.rs); the headless path never sees
+  # live events (no window, no WinitPlugin) and is driven by TOML
+  # input tracks. Gamepad: Bevy 0.20 has NO global
+  # `ButtonInput<GamepadButton>` / `Axis<GamepadAxis>` resources —
+  # gamepads are per-pad `Gamepad` components (queried in
+  # `capture_live_input`); types only on this VM, no hardware, so
+  # live gamepad behaviour is NOT verified (see mechanisms.md §17).
+  # Loop 10 camera (Phase 2): `bevy_anti_alias` brings FXAA + SMAA +
+  # TAA via `AntiAliasPlugin` (added to DefaultPlugins by the feature;
+  # inert without an `Fxaa` / `Smaa` component on the camera, so every
+  # existing render is untouched). `smaa_luts` ships the real SMAA
+  # area/search LUTs — without it the plugin substitutes a 1x1
+  # magenta placeholder for BOTH LUTs. Both are feature flags on the
+  # pinned Bevy 0.20, no upgrade. TAA is a documented NO-GO (its history
+  # and pre-roll-dependent jitter break frame purity and frame-range
+  # sharding; see docs/mechanisms.md, `[aa]`) and is never exposed as a
+  # scene knob.
+  "bevy_anti_alias",
+  "smaa_luts",
+  # Loop 12 (audio, Team 4): `bevy_audio` brings Bevy's `AudioPlugin`
+  # (rodio 0.22.2 / cpal 0.17.3, already in Cargo.lock) — `AudioPlayer`
+  # + `PlaybackSettings` (once/loop) + `SpatialListener` for the
+  # windowed `director run` path only. The plugin is GATED, not
+  # default-on: `headless.rs` disables it on the headless render App
+  # (see `run_unified`), so `director render` never opens an audio
+  # device — this VM has none (/dev/snd and /proc/asound do not
+  # exist), and bevy_audio would only warn + no-op there. Decoders:
+  # `wav` (rodio/hound) + `vorbis` (rodio/lewton) ONLY — no mp3/flac/
+  # aac/mp4 unless a scene demonstrably needs one.
+  "bevy_audio",
+  "wav",
+  "vorbis",
+  # Loop 12 (ui-state): `bevy_ui` brings the UI node tree + `UiPlugin`
+  # (added to DefaultPlugins by the feature; inert without UI nodes,
+  # so every existing render is untouched) and `bevy_text` (glyph
+  # layout + atlas). `default_font` embeds Bevy's FiraMono subset as
+  # AssetId::default() — the zero-asset font path: no font file is
+  # vendored, so there is no licence question (see the spike verdict
+  # §8). UI text is the only headless UI surface: interactive
+  # buttons are windowed-only and are never spawned by `director
+  # render` (see `gameplay.rs`). `bevy_ui_widgets` brings the
+  # `Button` component + `ButtonPlugin` (wired into DefaultPlugins
+  # by the feature) for the windowed-only interactive UI — headless
+  # renders never spawn a button, so the plugin is inert there.
+  # `bevy_picking` is REQUIRED alongside it, not optional:
+  # UiWidgetsPlugins' TextInputPlugin registers
+  # text_input_autoscroll_system unconditionally in PostUpdate, and
+  # that system reads Res<PointerState>, which only PickingPlugin
+  # (DefaultPickingPlugins, gated on this feature) initialises.
+  # Without it every headless render panics with "Resource does not
+  # exist" — found the hard way on the first render after the
+  # GameEvent fix (2026-11-11). Upstream pairs them the same way:
+  # bevy's `ui` meta-feature enables `picking` + `bevy_ui_widgets`
+  # together. Headless picking is inert (no window, no pointer
+  # input), so no render changes.
+  # `bevy_ui_render` is the actual UI RASTERIZER (UiRenderPlugin):
+  # `bevy_ui` alone is only the node tree + layout. Without this
+  # feature the HUD lays out (correct sizes, visible, targeted at
+  # the camera) but ZERO UI pixels ever reach a frame — found the
+  # hard way on the first HUD render (2026-11-11): all 6 frames
+  # hash-identical, HUD regions a single background color. The
+  # spike verdict's "bevy_ui_render is already in the lockfile
+  # (transitive)" was true of the lockfile but not of the feature
+  # set — lockfile presence does not add the plugin.
+  "bevy_ui",
+  "default_font",
+  "bevy_ui_widgets",
+  "bevy_picking",
+  "bevy_ui_render",
+  # Light cookies: `pbr_light_textures` compiles in Bevy's light-texture
+  # path (`SpotLightTexture` / `PointLightTexture` /
+  # `DirectionalLightTexture`, sampled through the clustered-decal
+  # binding arrays; the feature also enables `pbr_clustered_decals`).
+  # Runtime-gated by Bevy on binding-array support
+  # (`clustered_decals_are_usable`), so WebGL2 simply has no cookies.
+  "pbr_light_textures",
+  # WP-B3 (lights and sky): `area_light_luts` embeds Bevy's LTC lookup
+  # tables (`bevy_pbr/src/ltc/ltc.ktx2`) so `RectLight` renders; without
+  # it bevy_pbr warns and drops every rect light at extract. The feature
+  # compiles the AREA_LIGHT_LUTS shader def and two view bindings into
+  # every mesh pipeline; with no rect light the loop over rect lights is
+  # empty (ktx2 + zstd were already on through `tonemapping_luts` /
+  # `zstd_rust`, and the placeholder LUT image it replaces is added at
+  # the same point, so asset ids do not move). `experimental_pbr_pcss`
+  # compiles Bevy's percentage-closer soft shadows: the
+  # `soft_shadow_size` / `soft_shadows_enabled` light fields and the
+  # PCSS_SAMPLERS_AVAILABLE shader def. Both are compile-time only; the
+  # full identity check showed every existing scene byte-identical (see
+  # docs/mechanisms.md "Area lights" and "Soft shadows").
+  "area_light_luts",
+  "experimental_pbr_pcss",
+  # WP-B2 (materials): `pbr_multi_layer_material_textures` compiles in
+  # the clearcoat texture slots of StandardMaterial (`clearcoat_texture`,
+  # `clearcoat_roughness_texture`, `clearcoat_normal_texture`, bindings
+  # 21..26, shader def PBR_MULTI_LAYER_MATERIAL_TEXTURES_SUPPORTED) and
+  # makes the glTF loader read KHR_materials_clearcoat textures. The
+  # clearcoat SCALARS need no feature. Enabled alone on master, it left
+  # all 225 scenes byte-identical (frame 0 and the late frame); see
+  # docs/mechanisms.md ("StandardMaterial scalars") for the trial of
+  # each pbr_* feature below.
+  "pbr_multi_layer_material_textures",
+  # WP-B2: `pbr_anisotropy_texture` is REQUIRED for the anisotropy
+  # scalars, not only for the texture: Bevy 0.20.1's pbr_fragment.wesl
+  # applies `anisotropy_strength` / `anisotropy_rotation` only under
+  # `PBR_ANISOTROPY_TEXTURE_SUPPORTED && VERTEX_TANGENTS &&
+  # STANDARD_MATERIAL_ANISOTROPY`, so without the feature a material
+  # with strength > 0 takes the anisotropic lighting path with an
+  # unset direction (a blown-out white surface). It also makes the glTF
+  # loader read KHR_materials_anisotropy textures. Enabled alone on
+  # master, it left all 225 scenes byte-identical.
+  "pbr_anisotropy_texture",
+  # WP-B2: `pbr_specular_textures` compiles in `specular_texture` /
+  # `specular_tint_texture` and makes the glTF loader read the
+  # KHR_materials_specular textures. Enabled alone on master, it left
+  # all 225 scenes byte-identical. (No shape map slot: the reflectance
+  # lives in the texture's ALPHA channel, which the pattern baker does
+  # not produce.)
+  "pbr_specular_textures",
+  # WP-B2: `pbr_transmission_textures` compiles in
+  # `specular_transmission_texture` / `thickness_texture` /
+  # `diffuse_transmission_texture` and makes the glTF loader read the
+  # KHR_materials_transmission / KHR_materials_volume textures. Enabled
+  # alone on master, it left all 225 scenes byte-identical. (No shape
+  # map slots this round; glTF files that carry the textures load.)
+  "pbr_transmission_textures",
+] }
+crossbeam-channel = "0.5"
+# Loop 10 decals: `AlphaMode` (needed for the forward-decal material) is
+# NOT re-exported by `bevy` or `bevy_pbr` — bevy_pbr imports it privately
+# from bevy_material. Direct dependency, same pinned 0.20 line (already in
+# Cargo.lock as a transitive dep; this only makes the import explicit).
+bevy_material = "0.20"
+# Parameter animation: Bevy's own easing curves (`EaseFunction`), the
+# CSS-style cubic-bezier easing (`CubicSegment::new_bezier_easing`) and
+# the Catmull-Rom spline (`CubicCardinalSpline::new_catmull_rom`) live
+# in `bevy_curve`, which the `bevy` facade does not re-export without
+# its `bevy_curve` feature. Direct dependency, same pinned 0.20 line
+# (already in Cargo.lock as a transitive dep of bevy_color).
+bevy_curve = "0.20"
+# Loop 12 (realtime, Team 1): `bevy_input` keyboard/mouse/gamepad
+# features — see the comment in the `bevy` feature list above. Cargo
+# feature unification turns these on for the bevy_input 0.20.1
+# instance shared with bevy_winit/bevy_window (already in Cargo.lock
+# as a transitive dep; this only makes the features explicit).
+bevy_input = { version = "0.20", features = ["keyboard", "mouse", "gamepad"] }
+# Loop 12 physics (Team 2): Avian 0.8.0, minimal features on purpose
+# (same RAM discipline as the Bevy feature list above). `3d` +
+# `parry-f32` is the collision/dynamics core; `enhanced-determinism`
+# swaps in libm + parry's deterministic path. Deliberately NOT enabled: `parallel`
+# (the parallel solver's order-independence is unverified — the engine
+# runs single-threaded, so the solver order is insertion order),
+# `debug-plugin`, `xpbd_joints`, `collider-from-mesh`, `bevy_scene`,
+# `bevy_picking`, `serialize`, `f64`. Verified 2026-11-11: avian3d
+# 0.8.0 -> Bevy 0.20 (its Cargo.toml); bevy_rapier3d 0.37.0 also ->
+# Bevy 0.20 (rapier3d 0.36.1), but Avian stays the default: ECS-native,
+# no wrapper scheduling layer between the engine and the solver.
+avian3d = { version = "0.8", default-features = false, features = ["3d", "parry-f32", "enhanced-determinism"] }
+# Loop 9 GI: f16 packing for the Rgba16Float sky cubemaps (same crate
+# Bevy's own `EnvironmentMapLight::hemispherical_gradient` uses).
+half = "2"
+# Geometry generators: constrained Delaunay triangulation of extrude
+# caps (concave outlines). spade 2.15.1 is already in Cargo.lock as a
+# parry dependency (no new download); Bevy's own `Extrusion` only
+# takes convex primitives.
+spade = "2"
+# Loop 12 animation: `libm` 0.2 is already in Cargo.lock as a transitive
+# dep; the direct dependency is for the IK solvers (two-bone `acosf` /
+# `sinf` / `cosf` go through `libm` so the trig is the same on every
+# host — the cross-platform-trig condition from the loop-12 spike).
+libm = "0.2"
+image = "0.25"
+# WP-A2 (high bit depth output): `exr` 1.74.2 is already in Cargo.lock
+# as `image`'s EXR codec (same version, nothing new downloaded or
+# built). Direct dependency because `image`'s EXR writer only takes
+# f32 RGB / RGBA with its default encoding (RLE tiles, unspecified line
+# order, parallel compression: block order in the file is not pinned),
+# and the frame writer needs half-float RGBA, a single-channel `Z`
+# depth file, explicit ZIP scanline compression with increasing line
+# order and single-threaded writing, so the bytes are a pure function
+# of the pixels. `default-features = false`: no feature beyond what
+# `image` already enables for it, so the build of every other crate is
+# unchanged.
+exr = { version = "1.74", default-features = false }
+sha2 = "0.10"
+# Loop 11 (shader-patch): `naga` 30 is already in Cargo.lock as Bevy's
+# shader compiler (same 30.0.1 — no new version, no upgrade). Direct
+# dependency so patch snippets can be compile-checked as WGSL at parse
+# time, before any GPU work: `wgsl-in` parses; the `naga::valid`
+# validator is always compiled in (there is no `validate` feature in
+# naga 30 — cargo says so). The generated material/post shaders are
+# WESL (Bevy's dialect) and cannot be parsed by naga directly, so the
+# snippet is validated inside a synthetic WGSL wrapper with the same
+# names in scope (see `shader_patch::validate_snippet_wgsl`); the fixed
+# templates are covered by the pinned example renders instead.
+naga = { version = "30", features = ["wgsl-in"] }
+clap = { version = "4", features = ["derive"] }
+# M4: TOML scene files (serde DTOs only; Bevy types are never deserialized).
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+# M5: MCP server — the official Rust SDK (rmcp 3.9.0, probed standalone on
+# this toolchain: builds clean, stdio initialize/tools/list/tools/call all
+# verified). Transport only: tokio runs the MCP event loop; every render
+# still runs synchronously in headless::run_unified on a blocking thread.
+# schemars is needed directly because rmcp's JsonSchema derive expands to
+# `::schemars::...` paths. No Bevy upgrade was needed to resolve these.
+serde_json = "1"
+
+# Loop 11 (web): these three are native-only (cfg(not(wasm32))) — tokio
+# pulls mio, which has NO wasm32-unknown-unknown target, and stdio does
+# not exist in a browser. The wasm lib (src/lib.rs) never includes mcp.rs.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rmcp = { version = "3", features = ["transport-io"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "io-std", "sync", "io-util"] }
+schemars = "1"
+
+# Loop 11 (web): wasm-only dependencies. wasm-bindgen 0.2.130 must match
+# the wasm-bindgen-cli version exactly (scripts/setup-web.sh installs
+# 0.2.130 from the local cargo cache). console_error_panic_hook sends
+# Rust panics to the browser console instead of a bare wasm trap.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = ["console"] }
+
+[profile.dev]
+# Less debug info = much lower link memory on this small VM.
+debug = 0
+
+[patch.crates-io]
+# Fork escape: vendored bevy_pbr 0.20.1 with fog light-texture
+# support. See vendor/bevy_pbr/FORK.md. The tree is the registry crate plus
+# vendor/bevy_pbr-fork/bevy_pbr.patch; on a Bevy upgrade re-create it with
+# scripts/refresh-bevy-pbr-fork.sh rebuild <version> (FORK.md section 5).
+bevy_pbr = { path = "vendor/bevy_pbr" }

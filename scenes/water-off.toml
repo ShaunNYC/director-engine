@@ -1,0 +1,44 @@
+# water-off — control for scenes/water.toml (loop 10).
+# Identical scene with the [water] table removed: no surface, the
+# cubes float over the sky. The frame-0 hash must differ from the
+# water pin (director diff proves the mechanism moves pixels).
+
+name = "water-off"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[gi]
+mode = "sky"
+
+[[entity]]
+name = "red-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-2.5, 0.3, 1.5]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.5, 0.3, -1.0]
+color = [60, 200, 90]
+
+[[entity]]
+name = "yellow-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.5, 0.3, 0.5]
+color = [235, 200, 40]
+
+[[entity]]
+name = "rock"
+shape = "sphere"
+size = [0.7]
+position = [0.0, 1.6, 2.5]
+color = [150, 140, 130]

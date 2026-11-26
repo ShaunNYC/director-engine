@@ -1,0 +1,37 @@
+# particles-rain — particle system example scene (loop 10,
+# mechanisms.toml `particles.cpu`). PBR + the "day" environment
+# preset + one rain emitter (80 particles, 10x10 m area, 6 m column)
+# over a white ground disc. 13 frames: rain falls 9 m/s, so the
+# column turns over in ~16 frames — frame 12 is mid-flight, the
+# pinned frame. The same scene without the emitter
+# (scenes/particles-rain-off.toml) is the control. No [[light]]
+# section: the preset synthesises its own sun light. No camera
+# tracks: the default pose (-2.5, 4.5, 9.0) looking at the origin.
+
+name = "particles-rain"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "rain"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+seed = 7
+area = [10.0, 10.0]
+
+[entity.particles]
+effect = "rain"
+particles = 80
+height = 6.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

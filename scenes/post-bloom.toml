@@ -1,0 +1,87 @@
+# post-bloom — bloom proof scene (loop 7, Engineer B).
+# A copy of meadow.toml (foggy preset: bright sky + emissive sun disc +
+# hazed treeline — the most post-sensitive shipped scene) with ONLY a
+# [post] table added: bloom on, threshold 0.6 / softness 0.2 (Bevy's
+# OLD_SCHOOL prefilter shape), intensity 0.15, additive composite.
+# Control is meadow.toml itself (same geometry/style, bloom off). The
+# bright sun disc and sky are the bloom sources; the ground stays
+# readable.
+# Tuning note (measured): intensity 0.4 additive
+# blows the foggy foreground out to white; intensity 0.4
+# energy-conserving dims the whole frame ~37 levels (it redistributes
+# light toward a mostly-black thresholded blur); 0.15 additive is the
+# visible-but-readable point — soft halo around the disc, ground
+# still green.
+
+name = "post-bloom"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "foggy"
+
+[post]
+bloom = true
+bloom_threshold = 0.6
+bloom_threshold_softness = 0.2
+bloom_intensity = 0.15
+bloom_composite = "additive"
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [30.0, 16.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+seed = 17
+
+# Distant treeline, far enough that the fog hazes it.
+[[entity]]
+name = "far_trees"
+kind = "tree"
+position = [0.0, 0.0, -5.0]
+color = [70, 120, 75]
+count = 8
+placement = "line"
+spacing = 3.5
+
+# One house and two walkers in the near field.
+[[entity]]
+name = "house"
+kind = "house"
+position = [-4.0, 0.0, 2.0]
+color = [225, 210, 180]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [3.0, 0.0, 3.0]
+color = [90, 90, 160]
+count = 2
+placement = "line"
+spacing = 1.6
+
+# Low static camera looking slightly down the meadow at the treeline.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 12.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 3.0, 12.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, -2.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, -2.0]

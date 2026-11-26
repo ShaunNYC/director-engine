@@ -1,0 +1,105 @@
+name = "accept14-a-zone-initial-enter"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+
+[state.values]
+score = 0.0
+
+# Dynamic ball, spawns at the centre of zone "gate" (well inside:
+# zone spans y 1..3, ball centre y = 2.0), then falls under gravity.
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 2.0, 0.0]
+color = [255, 80, 40]
+[entity.collider]
+shape = "ball"
+size = [0.5]
+[entity.rigid-body]
+kind = "dynamic"
+
+# Static ground slab, top face at y = 0.
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 0.2, 8.0]
+position = [0.0, -0.1, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+size = [8.0, 0.2, 8.0]
+[entity.rigid-body]
+kind = "static"
+
+# Zone system 1: [[zone]] + behaviour. Ball starts inside.
+[[zone]]
+name = "gate"
+entity = "ball"
+center = [0.0, 2.0, 0.0]
+size = [2.0, 2.0, 2.0]
+
+[[behaviour]]
+name = "score-on-gate-enter"
+condition = { type = "zone", zone = "gate", on = "enter" }
+action = [
+  { type = "set_state", state = "score", value = 1.0 },
+  { type = "emit_event", event = "gate_entered" },
+]
+
+# Zone system 2: [[gameplay.trigger]] + state machine, same zone name
+# and geometry as [[zone]] so both systems must agree every tick.
+[[gameplay.trigger]]
+name = "gate"
+shape = "aabb"
+center = [0.0, 2.0, 0.0]
+size = [2.0, 2.0, 2.0]
+target = "ball"
+
+[[gameplay.state-machine]]
+entity = "ball"
+initial = "idle"
+[[gameplay.state-machine.transition]]
+on = "enter:gate"
+from = "idle"
+to = "inside"
+
+# HUD shows the state-machine state (idle at frame 0, inside from frame 1).
+[[hud.text]]
+id = "state"
+template = "STATE {state:ball}  TICK {tick}"
+position = [10, 10]
+font_size = 24
+color = [255, 255, 255]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.5, 8.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 2.5, 8.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 1.5, 0.0]

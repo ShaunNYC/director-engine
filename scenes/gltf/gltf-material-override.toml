@@ -1,0 +1,40 @@
+# gltf-material-override — [entity.material] on a model entity
+# (WP-B2): the StandardMaterial scalars a glTF file does not own
+# override EVERY material of the model (the engine has no
+# per-material addressing). Avocado.glb (textured, normal-mapped)
+# gets a glossy clear coat (a sharp highlight over the rough skin)
+# and a gold specular tint. Control: gltf-material-override-off.toml (the
+# table removed). Registry: gltf.material-override (pinned frame 0).
+
+name = "gltf-material-override"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.0]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/Avocado.glb"
+position = [0.0, 0.0, 0.0]
+scale = [20.0, 20.0, 20.0]
+[entity.material]
+clearcoat = 1.0
+clearcoat_perceptual_roughness = 0.05
+reflectance = 1.0
+specular_tint = [255, 190, 60]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

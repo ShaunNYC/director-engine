@@ -1,0 +1,49 @@
+# glass-off — control for scenes/glass.toml (loop 10).
+# Identical scene with the [entity.material] table removed: the
+# sphere is a solid white ball and nothing refracts. The frame-0 hash
+# must differ from the glass pin (director diff proves the mechanism
+# moves pixels).
+
+name = "glass-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "glass-ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.2, 0.0]
+color = [235, 242, 248]
+
+[[entity]]
+name = "red-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-1.9, 0.5, -2.2]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.2, 0.5, -2.8]
+color = [60, 200, 90]
+
+[[entity]]
+name = "yellow-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.1, 0.5, -2.2]
+color = [235, 200, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

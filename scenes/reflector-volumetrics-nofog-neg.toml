@@ -1,0 +1,55 @@
+# reflector-volumetrics-nofog-neg — negative (WP-I4): reflector volumetrics = true without an enabled [volumetrics] table. Must exit 1 with no frame.
+
+name = "reflector-volumetrics-nofog-neg"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.2, 6.0]
+look_at = [0.0, 0.6, -2.0]
+ev100 = 4.0
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 40.0
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [16.0, 16.0]
+position = [0.0, 0.0, -2.0]
+color = [12, 12, 14]
+[entity.material]
+roughness = 0.3
+
+[entity.reflector]
+strength = 0.9
+fresnel = 0.3
+volumetrics = true
+
+[[entity]]
+name = "back"
+shape = "cube"
+size = [16.0, 4.0, 0.4]
+position = [0.0, 2.0, -9.0]
+color = [40, 42, 50]
+
+[[entity]]
+name = "flame"
+shape = "sphere"
+size = [0.05]
+count = 7
+placement = "line"
+step = [1.2, 0.0, -0.9]
+position = [-3.6, 0.5, 0.5]
+color = [40, 30, 20]
+[entity.material]
+emissive = [60.0, 30.0, 8.0]
+[entity.light]
+kind = "point"
+intensity = 120.0
+color = [255, 170, 90]
+range = 6.0

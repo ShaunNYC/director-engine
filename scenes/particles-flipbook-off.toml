@@ -1,0 +1,68 @@
+# particles-flipbook-off — control for scenes/particles-flipbook.toml:
+# identical except the flipbook / flipbook_fps / flipbook_mode keys are
+# removed, so every particle shows the whole 4x4 test-tiles sheet.
+
+name = "particles-flipbook-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [12.0]
+position = [0.0, 0.0, 0.0]
+color = [60, 64, 70]
+
+[[entity]]
+name = "sheet"
+kind = "particles"
+position = [-1.4, 1.2, 0.0]
+size = [0.55]
+seed = 2
+[entity.emitter]
+shape = "box"
+shape_size = [1.6, 1.0, 0.4]
+speed = [0.05, 0.1]
+lifetime = [10.0, 10.0]
+blend = "opaque"
+texture = "../assets/textures/test-tiles.png"
+[[entity.emitter.burst]]
+count = 6
+frame = 0
+
+[[entity]]
+name = "life"
+kind = "particles"
+position = [1.5, 0.3, 0.0]
+size = [0.35]
+seed = 4
+[entity.emitter]
+rate = 12
+prewarm_frames = 24
+direction = [0.0, 1.0, 0.0]
+spread = 15.0
+speed = [1.6, 1.8]
+lifetime = [1.0, 1.0]
+blend = "opaque"
+texture = "../assets/textures/test-tiles.png"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.6, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 0.0]

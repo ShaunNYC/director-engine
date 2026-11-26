@@ -1,0 +1,61 @@
+# particles-ribbon-follow-off — control for
+# scenes/particles-ribbon-follow.toml: identical except the ribbon
+# emitter is removed (the sphere still moves along its track).
+
+name = "particles-ribbon-follow-off"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 120, 130]
+
+[[entity]]
+name = "mover"
+shape = "sphere"
+size = [0.12]
+position = [-2.5, 1.0, 0.0]
+color = [255, 230, 160]
+
+[[track]]
+name = "mover_path"
+kind = "translation"
+target = "mover"
+[[track.keyframes]]
+frame = 0
+value = [-2.5, 1.0, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 8
+value = [-1.0, 2.2, -1.0]
+[[track.keyframes]]
+frame = 16
+value = [1.0, 1.2, 1.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [2.5, 2.0, -0.5]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.5, 7.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.3, 0.0]

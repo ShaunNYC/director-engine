@@ -1,0 +1,67 @@
+# anim-fox-crossfade — registry example for animation.crossfade (WP-E1).
+# Fox.glb plays "Survey", then cross-fades to "Walk" over 6 frames
+# starting at frame 6: Survey has stop_frame = 6, fade_out = 6; Walk has
+# start_frame = 6, fade_in = 6. Their weights sum to 1 on every frame,
+# and Bevy mixes the clips normalized by the weight sum, so frames 0..6
+# show Survey, frame 12 on shows Walk (whose clock starts at frame 6),
+# and frames 7..11 the mix. Weights and seek times are recomputed from
+# the frame index every frame (no AnimationTransitions state), so a
+# --frame-range shard that starts mid-fade equals the full render.
+
+name = "anim-fox-crossfade"
+style = "pbr"
+duration_frames = 18
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, 0.6]
+intensity = 4000.0
+
+[[entity]]
+name = "fox"
+model = "models/Fox.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.01, 0.01, 0.01]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[animation]]
+target = "fox"
+clip = "Survey"
+stop_frame = 6
+fade_out = 6
+
+[[animation]]
+target = "fox"
+clip = "Walk"
+start_frame = 6
+fade_in = 6
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.6, 0.9, -1.6]
+[[track.keyframes]]
+frame = 17
+value = [1.6, 0.9, -1.6]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.35, 0.0]
+[[track.keyframes]]
+frame = 17
+value = [0.0, 0.35, 0.0]

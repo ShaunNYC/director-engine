@@ -1,0 +1,35 @@
+# particles-dust — dust proof scene (loop 10, `particles.cpu`).
+# Not a registry example (rain is the pinned one); the frame-12
+# hash is not pinned. One dust
+# emitter (60 particles, 8x8 m area, 6 m column) over a white
+# ground disc, 13 frames. Dust has no vertical travel: it bobs
+# +-0.3 m around the mid-column (y = 3) and sways, so frame 12
+# shows the drift.
+
+name = "particles-dust"
+style = "pbr"
+duration_frames = 13
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "dust"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+seed = 7
+area = [8.0, 8.0]
+
+[entity.particles]
+effect = "dust"
+particles = 60
+height = 6.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

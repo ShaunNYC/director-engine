@@ -1,0 +1,36 @@
+# material-noise — procedural noise texture (loop 9, Engineer C).
+# A PBR sphere whose base color is varied by a seeded value-noise fBm
+# texture (albedo_noise = 0.6, seed 42, 4 cells, 3 octaves). The
+# ground disc stays flat white, so the noise reads on the sphere alone.
+# Registry: material.noise (pinned frame 0).
+
+name = "material-noise"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [200, 170, 120]
+
+[entity.material]
+noise_seed = 42
+noise_scale = 4
+noise_octaves = 3
+albedo_noise = 0.6
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

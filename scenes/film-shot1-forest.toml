@@ -1,0 +1,71 @@
+# film-shot1-forest — Shot 1 "Morning": forest, day, PBR.
+# Slow forward drift at eye level through the forest; sun disc visible
+# in the upper-right early in the shot. Based on scenes/forest.toml
+# (25-tree scatter, walker in a clearing); camera reworked from the
+# original left->right drift to a forward push so trees pass the lens.
+# 180 frames @ 24 fps = 7.5 s.
+
+name = "film-shot1-forest"
+style = "pbr"
+duration_frames = 180
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "point"
+position = [4.0, 10.0, 4.0]
+intensity = 1500.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [24.0, 24.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 190, 110]
+seed = 3
+
+[[entity]]
+name = "tree"
+kind = "tree"
+position = [0.0, 0.0, 0.0]
+color = [95, 185, 105]
+count = 25
+placement = "scatter"
+seed = 7
+area = [20.0, 20.0]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [2.0, 0.0, 3.0]
+color = [70, 110, 200]
+rotation = [0.0, 180.0, 0.0]
+
+# Eye-level forward drift: z 13 -> 3.5, slight x drift, look target
+# tilted up so the day sun disc (upper right) stays in frame early.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.0, 13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 179
+value = [0.5, 2.0, 7.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.5, 3.0, -3.0]
+[[track.keyframes]]
+frame = 179
+value = [1.5, 3.0, -6.0]

@@ -1,0 +1,49 @@
+# material-rough-metal — roughness / metalness maps + scalars
+# (loop 9, Engineer C). Two PBR spheres: the left one takes its
+# roughness (G) and metalness (B) from the noise field, the right one
+# is the scalar path (roughness = 0.15, metalness = 0.9 — a shiny metal
+# ball). The ground disc stays flat white. Registry:
+# material.roughness-metalness (pinned frame 0).
+
+name = "material-rough-metal"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "mapped"
+shape = "sphere"
+size = [1.0]
+position = [-1.3, 1.0, 0.0]
+color = [180, 180, 180]
+
+[entity.material]
+noise_seed = 42
+noise_scale = 4
+noise_octaves = 3
+roughness_map = true
+metalness_map = true
+
+[[entity]]
+name = "scalar"
+shape = "sphere"
+size = [1.0]
+position = [1.3, 1.0, 0.0]
+color = [180, 180, 180]
+
+[entity.material]
+roughness = 0.15
+metalness = 0.9
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

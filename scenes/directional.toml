@@ -1,0 +1,78 @@
+# directional — example scene for the `kind = "directional"` light.
+# One directional light is the whole key light: no [[light]] point
+# source, no [environment] preset (so no preset sun is synthesised and
+# nothing overrides the authored light). `direction` is the direction
+# the light TRAVELS (from the light toward the scene); here it comes
+# low from the +X side, so the toon/flat key light follows it (ground
+# NdotL 0.35 -> mid band, not the fixed (4, 8, 4) lit band) and PBR
+# lights the +X faces. `intensity` is illuminance in lux: 1000 is
+# Bevy's "overcast day" reference (10000 is full daylight).
+# Compare against the same scene with the [[light]] block deleted
+# (ambient-only PBR, fixed-direction toon/flat) to see the light's
+# contribution in each style.
+
+name = "directional"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.8, -0.35, -0.49]
+intensity = 1000.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [30.0, 16.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+seed = 17
+
+[[entity]]
+name = "far_trees"
+kind = "tree"
+position = [0.0, 0.0, -5.0]
+color = [70, 120, 75]
+count = 8
+placement = "line"
+spacing = 3.5
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [-4.0, 0.0, 2.0]
+color = [225, 210, 180]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [3.0, 0.0, 3.0]
+color = [90, 90, 160]
+count = 2
+placement = "line"
+spacing = 1.6
+
+# Low static camera looking slightly down the meadow at the treeline.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 12.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 3.0, 12.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, -2.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, -2.0]

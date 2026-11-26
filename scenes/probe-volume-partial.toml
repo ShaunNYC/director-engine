@@ -1,0 +1,59 @@
+# probe-volume-partial — the volume-in-view trap (WP-C1). The skybox-lit
+# set of probe-volume-partial-off.toml plus a one-voxel irradiance
+# volume (the 1 x 6 test image) around the left sphere only. Bevy turns
+# its irradiance-volume shader path on for the whole view when any
+# volume is visible, and that path skips the view environment map's
+# diffuse for every fragment, so the right sphere and the ground, far
+# outside the volume, lose their sky diffuse light and go dark (only
+# the sky's specular remains). describe_scene / validate_scene warn
+# about it. 640x360, 1 frame.
+name = "probe-volume-partial"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[skybox]
+path = "../assets/textures/test-sky-equirect.png"
+brightness = 1000.0
+environment_light = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+[entity.material]
+roughness = 1.0
+
+[[entity]]
+name = "inside"
+shape = "sphere"
+size = [0.6]
+position = [-1.0, 0.7, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 1.0
+
+[[entity]]
+name = "outside"
+shape = "sphere"
+size = [0.6]
+position = [1.0, 0.7, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 1.0
+
+[[camera]]
+position = [0.0, 1.6, 4.2]
+look_at = [0.0, 0.7, 0.0]
+
+[[probe]]
+name = "left"
+kind = "irradiance"
+path = "../assets/textures/test-irradiance-volume.png"
+resolution = [1, 1, 1]
+position = [-1.0, 0.7, 0.0]
+size = [1.6, 1.6, 1.6]
+intensity = 600.0

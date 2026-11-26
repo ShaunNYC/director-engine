@@ -1,0 +1,165 @@
+# Phase 2 acceptance study, shot 3: knight medium close-up
+# (reference ~0:28). Reference: hooded knight in dark steel, chest to
+# head, warm candle rim from screen right, cool moonlight fill from the
+# left, shallow depth of field turning pillars and candles behind into
+# soft bokeh. Nearly static camera (slow drift), the knight turns his
+# head slightly toward camera.
+name = "s3-knight-medium"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 268
+
+# The moon comes first: with an [environment] preset the first
+# [[light]] is the preset's sun (colour from the preset, night = cool).
+# The preset is used for its distance haze; the ambient base level is
+# the static [lighting] ambient_color / ambient_brightness (round 2).
+[[light]]
+name = "moon"
+kind = "directional"
+direction = [0.75, -0.55, -0.3]
+intensity = 9000.0
+shadows = true
+volumetric = true
+
+[environment]
+preset = "night"
+
+[[include]]
+path = "cathedral.toml"
+
+[[include]]
+path = "knight.toml"
+
+[[track]]
+name = "knight_place"
+kind = "translation"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [1.0, 0.0, -12.0]
+
+# Head turn on top of the bind pose (bone track, additive).
+[[track]]
+name = "head_turn"
+kind = "param"
+target = "entity.knight.bone.Skeleton_neck_joint_2.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, -12.0]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 23
+value = [0.0, 0.0, 4.0]
+
+[[camera]]
+ev100 = 6.0
+fov = 0.62
+near = 0.05
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+noise_amplitude = [0.006, 0.004, 0.0]
+noise_frequency = 0.4
+noise_seed = 3
+[[track.keyframes]]
+frame = 0
+value = [1.35, 1.5, -9.3]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 23
+value = [1.25, 1.5, -9.35]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [1.0, 1.45, -12.0]
+
+# Warm rim from behind screen right (the candle-lit side).
+[[light]]
+name = "rim"
+kind = "spot"
+position = [2.6, 1.9, -13.6]
+direction = [-0.65, -0.25, 0.72]
+intensity = 60000.0
+color = [255, 170, 90]
+outer_angle = 35.0
+inner_angle = 15.0
+range = 8.0
+radius = 0.1
+soft_shadows = true
+
+# Cool soft fill from the moonlit side.
+[[light]]
+name = "fill"
+kind = "rect"
+position = [-0.6, 1.8, -10.6]
+direction = [0.75, -0.2, -0.62]
+width = 1.2
+height = 1.6
+intensity = 60000.0
+color = [150, 170, 220]
+range = 6.0
+
+[[probe]]
+name = "knight_env"
+kind = "reflection"
+source = "bake"
+position = [1.0, 1.5, -12.0]
+size = [6.0, 3.0, 6.0]
+bake_size = 64
+
+[lighting]
+max_shadowed_point_lights = 2
+ambient_color = [180, 160, 135]
+ambient_brightness = 35.0
+
+[volumetrics]
+density = 0.03
+absorption = 0.05
+scattering = 0.5
+scattering_asymmetry = 0.6
+light_intensity = 1.5
+color = [165, 175, 200]
+ambient_color = [100, 110, 135]
+ambient_intensity = 0.4
+step_count = 48
+jitter = 1.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]
+
+[dof]
+mode = "bokeh"
+focal_distance = 2.7
+aperture_f_stops = 0.4
+max_circle_of_confusion_diameter = 40.0
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.3
+vignette_strength = 0.4
+film_grain_strength = 0.04
+film_grain_seed = 7
+vignette_radius = 0.9
+vignette_smoothness = 3.0
+vignette_roundness = 1.6
+
+[color-grading]
+temperature = 0.02
+post_saturation = 0.8
+[color-grading.shadows]
+contrast = 1.15
+
+# After package J (round 2): per-channel grade after the tonemapper,
+# measured against the reference frame: a warm brown lift (the
+# reference's shadows), a slightly cool gain (its brightest pixels are
+# the cool haze).
+[color-grading.channels]
+lift = [0.045, 0.025, 0.008]
+gain = [0.98, 1.0, 1.03]

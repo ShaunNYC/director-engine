@@ -1,0 +1,39 @@
+# material-noise-toon — the albedo-noise texture in toon (loop 9,
+# Engineer C). Same noise parameters as scenes/material-noise.toml,
+# rendered in toon: the toon shader multiplies all three cel bands by
+# the sampled texel, so the noise survives cel quantization. The
+# normal / roughness / metalness maps have no toon equivalent and are
+# not used here. Its hash is not pinned
+# (not a registry example — the registry pin for the noise texture is
+# the PBR scene).
+
+name = "material-noise-toon"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [200, 170, 120]
+
+[entity.material]
+noise_seed = 42
+noise_scale = 4
+noise_octaves = 3
+albedo_noise = 0.6
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

@@ -1,0 +1,268 @@
+# Phase 2 acceptance study, shot 5: action shot (reference
+# ~1:36). Reference: third-person camera over the knight's shoulder,
+# the boss crouched in a ring of light that expands across the water,
+# sparks where blades meet, splashes, camera shake and motion blur,
+# the knight bracing behind a round shield.
+name = "s5-action-ring"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+# The moon comes first: with an [environment] preset the first
+# [[light]] is the preset's sun (colour from the preset, night = cool).
+# The preset is used for its distance haze; the ambient base level is
+# the static [lighting] ambient_color / ambient_brightness (round 2).
+[[light]]
+name = "moon"
+kind = "directional"
+direction = [0.75, -0.55, -0.3]
+intensity = 9000.0
+shadows = true
+volumetric = true
+
+[environment]
+preset = "night"
+
+[[include]]
+path = "cathedral.toml"
+
+[[include]]
+path = "boss.toml"
+
+[[include]]
+path = "knight.toml"
+
+[[animation]]
+target = "knight"
+clip = "#0"
+
+[[track]]
+name = "knight_pos"
+kind = "translation"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [2.0, 0.0, -15.0]
+[[track.keyframes]]
+frame = 23
+value = [1.6, 0.0, -15.6]
+
+[[track]]
+name = "knight_yaw"
+kind = "rotation_euler"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [0.0, -2.62, 0.0]
+
+# Sword arm swings up (additive bone track on the shoulder).
+[[track]]
+name = "sword_arm"
+kind = "param"
+target = "entity.knight.bone.Skeleton_arm_joint_R.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+easing = "cubic_out"
+[[track.keyframes]]
+frame = 8
+value = [0.0, -70.0, 0.0]
+easing = "cubic_in_out"
+[[track.keyframes]]
+frame = 23
+value = [0.0, -20.0, 0.0]
+
+[[track]]
+name = "boss_pos"
+kind = "translation"
+target = "boss"
+[[track.keyframes]]
+frame = 0
+value = [-1.5, 0.1, -21.0]
+
+[[track]]
+name = "boss_yaw"
+kind = "rotation_euler"
+target = "boss"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.52, 0.0]
+
+# Shock ring expanding over the water.
+[[entity]]
+name = "ring"
+shape = "torus"
+size = [1.0, 0.035]
+position = [-1.5, 0.04, -21.0]
+color = [255, 220, 150]
+[entity.material]
+unlit = true
+fog_enabled = false
+
+[[track]]
+name = "ring_grow"
+kind = "param"
+target = "entity.ring.scale"
+[[track.keyframes]]
+frame = 0
+value = 0.4
+easing = "cubic_out"
+[[track.keyframes]]
+frame = 23
+value = 4.2
+
+[[light]]
+name = "ring_glow"
+kind = "point"
+position = [-0.6, 0.6, -19.8]
+intensity = 250000.0
+color = [255, 200, 120]
+range = 8.0
+radius = 0.2
+
+# Sparks where the blades meet: a burst of short-lived additive
+# particles with trails, bouncing on the floor. 16 of them carry warm
+# point lights (WP-H3 light_count, oldest first, fading with the
+# sparks), so the bursts light the wet floor and the two figures.
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.6, 1.3, -17.4]
+size = [0.025]
+seed = 21
+[entity.emitter]
+max_particles = 400
+shape = "sphere"
+shape_size = [0.08]
+direction = [0.3, 0.6, 0.6]
+spread = 75.0
+speed = [3.0, 7.5]
+gravity = [0.0, -9.81, 0.0]
+drag = 0.6
+lifetime = [0.3, 0.8]
+color_over_life = [[0.0, 255, 245, 220], [0.5, 255, 170, 70], [1.0, 200, 70, 20]]
+alpha_over_life = [[0.0, 1.0], [1.0, 0.0]]
+emissive = 12.0
+blend = "additive"
+render = "ribbon"
+ribbon_source = "particles"
+ribbon_segments = 6
+ribbon_history = 3
+collide_ground = true
+bounce = 0.35
+friction = 0.3
+light_count = 16
+light_intensity = 8000.0
+light_range = 2.5
+[[entity.emitter.burst]]
+frame = 3
+count = 120
+[[entity.emitter.burst]]
+frame = 9
+count = 80
+
+# Splash thrown up at the boss's feet as the ring leaves.
+[[entity]]
+name = "splash"
+kind = "particles"
+position = [-1.5, 0.05, -21.0]
+size = [0.22]
+color = [210, 220, 235]
+seed = 22
+[entity.emitter]
+max_particles = 600
+shape = "sphere"
+shape_size = [1.2]
+direction = [0.0, 1.0, 0.0]
+spread = 35.0
+speed = [1.5, 4.0]
+gravity = [0.0, -9.81, 0.0]
+lifetime = [0.5, 1.1]
+size_over_life = [[0.0, 0.6], [1.0, 1.4]]
+alpha_over_life = [[0.0, 0.0], [0.1, 0.7], [1.0, 0.0]]
+lit = true
+blend = "alpha"
+sprite = "soft"
+soft_distance = 0.3
+[[entity.emitter.burst]]
+frame = 0
+count = 300
+
+[[camera]]
+ev100 = 6.0
+fov = 0.95
+near = 0.1
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+noise_amplitude = [0.03, 0.025, 0.0]
+noise_frequency = 5.0
+noise_seed = 9
+noise_octaves = 2
+[[track.keyframes]]
+frame = 0
+value = [4.3, 2.3, -12.0]
+[[track.keyframes]]
+frame = 23
+value = [3.9, 2.2, -12.7]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-1.6, 2.0, -20.0]
+[[track.keyframes]]
+frame = 23
+value = [-1.8, 2.0, -20.3]
+
+[lighting]
+max_shadowed_point_lights = 2
+ambient_color = [170, 165, 175]
+ambient_brightness = 40.0
+
+[volumetrics]
+density = 0.03
+absorption = 0.05
+scattering = 0.5
+scattering_asymmetry = 0.6
+light_intensity = 0.8
+color = [165, 175, 200]
+ambient_color = [100, 110, 135]
+ambient_intensity = 0.4
+step_count = 48
+jitter = 1.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]
+
+[motion-blur]
+shutter_angle = 0.5
+samples = 2
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.3
+vignette_strength = 0.3
+film_grain_strength = 0.04
+film_grain_seed = 7
+vignette_radius = 0.9
+vignette_smoothness = 3.0
+vignette_roundness = 1.6
+
+[color-grading]
+temperature = -0.02
+post_saturation = 0.8
+[color-grading.shadows]
+contrast = 1.1
+
+# After package J (round 2): per-channel grade after the tonemapper,
+# measured against the reference frame: a near-neutral lift (the
+# reference's blacks are neutral to faintly warm), a warm gain.
+[color-grading.channels]
+lift = [0.025, 0.01, 0.018]
+gain = [1.06, 1.0, 0.86]

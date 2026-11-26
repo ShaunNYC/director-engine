@@ -1,0 +1,146 @@
+# film-shot2-village — Shot 2 "Evening": village, sunset, TOON.
+# Camera moves along the village street at street level, then ONE
+# internal cut at shot-frame 90 to a high wide. Light-intensity swell
+# (sunset base 1200*1.1 = 1320 -> 2400 at frame 90 -> 1320).
+# Based on scenes/village.toml (6 houses, treelines, 3 villagers).
+# 180 frames @ 24 fps = 7.5 s.
+
+name = "film-shot2-village"
+style = "toon"
+duration_frames = 180
+width = 640
+height = 360
+
+[environment]
+preset = "sunset"
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 1200.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [26.0, 26.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 150, 90]
+seed = 5
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [0.0, 0.0, 0.0]
+color = [235, 220, 190]
+count = 6
+placement = "grid"
+spacing = 5.0
+
+[[entity]]
+name = "back_trees"
+kind = "tree"
+position = [0.0, 0.0, -7.0]
+color = [50, 110, 60]
+count = 6
+placement = "line"
+spacing = 3.5
+
+[[entity]]
+name = "front_trees"
+kind = "tree"
+position = [-1.0, 0.0, 7.5]
+color = [70, 130, 65]
+count = 5
+placement = "line"
+spacing = 4.0
+
+[[entity]]
+name = "villager"
+kind = "character"
+position = [0.0, 0.0, 4.0]
+color = [180, 90, 70]
+count = 3
+placement = "line"
+spacing = 2.0
+
+# Camera A: street level, travelling DOWN THE STREET between the two
+# house rows (z = 0; houses at z +/-2.5 flank both sides, villagers
+# 4 m off-path at z 4). y 2.5 keeps roofs in frame without faces
+# filling the lens. Earlier tries: z = 10 sat behind the front
+# treeline (a tree filled the frame); z = 6 put the camera 2 m from
+# the villagers, who loomed giant in the lens.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-6.0, 2.5, 0.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 89
+value = [1.5, 2.5, 0.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+# Look target travels WITH the camera (always 4 m ahead of it), so the
+# view direction stays constant. A fixed target at the street centre
+# made the camera stare straight down at the ground as it crossed
+# x = 0 (frames 40-48 of the previous take: 9 frames of pale ground).
+[[track.keyframes]]
+frame = 0
+value = [-2.0, 1.2, 0.0]
+[[track.keyframes]]
+frame = 89
+value = [5.5, 1.2, 0.0]
+
+# Camera B: high wide over the village (cut target).
+[[track]]
+name = "cam_b"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 90
+value = [-11.0, 10.0, 13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 179
+value = [-6.0, 11.0, 14.0]
+easing = "linear"
+
+[[track]]
+name = "cam_b_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 90
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 179
+value = [0.0, 1.0, 0.0]
+
+# Light swell: 1320 -> 2400 at the cut -> 1320 (absolute intensity;
+# sunset preset already scaled the [[light]] 1200 by 1.1).
+[[track]]
+name = "light_swell"
+kind = "scalar"
+target = "key_light"
+[[track.keyframes]]
+frame = 0
+value = 1320.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 90
+value = 2400.0
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 179
+value = 1320.0
+easing = "linear"
+
+[[cut]]
+frame = 90
+camera = "cam_b"

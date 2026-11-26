@@ -1,0 +1,32 @@
+# gltf-clearcoat-toon-neg — negative (WP-B2): CompareClearcoat.glb in
+# the toon style. Toon re-materialing keeps base colour and emissive
+# only, so KHR_materials_clearcoat would be dropped silently: a hard
+# error naming the extension. Must exit 1 with no frame.
+
+name = "gltf-clearcoat-toon-neg"
+style = "toon"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CompareClearcoat.glb"
+position = [0.0, 0.6, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

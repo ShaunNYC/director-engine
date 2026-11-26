@@ -1,0 +1,151 @@
+# volumetric-spot — volumetric spot light example
+# (mechanisms.toml `volumetrics.spot-light`).
+# A spot light with `volumetric = true` 5.5 m above the floor points
+# straight down through a slatted grille at y = 2.5. The fog raymarch
+# samples the light's own shadow map, so the cone is cut into striped
+# shafts below the grille and a cube inside the cone leaves a dark gap.
+# Control: scenes/volumetric-spot-off.toml (no [volumetrics], the light
+# not volumetric).
+
+name = "volumetric-spot"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[volumetrics]
+density = 0.35
+absorption = 0.1
+scattering = 0.4
+ambient_intensity = 0.0
+step_count = 96
+center = [0.0, 3.0, 0.0]
+size = [10.0, 6.0, 10.0]
+
+# The preset sun (first light of an [environment] scene), kept faint.
+# Authored [0, 10, 0] / 20.0; convert resolves it to the night preset
+# sun: position [7, 8, -6], intensity 7.0, colour [190, 200, 255].
+[[light]]
+kind = "point"
+position = [0.0, 10.0, 0.0]
+intensity = 20.0
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.5, 0.0]
+direction = [0.0, -1.0, 0.0]
+intensity = 250000.0
+color = [255, 214, 160]
+outer_angle = 28.0
+inner_angle = 12.0
+volumetric = true
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [16.0, 0.1, 16.0]
+position = [0.0, -0.05, 0.0]
+color = [90, 90, 95]
+
+[[entity]]
+name = "bar_0"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, -1.5]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_1"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, -1.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_2"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, -0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_3"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, -0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_4"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, -0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_5"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 0.0]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_6"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 0.3]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_7"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 0.6]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_8"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 0.9]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_9"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 1.2]
+color = [60, 55, 50]
+
+[[entity]]
+name = "bar_10"
+shape = "cube"
+size = [3.2, 0.08, 0.12]
+position = [0.0, 2.5, 1.5]
+color = [60, 55, 50]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [0.8, 0.8, 0.8]
+position = [0.8, 0.4, 0.3]
+color = [180, 70, 60]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [5.5, 2.6, 7.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.8, 0.0]

@@ -1,0 +1,165 @@
+# param-post-dof — registry example for param.post / param.dof /
+# param.material (mechanisms.toml). A focus pull plus post and
+# material values, all with generic `kind = "param"` tracks: the DoF
+# focal distance moves from the near cube (~1.6 m view depth) to the
+# far cube (~5.7 m) with an exponential_in_out ease, the aperture
+# opens, bloom intensity and vignette strength rise, and the far
+# cube's roughness / metalness and the near cube's base colour change.
+# Every table the tracks write is switched on statically ([dof]
+# enabled, bloom = true, vignette_strength > 0): a param track never
+# switches a feature on. The control scene param-post-dof-off.toml
+# is this file without the param tracks. PBR, 640x360, 36 frames.
+
+name = "param-post-dof"
+style = "pbr"
+duration_frames = 36
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "cube_near"
+shape = "cube"
+size = [0.5, 0.5, 0.5]
+position = [-0.45, 0.35, 0.7]
+color = [124, 144, 255]
+
+[[entity]]
+name = "cube_far"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.9, 0.5, -3.5]
+color = [255, 120, 110]
+
+[entity.material]
+roughness = 0.9
+metalness = 0.0
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [8.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 2.2]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 1.0, 2.2]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.5, -1.0]
+[[track.keyframes]]
+frame = 35
+value = [0.0, 0.5, -1.0]
+
+[dof]
+enabled = true
+mode = "gaussian"
+focal_distance = 1.58
+aperture_f_stops = 1.0
+sensor_height = 0.01866
+max_circle_of_confusion_diameter = 64.0
+
+[post]
+bloom = true
+bloom_intensity = 0.05
+vignette_strength = 0.1
+
+# --- param tracks: param-post-dof-off.toml is this file without this block ---
+[[track]]
+name = "focus_pull"
+kind = "param"
+target = "dof.focal_distance"
+[[track.keyframes]]
+frame = 0
+value = 1.58
+easing = "exponential_in_out"
+[[track.keyframes]]
+frame = 35
+value = 5.71
+
+[[track]]
+name = "aperture"
+kind = "param"
+target = "dof.aperture_f_stops"
+[[track.keyframes]]
+frame = 0
+value = 1.0
+easing = { cubic_bezier = [0.25, 0.1, 0.25, 1.0] }
+[[track.keyframes]]
+frame = 35
+value = 0.5
+
+[[track]]
+name = "bloom_up"
+kind = "param"
+target = "post.bloom_intensity"
+[[track.keyframes]]
+frame = 0
+value = 0.05
+easing = "sine_in"
+[[track.keyframes]]
+frame = 35
+value = 0.4
+
+[[track]]
+name = "vignette_up"
+kind = "param"
+target = "post.vignette_strength"
+[[track.keyframes]]
+frame = 0
+value = 0.1
+easing = { steps = 4, jump = "end" }
+[[track.keyframes]]
+frame = 35
+value = 0.6
+
+[[track]]
+name = "far_roughness"
+kind = "param"
+target = "entity.cube_far.material.roughness"
+[[track.keyframes]]
+frame = 0
+value = 0.9
+[[track.keyframes]]
+frame = 35
+value = 0.15
+
+[[track]]
+name = "far_metalness"
+kind = "param"
+target = "entity.cube_far.material.metalness"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "circular_in"
+[[track.keyframes]]
+frame = 35
+value = 1.0
+
+[[track]]
+name = "near_color"
+kind = "param"
+target = "entity.cube_near.color"
+[[track.keyframes]]
+frame = 0
+value = [124, 144, 255]
+[[track.keyframes]]
+frame = 35
+value = [255, 200, 40]

@@ -1,0 +1,52 @@
+# atmosphere-off — control for atmosphere.toml: the same scene without
+# `[atmosphere]` and the sun-disk key (the sun track is kept), so the
+# difference is Bevy's atmosphere sky and its environment light.
+# 640x360, 12 frames.
+name = "atmosphere-off"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+name = "sun"
+kind = "directional"
+direction = [0.0, -0.5, 0.866]
+intensity = 3000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [40.0, 40.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 125, 110]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.8]
+position = [-1.0, 0.8, 0.0]
+color = [235, 235, 235]
+
+[[entity]]
+name = "box"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [1.2, 0.5, -0.5]
+color = [200, 90, 70]
+
+[[camera]]
+position = [0.0, 1.2, 5.0]
+look_at = [0.0, 2.2, -5.0]
+
+[[track]]
+name = "sun_down"
+kind = "param"
+target = "light.sun.direction"
+[[track.keyframes]]
+frame = 0
+value = [0.0, -0.5, 0.866]
+[[track.keyframes]]
+frame = 11
+value = [0.0, -0.07, 0.9975]

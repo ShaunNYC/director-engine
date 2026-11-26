@@ -1,0 +1,84 @@
+# texture-maps — external image maps on entity materials.
+# Three entities, each fed by tiny procedural test images under
+# assets/textures/ (written by scripts/gen-test-textures.py):
+# * cube: base_color map (4-colour tiles), nearest filter, uv_scale 2;
+# * sphere: height map (round bumps) -> derived bump normal, plus a
+#   roughness map (stripes, nearest);
+# * ground: base_color map at strength 0.5 (half-way to white), tiled 4x.
+# Paths resolve relative to this file's directory.
+# Control: scenes/texture-maps-off.toml (same scene, no maps).
+# Registry: material.texture-maps.
+
+name = "texture-maps"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [3.0, 6.0, 4.0]
+intensity = 600.0
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 2500.0
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.4, 1.4, 1.4]
+position = [-1.4, 0.7, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [255, 255, 255]
+
+[entity.material.maps.base_color]
+path = "../assets/textures/test-tiles.png"
+filter = "nearest"
+uv_scale = [2.0, 2.0]
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.9]
+position = [1.3, 0.9, 0.0]
+color = [200, 200, 210]
+
+[entity.material.maps.height]
+path = "../assets/textures/test-bumps.png"
+strength = 0.04
+uv_scale = [3.0, 2.0]
+
+[entity.material.maps.roughness]
+path = "../assets/textures/test-stripes.png"
+filter = "nearest"
+uv_scale = [3.0, 2.0]
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[entity.material.maps.base_color]
+path = "../assets/textures/test-tiles.png"
+strength = 0.5
+uv_scale = [4.0, 4.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.2, 5.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]

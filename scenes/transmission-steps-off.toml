@@ -1,0 +1,85 @@
+# transmission-steps-off — control for scenes/transmission-steps.toml
+# (Bevy's default ScreenSpaceTransmission: steps 1, quality medium).
+# transmission-steps — Bevy screen-space transmission settings
+# (WP-B4, `[transparency] transmission_steps` / `transmission_quality`).
+# scenes/glass.toml with a second, amber, frosted glass ball behind
+# the first. With Bevy's default steps = 1 (the control
+# scenes/transmission-steps-off.toml, no [transparency] table) the
+# frame is copied once before the whole transmissive phase, so the
+# front ball refracts the opaque scene only and the back ball is
+# missing from it. transmission_steps = 2 renders the transmissive
+# objects back to front in two batches with a copy in between, so the
+# back ball shows through the front one; transmission_quality = "high"
+# takes 16 blur taps instead of 8 for the frosted ball.
+
+name = "transmission-steps-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[camera]]
+position = [0.0, 1.5, 3.8]
+look_at = [0.0, 1.0, -0.6]
+
+[[light]]
+kind = "directional"
+direction = [0.3, -1.0, -0.5]
+intensity = 3000.0
+
+[[entity]]
+name = "glass-ball"
+shape = "sphere"
+size = [1.0]
+position = [-0.45, 1.2, 0.6]
+color = [235, 242, 248]
+
+[entity.material]
+transmission = 1.0
+thickness = 0.5
+ior = 1.52
+roughness = 0.05
+
+[[entity]]
+name = "red-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-1.9, 0.5, -2.2]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.2, 0.5, -2.8]
+color = [60, 200, 90]
+
+[[entity]]
+name = "yellow-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.1, 0.5, -2.2]
+color = [235, 200, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]
+
+[[entity]]
+name = "glass-ball-back"
+shape = "sphere"
+size = [0.8]
+position = [0.45, 1.1, -0.9]
+color = [255, 180, 120]
+
+[entity.material]
+transmission = 1.0
+thickness = 0.4
+ior = 1.52
+roughness = 0.3

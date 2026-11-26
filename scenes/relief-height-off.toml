@@ -1,0 +1,96 @@
+# relief-height-off — control for scenes/relief-height.toml: the same
+# scene and the same maps, with the [entity.material.parallax] and
+# [entity.material.displacement] tables removed. Only the bump normal
+# derived from each height map remains (the panel's and the sphere's
+# height strength is 0, so they render smooth). It must hash
+# differently from relief-height (relief that moves no pixels is dead).
+
+name = "relief-height-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [-0.7, -0.6, -0.4]
+intensity = 4000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [-3.0, 3.0, 3.0]
+intensity = 300.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [8.0, 8.0]
+position = [0.0, 0.0, 0.0]
+color = [190, 110, 80]
+
+[entity.material.pattern]
+kind = "offset_rows"
+seed = 5
+cells = [4, 8]
+gap_width = 0.1
+bevel = 0.05
+color_variation = 0.3
+gap_color = [200, 195, 185]
+
+[entity.material.maps.base_color]
+pattern = "color"
+uv_scale = [2.0, 2.0]
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.03
+uv_scale = [2.0, 2.0]
+
+[[entity]]
+name = "panel"
+shape = "plane"
+size = [2.4, 2.4]
+position = [-1.2, 1.2, -1.0]
+rotation = [80.0, 20.0, 0.0]
+color = [150, 170, 200]
+
+[entity.material.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.12
+bevel = 0.1
+roundness = 0.5
+resolution = 256
+
+[entity.material.maps.height]
+pattern = "height"
+strength = 0.0
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.8]
+position = [1.5, 0.9, 0.3]
+color = [220, 210, 190]
+
+[entity.material.maps.height]
+path = "../assets/textures/test-bumps.png"
+strength = 0.0
+uv_scale = [2.0, 1.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.5, 2.4, 5.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.6, 0.0]

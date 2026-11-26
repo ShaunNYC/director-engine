@@ -1,0 +1,37 @@
+# gltf-ior-grid — KHR_materials_transmission / volume / specular /
+# ior on a glTF model (WP-B2). IORTestGrid.glb (CC0, Khronos sample):
+# transmissive spheres across a range of IOR values in front of a
+# patterned backdrop. A model with transmissionFactor > 0 makes the
+# engine add ScreenSpaceTransmission to the camera, exactly as a
+# shape with transmission > 0 does. Registry: gltf.material-extensions.
+
+name = "gltf-ior-grid"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[camera]]
+position = [0.0, 0.75, 2.2]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/IORTestGrid.glb"
+position = [0.0, 0.5, 0.0]
+scale = [2.0, 2.0, 2.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

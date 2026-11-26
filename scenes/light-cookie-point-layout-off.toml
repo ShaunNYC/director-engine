@@ -1,0 +1,74 @@
+# light-cookie-point-layout-off — control for light-cookie-point-layout.toml:
+# the same scene without `layout` (= "repeat"). WP8: point cookie layouts.
+# maps one equirectangular image (longitude x latitude, 2:1) around a
+# point light, resampled into the six cube faces Bevy samples. The
+# image (assets/textures/test-equirect.png) has four bright slits
+# around the equator and a bright polar cap, so the walls show four
+# separate panels with no cube seams and the ceiling a round spot.
+# Control: light-cookie-point-layout-off.toml (layout omitted =
+# "repeat": the same image squeezed onto every face).
+name = "light-cookie-point-layout-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [0.0, 1.5, 0.0]
+intensity = 20000.0
+range = 20.0
+
+[light.cookie]
+path = "../assets/textures/test-equirect.png"
+
+[[entity]]
+name = "floor"
+shape = "cube"
+size = [6.0, 0.1, 6.0]
+position = [0.0, -0.05, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "ceiling"
+shape = "cube"
+size = [6.0, 0.1, 6.0]
+position = [0.0, 3.05, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "wall_px"
+shape = "cube"
+size = [0.1, 3.0, 6.0]
+position = [3.0, 1.5, 0.0]
+color = [230, 150, 140]
+
+[[entity]]
+name = "wall_nx"
+shape = "cube"
+size = [0.1, 3.0, 6.0]
+position = [-3.0, 1.5, 0.0]
+color = [150, 220, 150]
+
+[[entity]]
+name = "wall_nz"
+shape = "cube"
+size = [6.0, 3.0, 0.1]
+position = [0.0, 1.5, -3.0]
+color = [150, 160, 230]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 6.0]
+
+[[track]]
+name = "cam_look"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 0.0]

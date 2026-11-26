@@ -1,0 +1,73 @@
+# forest — procedural kit sample: terrain + a 25-tree scatter forest.
+# One [[entity]] with count = 25 renders the whole forest; the same
+# seed always rebuilds the same trees. Renders in either style
+# (change `style` below to "toon" for the cel look).
+
+name = "forest"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+# Day preset: pale blue sky instead of the pack's dark slate, sun high
+# behind the scene. The preset overrides the light's position below.
+[environment]
+preset = "day"
+
+[[light]]
+kind = "point"
+position = [4.0, 10.0, 4.0]
+intensity = 1500.0
+
+# Rolling ground: a plane plus five seeded low hills.
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [24.0, 24.0]
+position = [0.0, 0.0, 0.0]
+color = [90, 160, 80]
+seed = 3
+
+# The forest: one definition, 25 trees, seeded scatter.
+[[entity]]
+name = "tree"
+kind = "tree"
+position = [0.0, 0.0, 0.0]
+color = [60, 140, 70]
+count = 25
+placement = "scatter"
+seed = 7
+area = [20.0, 20.0]
+
+# A lone walker in a clearing, facing the camera.
+[[entity]]
+name = "walker"
+kind = "character"
+position = [2.0, 0.0, 3.0]
+color = [70, 110, 200]
+rotation = [0.0, 180.0, 0.0]
+
+# Camera drifts left -> right across the forest.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-7.0, 5.0, 13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [7.0, 5.0, 13.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.5, 0.0]

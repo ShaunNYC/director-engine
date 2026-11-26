@@ -1,0 +1,77 @@
+# character-jump — loop 13 (wave) pin for gameplay.character-jump.
+# A 12-frame scene: the player stands on the ground (centre y =
+# 0.5, grounded) and jumps at tick 2 (Space). Under the controller
+# the jump is velocity-based — vy = sqrt(2 * g * jump_height) =
+# sqrt(12) ≈ 3.46 m/s for jump_height 0.3 at gravity 20 — and only
+# fires when grounded. Apex is around tick 12, so frame 11 is
+# pinned near the apex (y ≈ 0.8). The state trace carries position
+# / velocity / grounded per tick, and is the primary gate. No
+# [physics] table: the ground is a static collider resolved as pure
+# scene data.
+#
+# Hash-pinned via `director run --headless` (run-headless).
+
+name = "character-jump"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "player"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.0, 0.5, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 1.0, 8.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+# Static camera (front).
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-5.0, 2.5, 5.0]
+[[track.keyframes]]
+frame = 11
+value = [-5.0, 2.5, 5.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.8, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.8, 0.0]
+
+[input]
+player = "player"
+jump_height = 0.3
+
+# Jump at tick 2 (Space press).
+[[input.event]]
+tick = 2
+key = "Space"
+action = "press"
+
+[character]
+gravity = 20.0

@@ -1,0 +1,205 @@
+# Phase 2 acceptance study, shot 1: wide nave (reference ~0:56).
+# Reference: symmetric wide shot down a moonlit gothic nave, rose
+# window glowing over the boss at the far end, hundreds of candles on
+# a black mirror floor, cool shafts through the haze, the knight
+# walking away from camera toward the boss. Slow push-in.
+# Cathedral and boss come from the generated include fragments.
+# After package H the candle glow comes from candles that carry their
+# own lights (cathedral.toml rows candle_lit_a / candle_lit_b,
+# [entity.light]), so every pool on the mirror floor sits under a
+# visible flame.
+name = "s1-nave-wide"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 268
+
+# The moon comes first: with an [environment] preset the first
+# [[light]] is the preset's sun (colour from the preset, night = cool).
+# The preset is used for its distance haze; the ambient base level is
+# the static [lighting] ambient_color / ambient_brightness (round 2).
+[[light]]
+name = "moon"
+kind = "directional"
+direction = [0.75, -0.55, -0.3]
+intensity = 9000.0
+shadows = true
+volumetric = true
+
+[environment]
+preset = "night"
+
+# The rose window's shaft: a volumetric copy of the fragment's
+# rose_beam spot (same cone, cookie patterns the shaft in the fog).
+[[light]]
+name = "rose_shaft"
+kind = "spot"
+position = [0.0, 16.5, -29.5]
+direction = [0.0, -0.75, 0.66]
+intensity = 600000.0
+color = [200, 215, 255]
+outer_angle = 18.0
+inner_angle = 8.0
+range = 40.0
+volumetric = true
+[light.cookie]
+strength = 0.8
+[light.cookie.pattern]
+kind = "polar"
+cells = [16, 3]
+gap_width = 0.25
+resolution = 128
+
+# Warm bounce from the candle field onto the organ and the choir.
+[[light]]
+name = "organ_glow"
+kind = "rect"
+position = [0.0, 1.0, -24.5]
+direction = [0.0, 0.35, -0.94]
+width = 14.0
+height = 1.0
+intensity = 400000.0
+color = [255, 170, 90]
+range = 12.0
+
+[[include]]
+path = "cathedral.toml"
+
+[[include]]
+path = "boss.toml"
+
+[[camera]]
+ev100 = 6.0
+fov = 0.9
+near = 0.1
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.2, 6.0]
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 23
+value = [0.0, 2.15, 4.8]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 7.0, -24.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 7.0, -24.0]
+
+# Knight stand-in: CesiumMan walking toward the boss, with a sword and
+# a round shield attached to its hand bones, and a hood on the neck.
+[[include]]
+path = "knight.toml"
+
+# The knight fragment sets bone_mode = "add" (needed by the head-turn
+# track of shot 3), and an inert bone_mode is a hard error, so this
+# shot carries a small additive torso lean.
+[[track]]
+name = "torso_lean"
+kind = "param"
+target = "entity.knight.bone.torso_joint_3.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 4.0]
+
+[[animation]]
+target = "knight"
+clip = "#0"
+
+[[track]]
+name = "knight_turn"
+kind = "rotation_euler"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.14159, 0.0]
+
+[[track]]
+name = "knight_walk"
+kind = "translation"
+target = "knight"
+[[track.keyframes]]
+frame = 0
+value = [0.4, 0.0, -4.0]
+[[track.keyframes]]
+frame = 23
+value = [0.4, 0.0, -5.0]
+
+# Dust motes drifting in the shafts.
+[[entity]]
+name = "dust"
+kind = "particles"
+position = [0.0, 6.0, -12.0]
+size = [0.03]
+color = [210, 215, 235]
+seed = 3
+[entity.emitter]
+max_particles = 900
+rate = 25.0
+prewarm_frames = 240
+shape = "box"
+shape_size = [14.0, 10.0, 30.0]
+direction = [0.2, -1.0, 0.0]
+spread = 60.0
+speed = [0.02, 0.12]
+lifetime = [6.0, 9.0]
+alpha_over_life = [[0.0, 0.0], [0.2, 0.8], [0.8, 0.8], [1.0, 0.0]]
+emissive = 0.6
+blend = "additive"
+sprite = "soft"
+
+[lighting]
+max_shadowed_point_lights = 2
+ambient_color = [150, 165, 200]
+ambient_brightness = 60.0
+
+[volumetrics]
+density = 0.035
+absorption = 0.05
+scattering = 0.5
+scattering_asymmetry = 0.6
+color = [165, 175, 200]
+ambient_color = [100, 110, 135]
+ambient_intensity = 0.6
+light_intensity = 1.5
+step_count = 64
+jitter = 1.0
+center = [0.0, 11.0, -11.0]
+size = [22.0, 22.0, 44.0]
+
+[post]
+tonemapping = "agx"
+bloom = true
+bloom_intensity = 0.25
+vignette_strength = 0.35
+film_grain_strength = 0.04
+film_grain_seed = 7
+vignette_radius = 0.9
+vignette_smoothness = 3.0
+vignette_roundness = 1.6
+
+[color-grading]
+temperature = -0.05
+post_saturation = 0.78
+[color-grading.shadows]
+lift = 0.01
+contrast = 1.1
+[color-grading.highlights]
+gain = 1.1
+
+# After package J (round 2): per-channel grade after the tonemapper,
+# measured against the reference frame: a cool lift (the reference's
+# lifted blue-grey blacks), a slightly warm gain on the highlights.
+[color-grading.channels]
+lift = [0.035, 0.035, 0.045]
+gain = [1.04, 1.0, 0.94]

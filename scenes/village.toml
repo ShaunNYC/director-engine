@@ -1,0 +1,123 @@
+# village — procedural kit sample with an environment preset.
+# One line ([environment] preset = "sunset") changes the sky, the sun
+# angle/intensity, the fog and the ambient light in every style.
+# Six houses on a grid, treelines front and back, three villagers,
+# two cameras with a cut at frame 24.
+
+name = "village"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "sunset"
+
+# The preset's sun overrides this light's position (and scales its
+# intensity); the values below are the pre-preset starting point.
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 1200.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [26.0, 26.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 150, 90]
+seed = 5
+
+# Six houses, 3 x 2 grid.
+[[entity]]
+name = "house"
+kind = "house"
+position = [0.0, 0.0, 0.0]
+color = [235, 220, 190]
+count = 6
+placement = "grid"
+spacing = 5.0
+
+# Treeline behind the houses (far side, where the sun sets).
+[[entity]]
+name = "back_trees"
+kind = "tree"
+position = [0.0, 0.0, -7.0]
+color = [50, 110, 60]
+count = 6
+placement = "line"
+spacing = 3.5
+
+# Treeline in front, framing the shot.
+[[entity]]
+name = "front_trees"
+kind = "tree"
+position = [-1.0, 0.0, 7.5]
+color = [70, 130, 65]
+count = 5
+placement = "line"
+spacing = 4.0
+
+# Three villagers in a row between the houses and the front trees.
+[[entity]]
+name = "villager"
+kind = "character"
+position = [0.0, 0.0, 4.0]
+color = [180, 90, 70]
+count = 3
+placement = "line"
+spacing = 2.0
+
+# Camera A (front): slow drift right.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 6.0, 15.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 23
+value = [6.0, 6.0, 13.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, 0.0]
+
+# Camera B (side): the cut target.
+[[track]]
+name = "cam_b"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [-9.0, 4.0, 9.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [-9.0, 4.0, 12.0]
+easing = "linear"
+
+[[track]]
+name = "cam_b_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 24
+value = [0.0, 1.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.5, 0.0]
+
+[[cut]]
+frame = 24
+camera = "cam_b"

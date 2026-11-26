@@ -1,0 +1,79 @@
+# phys-overlap — registry example for physics.collision (mechanisms.toml).
+# Two dynamic balls spawned overlapping on a static ground. Sizes are
+# radii (engine-wide sphere convention): radius 1.0 each, centres
+# 1.5 m apart, so the overlap is 0.5 m deep (2 × 1.0 − 1.5). Both balls
+# start resting exactly on the ground (centre y = 1.0 = radius), so the
+# only motion is the separation along x — the solver's positional
+# correction, not a restitution bounce (restitution defaults to 0.0)
+# and not a ground-embedding artefact. Pinned frame-5 raw hash + trace
+# hash live in mechanisms.toml (mechanism physics.collision).
+
+name = "phys-overlap"
+style = "pbr"
+duration_frames = 6
+width = 640
+height = 360
+
+[physics]
+gravity = [0.0, -9.81, 0.0]
+substeps = 6
+restitution_iterations = 1
+sleep_threshold_linear = 0.15
+sleep_threshold_angular = 0.15
+time_to_sleep = 0.5
+sleeping = true
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "cube"
+size = [8.0, 1.0, 8.0]
+position = [0.0, -0.5, 0.0]
+color = [200, 200, 200]
+[entity.collider]
+shape = "cuboid"
+[entity.rigid-body]
+kind = "static"
+
+[[entity]]
+name = "ball-a"
+shape = "sphere"
+size = [1.0]
+position = [-0.75, 1.0, 0.0]
+color = [255, 80, 60]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+
+[[entity]]
+name = "ball-b"
+shape = "sphere"
+size = [1.0]
+position = [0.75, 1.0, 0.0]
+color = [80, 140, 255]
+[entity.collider]
+shape = "ball"
+[entity.rigid-body]
+kind = "dynamic"
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 4.5]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]

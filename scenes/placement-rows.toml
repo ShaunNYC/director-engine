@@ -1,0 +1,154 @@
+# placement-rows — WP-H1 (mechanisms.toml `scene.placement-rows`).
+# Entity rows take the same placement grammar as [[light]] rows (one
+# layout function, `many_lights::layout`, two consumers):
+#   * two rows of piers along Z: `placement = "line"` + `step`;
+#   * a 5-column grid of low blocks with per-axis `grid_spacing`;
+#   * a vertical fan of 13 blades: `placement = "ring"` + `ring_align`
+#     under a parent rotated 90 degrees about X (the ring lies in the
+#     parent's XZ plane, so the fan stands up), each blade's +X pointing
+#     away from the hub;
+#   * 40 glowing beads in a 3D box (`placement = "scatter"` +
+#     `scatter_size`, seed 11, no random yaw or scale) and a [[light]]
+#     row with the same position, count, scatter_size and seed: each
+#     light sits exactly in its bead (the five-draw stream per instance
+#     is shared by both kinds of row);
+#   * a ring of 8 spot lights with `ring_align = true`: every cone
+#     tilts outward.
+# Control: placement-rows-off.toml (the original entity layouts: line
+# along X only, square grid, XZ scatter with random yaw and scale).
+
+name = "placement-rows"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[lighting]
+max_shadowed_point_lights = 0
+
+[[camera]]
+ev100 = 7.0
+
+[post]
+tonemapping = "agx"
+
+[[light]]
+kind = "directional"
+direction = [0.3, -0.8, -0.5]
+intensity = 120.0
+color = [150, 170, 255]
+
+[[light]]
+name = "beads"
+kind = "point"
+position = [0.0, 1.4, 2.0]
+intensity = 2500.0
+count = 40
+placement = "scatter"
+scatter_size = [5.0, 1.6, 2.5]
+seed = 11
+range = 2.5
+color = [255, 170, 90]
+
+[[light]]
+name = "ring_spots"
+kind = "spot"
+position = [0.0, 3.6, -4.0]
+direction = [1.0, -1.6, 0.0]
+intensity = 250000.0
+outer_angle = 18.0
+inner_angle = 10.0
+range = 10.0
+count = 8
+placement = "ring"
+ring_radius = 0.6
+ring_align = true
+color = [200, 220, 255]
+
+[[entity]]
+name = "floor"
+shape = "plane"
+size = [24.0, 24.0]
+position = [0.0, 0.0, 0.0]
+color = [70, 70, 78]
+
+[[entity]]
+name = "pier_l"
+shape = "cylinder"
+size = [0.25, 4.0]
+position = [-3.2, 2.0, -3.0]
+color = [180, 175, 165]
+count = 6
+placement = "line"
+step = [0.0, 0.0, 2.2]
+
+[[entity]]
+name = "pier_r"
+shape = "cylinder"
+size = [0.25, 4.0]
+position = [3.2, 2.0, -3.0]
+color = [180, 175, 165]
+count = 6
+placement = "line"
+step = [0.0, 0.0, 2.2]
+
+[[entity]]
+name = "blocks"
+shape = "cube"
+size = [0.7, 0.3, 0.35]
+position = [0.0, 0.15, 3.6]
+color = [120, 90, 70]
+count = 10
+placement = "grid"
+columns = 5
+grid_spacing = [1.0, 0.7]
+
+[[entity]]
+name = "hub"
+shape = "sphere"
+size = [0.2]
+position = [0.0, 2.6, -6.0]
+rotation = [90.0, 0.0, 0.0]
+color = [220, 180, 90]
+
+[[entity]]
+name = "blade"
+shape = "cube"
+size = [1.4, 0.06, 0.12]
+position = [0.0, 0.0, 0.0]
+color = [210, 170, 70]
+parent = "hub"
+count = 13
+placement = "ring"
+ring_radius = 1.0
+ring_start_deg = 0.0
+ring_align = true
+
+[[entity]]
+name = "bead"
+shape = "sphere"
+size = [0.06]
+position = [0.0, 1.4, 2.0]
+color = [255, 200, 120]
+count = 40
+placement = "scatter"
+scatter_size = [5.0, 1.6, 2.5]
+seed = 11
+[entity.material]
+unlit = true
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 2.4, 8.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.6, -1.0]

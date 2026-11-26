@@ -1,0 +1,43 @@
+# reflections-probe-off — control for scenes/reflections-probe.toml:
+# the identical scene with the `[reflections.probe]` table removed.
+# Both metal spheres lose the probe env map, so `director diff`
+# between the two renders isolates the probe. Not registered in
+# mechanisms.toml; it exists only as the control.
+
+name = "reflections-probe-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [128, 128, 128]
+
+[[entity]]
+name = "ball-in"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0
+
+[[entity]]
+name = "ball-out"
+shape = "sphere"
+size = [1.0]
+position = [3.5, 1.0, 0.0]
+color = [200, 200, 200]
+
+[entity.material]
+roughness = 0.15
+metalness = 1.0

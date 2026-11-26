@@ -1,0 +1,68 @@
+# many-lights-off — control for scenes/many-lights.toml: the same
+# floor, objects, camera and night-preset sun light, with the 224-light
+# grid, the 12-light ring and the [lighting] table removed.
+
+name = "many-lights-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[light]]
+kind = "point"
+position = [0.0, 8.0, 0.0]
+intensity = 300.0
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [9.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 155]
+
+[[entity]]
+name = "centre"
+shape = "sphere"
+size = [1.6]
+position = [0.0, 0.8, 0.0]
+color = [235, 235, 235]
+
+[[entity]]
+name = "block_a"
+shape = "cube"
+size = [0.8, 0.8, 0.8]
+position = [-3.2, 0.4, -1.6]
+color = [200, 200, 210]
+
+[[entity]]
+name = "block_b"
+shape = "cube"
+size = [0.6, 1.2, 0.6]
+position = [3.0, 0.6, 1.8]
+color = [200, 200, 210]
+
+[[entity]]
+name = "block_c"
+shape = "cube"
+size = [1.0, 0.5, 1.0]
+position = [1.6, 0.25, -3.4]
+color = [200, 200, 210]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 7.5, 9.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]

@@ -1,0 +1,57 @@
+# gltf-rigged-bone-track-toon — WP-E example: a bone pose track on a
+# rigged model, toon style. RiggedSimple.glb (a skinned cylinder, bones
+# "Bone" and "Bone.001" — the dot is part of the name). With no animation key the
+# model plays its clip 0 (the engine default); in the default "override"
+# mode the track replaces that clip's rotation of "Bone.001", so the
+# upper half bends by the track while "Bone" keeps the clip's motion. The toon
+# outline shell is skinned by the same joints, so it bends with it.
+
+name = "gltf-rigged-bone-track-toon"
+style = "toon"
+duration_frames = 12
+width = 480
+height = 270
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 3000.0
+
+[[entity]]
+name = "rig"
+model = "models/RiggedSimple.glb"
+position = [0.0, 0.0, 0.0]
+scale = [0.25, 0.25, 0.25]
+
+[[track]]
+name = "bend"
+kind = "param"
+target = "entity.rig.bone.Bone.001.rotation"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [70.0, 0.0, 0.0]
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 5.5]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.3, 5.5]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.1, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.1, 0.0]

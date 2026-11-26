@@ -1,0 +1,87 @@
+# gltf-morph-tracks — WP-E2 example: param tracks on morph target
+# weights. MorphStressTest.glb (one mesh node "Main", 8 targets named
+# "Key 1" .. "Key 8"). With no animation key the model plays its clip 0
+# ("Individuals", the engine default), and the tracks override it on
+# the three targets they address: "Key 1" ramps 0 -> 1 over
+# the shot, "Main/Key 5" (node-scoped form) rises and falls, and target
+# index 7 ("Key 8") steps on at frame 8. The weights are written after
+# Bevy's animation pass from the frame index (rig::apply_pose_tracks),
+# so any frame renders the same alone or in a full render.
+
+name = "gltf-morph-tracks"
+style = "pbr"
+duration_frames = 12
+width = 480
+height = 270
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.6]
+intensity = 3000.0
+
+[[entity]]
+name = "cube"
+model = "models/MorphStressTest.glb"
+position = [0.0, 0.0, 0.0]
+rotation = [0.0, 30.0, 0.0]
+
+[[track]]
+name = "key1"
+kind = "param"
+target = "entity.cube.morph.Key 1"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+[[track.keyframes]]
+frame = 11
+value = 1.0
+
+[[track]]
+name = "key5"
+kind = "param"
+target = "entity.cube.morph.Main/Key 5"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 6
+value = 1.0
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 11
+value = 0.0
+
+[[track]]
+name = "key8"
+kind = "param"
+target = "entity.cube.morph.7"
+[[track.keyframes]]
+frame = 0
+value = 0.0
+easing = "step"
+[[track.keyframes]]
+frame = 8
+value = 1.0
+
+[[track]]
+name = "cam"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.2, 4.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 1.2, 4.0]
+
+[[track]]
+name = "cam_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.3, 0.0]
+[[track.keyframes]]
+frame = 11
+value = [0.0, 0.3, 0.0]

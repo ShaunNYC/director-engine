@@ -1,0 +1,113 @@
+# particle-lights-local — WP-H3 with followed emitters: the turntable
+# of particles-follow-rotation.toml at night. The "spray" (world space,
+# follow_rotation) carries 8 lights on its oldest particles; the
+# "halo" (follow_space = "local") carries 4 cool lights (fixed
+# light_color, light_select = "brightest"), mapped through the nozzle's
+# frame at the current frame exactly like its billboards, so they ride
+# along with the nozzle.
+
+name = "particle-lights-local"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [50, 52, 60]
+
+[[entity]]
+name = "table"
+shape = "cube"
+size = [3.2, 0.2, 3.2]
+position = [0.0, 0.3, 0.0]
+color = [70, 90, 140]
+
+[[entity]]
+name = "nozzle"
+shape = "sphere"
+size = [0.12]
+parent = "table"
+position = [1.4, 0.3, 0.0]
+color = [255, 230, 160]
+
+[[entity]]
+name = "spray"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [0.08]
+seed = 3
+[entity.emitter]
+follow = "nozzle"
+follow_rotation = true
+rate = 60
+direction = [1.0, 0.25, 0.0]
+spread = 6.0
+speed = [2.5, 3.0]
+lifetime = [0.9, 0.9]
+gravity = [0.0, -2.0, 0.0]
+color_over_life = [[0.0, 255, 240, 200], [1.0, 255, 120, 30]]
+alpha_over_life = [[0.0, 1.0], [1.0, 0.0]]
+blend = "additive"
+sprite = "disc"
+emissive = 3.0
+light_count = 8
+light_intensity = 3000.0
+light_range = 1.5
+
+[[entity]]
+name = "halo"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [0.06]
+seed = 5
+[entity.emitter]
+follow = "nozzle"
+follow_space = "local"
+rate = 40
+shape = "sphere"
+shape_size = [0.35]
+speed = [0.0, 0.0]
+lifetime = [0.8, 0.8]
+color_over_life = [[0.0, 140, 220, 255], [1.0, 60, 120, 255]]
+blend = "additive"
+sprite = "disc"
+emissive = 3.0
+light_count = 4
+light_intensity = 1500.0
+light_range = 1.2
+light_color = [120, 180, 255]
+light_select = "brightest"
+
+[[track]]
+name = "table_spin"
+kind = "rotation_euler"
+target = "table"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 3.14159, 0.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 5.5, 5.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]

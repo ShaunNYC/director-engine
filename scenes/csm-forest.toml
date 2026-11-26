@@ -1,0 +1,81 @@
+# csm-forest — test scene for configurable cascaded shadow maps
+# (loop 10, wave 2). The forest.toml geometry (24x24 terrain, 25
+# seeded scatter trees, one walker, drifting camera) under a
+# shadow-casting directional light with cascades = 1: the whole
+# 150-unit range in a SINGLE shadow map, the task's "single shadow
+# map" baseline. The control is the same scene with the CSM keys
+# deleted (Bevy defaults: 4 cascades, 2048 map, max 150, first far
+# 10, overlap 0.2): near-field shadows are visibly coarser with 1
+# cascade, because one map covers the whole range instead of the
+# first cascade covering only the first 10 units. Compare:
+#   csm-forest.toml vs forest-with-shadows-defaults (temp copy:
+#   forest geometry + shadows = true, no CSM keys)
+# `cascades` is 1..=4 (Bevy MAX_CASCADES_PER_LIGHT = 4); the other
+# CSM keys are cascade_first_far / cascade_max_distance /
+# cascade_overlap / shadow_map_size (see docs/mechanisms.md,
+# loop-10 CSM section).
+
+name = "csm-forest"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[light]]
+kind = "directional"
+direction = [-0.8, -0.35, -0.49]
+intensity = 1000.0
+shadows = true
+cascades = 1
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [24.0, 24.0]
+position = [0.0, 0.0, 0.0]
+color = [90, 160, 80]
+seed = 3
+
+[[entity]]
+name = "tree"
+kind = "tree"
+position = [0.0, 0.0, 0.0]
+color = [60, 140, 70]
+count = 25
+placement = "scatter"
+seed = 7
+area = [20.0, 20.0]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [2.0, 0.0, 3.0]
+color = [70, 110, 200]
+rotation = [0.0, 180.0, 0.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [-7.0, 5.0, 13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 47
+value = [7.0, 5.0, 13.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.5, 0.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.5, 0.0]

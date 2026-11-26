@@ -1,0 +1,20 @@
+# placement-emitter-neg — WP-H1 negative: a light-row layout key on a simulated emitter is a hard error (one emitter per entity).
+
+name = "placement-emitter-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "point"
+position = [2.0, 4.0, 3.0]
+intensity = 800.0
+
+[[entity]]
+name = "sparks"
+kind = "particles"
+position = [0.0, 0.5, 0.0]
+step = [1.0, 0.0, 0.0]
+[entity.emitter]
+rate = 10.0

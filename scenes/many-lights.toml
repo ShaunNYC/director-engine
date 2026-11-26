@@ -1,0 +1,114 @@
+# many-lights — many-point-lights example (mechanisms.toml
+# `light.many`). 237 clustered point lights over a dark floor:
+#   * light 1 is the night preset's sun (a single point light — the
+#     first light of an [environment] scene is always the preset sun);
+#   * light 2 is ONE [[light]] row expanded by `count` + `placement`
+#     into a 16 x 14 grid of 224 small, short-range lights, each with a
+#     seeded hue (full wheel) and intensity variation;
+#   * light 3 is a ring of 12 warm lights around the centre sphere.
+# [lighting] budgets the shadow cubemaps: only 4 point lights keep one,
+# picked by shadow_priority (sun 2, ring 1, grid 0), ties by
+# declaration order -> the sun + the first three ring lights. The
+# camera uses an explicit FixedZ cluster grid and CPU clustering.
+# Control: scenes/many-lights-off.toml (the sun light alone).
+
+name = "many-lights"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[lighting]
+max_shadowed_point_lights = 4
+point_shadow_map_size = 512
+clustering = "cpu"
+cluster_mode = "fixed_z"
+cluster_total = 4096
+cluster_z_slices = 24
+cluster_first_slice_depth = 2.0
+
+[[light]]
+kind = "point"
+position = [0.0, 8.0, 0.0]
+intensity = 300.0
+shadow_priority = 2
+
+[[light]]
+kind = "point"
+position = [0.0, 0.25, 0.0]
+intensity = 400.0
+count = 224
+placement = "grid"
+columns = 16
+grid_spacing = [0.8, 0.8]
+range = 1.6
+radius = 0.03
+color = [255, 90, 60]
+hue_variation = 180.0
+intensity_variation = 0.5
+seed = 5
+
+[[light]]
+kind = "point"
+position = [0.0, 1.4, 0.0]
+intensity = 4000.0
+count = 12
+placement = "ring"
+ring_radius = 2.2
+range = 4.0
+color = [255, 200, 140]
+shadow_priority = 1
+
+[[entity]]
+name = "floor"
+shape = "disc"
+size = [9.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 155]
+
+[[entity]]
+name = "centre"
+shape = "sphere"
+size = [1.6]
+position = [0.0, 0.8, 0.0]
+color = [235, 235, 235]
+
+[[entity]]
+name = "block_a"
+shape = "cube"
+size = [0.8, 0.8, 0.8]
+position = [-3.2, 0.4, -1.6]
+color = [200, 200, 210]
+
+[[entity]]
+name = "block_b"
+shape = "cube"
+size = [0.6, 1.2, 0.6]
+position = [3.0, 0.6, 1.8]
+color = [200, 200, 210]
+
+[[entity]]
+name = "block_c"
+shape = "cube"
+size = [1.0, 0.5, 1.0]
+position = [1.6, 0.25, -3.4]
+color = [200, 200, 210]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 7.5, 9.5]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]

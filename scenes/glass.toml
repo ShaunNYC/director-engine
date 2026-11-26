@@ -1,0 +1,60 @@
+# glass — transparency / refraction (loop 10, Engineer C).
+# A PBR glass sphere (transmission 1.0, thickness 0.5, ior 1.52,
+# roughness 0.05) in front of three brightly coloured cubes: the
+# sphere refracts the cubes behind it through Bevy's screen-space
+# transmission (the Transmissive3d pass samples the opaque scene
+# behind the sphere, offset by Snell refraction through the
+# thickness). The day preset is the bright backdrop. The control
+# scenes/glass-off.toml is the same scene with the [entity.material]
+# table removed — a solid white sphere. Registry:
+# transparency.refraction (pinned frame 0).
+
+name = "glass"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "glass-ball"
+shape = "sphere"
+size = [1.0]
+position = [0.0, 1.2, 0.0]
+color = [235, 242, 248]
+
+[entity.material]
+transmission = 1.0
+thickness = 0.5
+ior = 1.52
+roughness = 0.05
+
+[[entity]]
+name = "red-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [-1.9, 0.5, -2.2]
+color = [220, 60, 50]
+
+[[entity]]
+name = "green-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [0.2, 0.5, -2.8]
+color = [60, 200, 90]
+
+[[entity]]
+name = "yellow-cube"
+shape = "cube"
+size = [1.0, 1.0, 1.0]
+position = [2.1, 0.5, -2.2]
+color = [235, 200, 40]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [255, 255, 255]

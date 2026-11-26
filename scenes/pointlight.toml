@@ -1,0 +1,78 @@
+# pointlight — test scene for the loop-6 point-light key direction.
+# Meadow geometry, NO [environment] preset (so no preset sun is
+# synthesised and nothing overrides the authored light), ONE point
+# light at EXACTLY [4.0, 8.0, 4.0] — the fixed toon/flat key
+# direction. The toon/flat bands must therefore render BYTE-IDENTICAL
+# to the same scene with the [[light]] block deleted (the
+# counterfactual: normalize(4, 8, 4) is the identical computation as
+# the packs' fixed key_light_dir()). Use an exact position, not a
+# rounded one — loop 5 proved rounding leaves a residual. PBR WILL
+# differ between the two (PBR samples the point light); only toon and
+# flat are compared.
+# Compare: this file vs the same file with the [[light]] block deleted.
+
+name = "pointlight"
+style = "pbr"
+duration_frames = 48
+width = 640
+height = 360
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [30.0, 16.0]
+position = [0.0, 0.0, 0.0]
+color = [110, 165, 95]
+seed = 17
+
+[[entity]]
+name = "far_trees"
+kind = "tree"
+position = [0.0, 0.0, -5.0]
+color = [70, 120, 75]
+count = 8
+placement = "line"
+spacing = 3.5
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [-4.0, 0.0, 2.0]
+color = [225, 210, 180]
+
+[[entity]]
+name = "walker"
+kind = "character"
+position = [3.0, 0.0, 3.0]
+color = [90, 90, 160]
+count = 2
+placement = "line"
+spacing = 1.6
+
+# Low static camera looking slightly down the meadow at the treeline.
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 3.0, 12.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 3.0, 12.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, -2.0]
+[[track.keyframes]]
+frame = 47
+value = [0.0, 1.0, -2.0]

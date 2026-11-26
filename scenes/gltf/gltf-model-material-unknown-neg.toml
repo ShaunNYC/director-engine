@@ -1,0 +1,24 @@
+# gltf-model-material-unknown-neg — negative (WP-I1): per_material names a material the model does not have: a hard error listing the valid names and indices. Must exit 1 with no frame.
+
+name = "gltf-model-material-unknown-neg"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CompareClearcoat.glb"
+position = [0.0, 0.6, 0.0]
+[entity.material]
+[entity.material.per_material."green"]
+roughness = 0.2

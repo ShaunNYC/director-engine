@@ -1,0 +1,44 @@
+# skybox-off — control for skybox.toml: the same scene without
+# `[skybox]` (and without its rotation track), so the difference is the
+# image sky and its environment light. 640x360, 12 frames.
+name = "skybox-off"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[light]]
+kind = "directional"
+direction = [0.0, -0.42, 0.9]
+intensity = 2000.0
+shadows = true
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [4.0]
+position = [0.0, 0.0, 0.0]
+color = [150, 150, 150]
+
+[[entity]]
+name = "chrome"
+shape = "sphere"
+size = [0.7]
+position = [-0.8, 0.7, 0.0]
+color = [255, 255, 255]
+[entity.material]
+metalness = 1.0
+roughness = 0.05
+
+[[entity]]
+name = "matte"
+shape = "sphere"
+size = [0.7]
+position = [0.8, 0.7, 0.0]
+color = [230, 230, 230]
+[entity.material]
+roughness = 0.9
+
+[[camera]]
+position = [0.0, 1.1, 4.0]
+look_at = [0.0, 1.0, 0.0]

@@ -1,0 +1,112 @@
+# film-shot4-night — Shot 4 "Night blueprint": village, night, WIRE.
+# Slow full orbit around the village in wireframe at night: one
+# 360-degree turn over 180 frames (60 degrees per 30-frame segment).
+# Same village as shot 2 (6 houses, treelines, 3 villagers), night
+# preset. If the wireframe reads too busy/noisy on viewing, fall back
+# to PBR night (do not ship a shot that does not read).
+# 180 frames @ 24 fps = 7.5 s.
+
+name = "film-shot4-night"
+style = "wire"
+duration_frames = 180
+width = 640
+height = 360
+
+[environment]
+preset = "night"
+
+[[light]]
+kind = "point"
+position = [4.0, 8.0, 4.0]
+intensity = 1200.0
+
+[[entity]]
+name = "ground"
+kind = "terrain"
+size = [26.0, 26.0]
+position = [0.0, 0.0, 0.0]
+color = [120, 150, 90]
+seed = 5
+
+[[entity]]
+name = "house"
+kind = "house"
+position = [0.0, 0.0, 0.0]
+color = [235, 220, 190]
+count = 6
+placement = "grid"
+spacing = 5.0
+
+[[entity]]
+name = "back_trees"
+kind = "tree"
+position = [0.0, 0.0, -7.0]
+color = [50, 110, 60]
+count = 6
+placement = "line"
+spacing = 3.5
+
+[[entity]]
+name = "front_trees"
+kind = "tree"
+position = [-1.0, 0.0, 7.5]
+color = [70, 130, 65]
+count = 5
+placement = "line"
+spacing = 4.0
+
+[[entity]]
+name = "villager"
+kind = "character"
+position = [0.0, 0.0, 4.0]
+color = [180, 90, 70]
+count = 3
+placement = "line"
+spacing = 2.0
+
+# Orbit: radius 13, height 6.5, look at village centre. Angles 0, 60,
+# 120, 180, 240, 300, 360 deg at frames 0, 30, 60, 90, 120, 150, 179.
+# pos = [13*sin(a), 6.5, 13*cos(a)].
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 6.5, 13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 30
+value = [11.26, 6.5, 6.5]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 60
+value = [11.26, 6.5, -6.5]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 90
+value = [0.0, 6.5, -13.0]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 120
+value = [-11.26, 6.5, -6.5]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 150
+value = [-11.26, 6.5, 6.5]
+easing = "smoothstep"
+[[track.keyframes]]
+frame = 179
+value = [0.0, 6.5, 13.0]
+easing = "linear"
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 1.0, 0.0]
+[[track.keyframes]]
+frame = 179
+value = [0.0, 1.0, 0.0]

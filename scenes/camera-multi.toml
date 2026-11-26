@@ -1,0 +1,103 @@
+# camera-multi — registry example for camera.named. Three named
+# [[camera]] entries, each with its own projection / lens, selected by
+# [[cut]] camera = "<name>": "wide" (perspective, static fov, static
+# pose) for frames 0-7, "close" (lens form 85 mm, its own
+# camera_position track targeting "camera.close" and a static
+# look_at) for frames 8-15, and "top" (orthographic, ortho_height 8,
+# looking straight down, rolled 30 degrees) from frame 16. The cube
+# turns the whole time, so every shot shows the same moment of one
+# motion from a different camera. PBR, 640x360, 24 frames.
+
+name = "camera-multi"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[[camera]]
+name = "wide"
+fov = 0.9
+position = [-6.0, 4.0, 7.0]
+look_at = [0.0, 0.5, 0.0]
+
+[[camera]]
+name = "close"
+focal_length = 85.0
+look_at = [0.0, 0.7, 0.0]
+
+[[camera]]
+name = "top"
+projection = "orthographic"
+ortho_height = 8.0
+position = [0.0, 12.0, 0.001]
+look_at = [0.0, 0.0, 0.0]
+roll = 30.0
+
+[[cut]]
+frame = 8
+camera = "close"
+
+[[cut]]
+frame = 16
+camera = "top"
+
+[[light]]
+kind = "directional"
+direction = [-0.4, -1.0, -0.3]
+intensity = 3000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [2.0, 3.0, 3.0]
+intensity = 500.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [210, 205, 195]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [0.0, 0.6, 0.0]
+color = [124, 144, 255]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.4]
+position = [1.8, 0.4, 0.8]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar"
+shape = "cube"
+size = [0.4, 2.0, 0.4]
+position = [-1.6, 1.0, -1.4]
+color = [120, 220, 140]
+
+[[track]]
+name = "spin"
+kind = "rotation_euler"
+target = "cube"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 1.5708, 0.0]
+
+[[track]]
+name = "close_path"
+kind = "camera_position"
+target = "camera.close"
+[[track.keyframes]]
+frame = 8
+value = [5.0, 2.0, 6.0]
+[[track.keyframes]]
+frame = 15
+value = [6.5, 2.5, 3.0]

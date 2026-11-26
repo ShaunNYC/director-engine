@@ -1,0 +1,147 @@
+# camera-ortho — registry example for camera.projection. One unnamed
+# [[camera]] with projection = "orthographic": Bevy's
+# OrthographicProjection with ScalingMode::FixedVertical, ortho_height
+# world units visible vertically (animated by a `camera.ortho_height`
+# param track, 7 -> 5.5), near / far set explicitly. Two rows of equal
+# pillars recede from the camera: under orthographic they keep the same
+# size and their edges stay parallel (no vanishing point). The control
+# camera-ortho-off.toml is the same scene through a perspective camera
+# (fov 0.6 rad) from the same pose, where the far pillars shrink and
+# the rows converge. Shadows from a directional light work under both.
+# PBR, 640x360, 12 frames.
+
+name = "camera-ortho"
+style = "pbr"
+duration_frames = 12
+width = 640
+height = 360
+
+[[camera]]
+projection = "orthographic"
+ortho_height = 7.0
+near = 0.0
+far = 200.0
+position = [2.5, 3.5, 9.0]
+look_at = [0.0, 0.8, -1.5]
+
+[[light]]
+kind = "directional"
+direction = [-0.5, -1.0, -0.35]
+intensity = 3000.0
+shadows = true
+
+[[light]]
+kind = "point"
+position = [3.0, 4.0, 4.0]
+intensity = 600.0
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [14.0, 18.0]
+position = [0.0, 0.0, -1.5]
+color = [200, 196, 188]
+
+[[entity]]
+name = "pillar_l0"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, 3.0]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_l1"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, 1.2]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_l2"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, -0.6]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_l3"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, -2.4]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_l4"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, -4.2]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_l5"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [-1.5, 0.9, -6.0]
+color = [235, 120, 100]
+
+[[entity]]
+name = "pillar_r0"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, 3.0]
+color = [110, 150, 235]
+
+[[entity]]
+name = "pillar_r1"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, 1.2]
+color = [110, 150, 235]
+
+[[entity]]
+name = "pillar_r2"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, -0.6]
+color = [110, 150, 235]
+
+[[entity]]
+name = "pillar_r3"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, -2.4]
+color = [110, 150, 235]
+
+[[entity]]
+name = "pillar_r4"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, -4.2]
+color = [110, 150, 235]
+
+[[entity]]
+name = "pillar_r5"
+shape = "cube"
+size = [0.6, 1.8, 0.6]
+position = [1.5, 0.9, -6.0]
+color = [110, 150, 235]
+
+[[entity]]
+name = "ball"
+shape = "sphere"
+size = [0.5]
+position = [0.0, 0.5, 0.0]
+color = [120, 220, 140]
+
+# --- camera-ortho-off.toml replaces this block (perspective, no zoom track) ---
+[[track]]
+name = "zoom"
+kind = "param"
+target = "camera.ortho_height"
+[[track.keyframes]]
+frame = 0
+value = 7.0
+easing = "sine_in_out"
+[[track.keyframes]]
+frame = 11
+value = 5.5

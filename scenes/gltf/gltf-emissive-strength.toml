@@ -1,0 +1,33 @@
+# gltf-emissive-strength — KHR_materials_emissive_strength (WP-B2).
+# CompareEmissiveStrength.glb (CC0, Khronos sample): emissive panels
+# whose emissiveStrength multiplies emissiveFactor (Bevy's loader
+# scales StandardMaterial emissive by it). Registry:
+# gltf.material-extensions.
+
+name = "gltf-emissive-strength"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[camera]]
+position = [0.0, 1.0, 3.6]
+look_at = [0.0, 0.6, 0.0]
+
+[[light]]
+kind = "directional"
+direction = [-0.35, -0.45, -1.0]
+intensity = 3000.0
+
+[[entity]]
+name = "model"
+model = "models/CompareEmissiveStrength.glb"
+position = [0.0, 0.6, 0.0]
+scale = [1.0, 1.0, 1.0]
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]

@@ -1,0 +1,112 @@
+# particles-follow-rotation — simulated-emitter example (mechanisms.toml
+# `particles.follow-transform`). A turntable (a flat cube) spins half a turn over 24 frames; a small nozzle sphere is its
+# child (`parent`), 1.4 m out on the table's local +X. Two emitters
+# follow the nozzle:
+#   * "spray" (follow_rotation = true, world space, the default): the
+#     emission direction is the nozzle's local +X, so it turns with the
+#     table; particles already emitted keep flying where they were
+#     thrown, which draws a curling spiral trail.
+#   * "halo" (follow_space = "local"): particles live in the nozzle's
+#     frame and ride along with it — a small ring of orbiting sparks
+#     that stays glued to the nozzle.
+# Control: scenes/particles-follow-rotation-off.toml (same scene, the
+# follow_rotation / follow_space keys removed: position-only follow, so
+# the spray always leaves along world +X and the halo trails behind).
+
+name = "particles-follow-rotation"
+style = "pbr"
+duration_frames = 24
+width = 640
+height = 360
+
+[environment]
+preset = "day"
+
+[[entity]]
+name = "ground"
+shape = "disc"
+size = [6.0]
+position = [0.0, 0.0, 0.0]
+color = [50, 52, 60]
+
+[[entity]]
+name = "table"
+shape = "cube"
+size = [3.2, 0.2, 3.2]
+position = [0.0, 0.3, 0.0]
+color = [70, 90, 140]
+
+[[entity]]
+name = "nozzle"
+shape = "sphere"
+size = [0.12]
+parent = "table"
+position = [1.4, 0.3, 0.0]
+color = [255, 230, 160]
+
+[[entity]]
+name = "spray"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [0.08]
+seed = 3
+[entity.emitter]
+follow = "nozzle"
+follow_rotation = true
+rate = 60
+direction = [1.0, 0.25, 0.0]
+spread = 6.0
+speed = [2.5, 3.0]
+lifetime = [0.9, 0.9]
+gravity = [0.0, -2.0, 0.0]
+color_over_life = [[0.0, 255, 240, 200], [1.0, 255, 120, 30]]
+alpha_over_life = [[0.0, 1.0], [1.0, 0.0]]
+blend = "additive"
+sprite = "disc"
+emissive = 3.0
+
+[[entity]]
+name = "halo"
+kind = "particles"
+position = [0.0, 0.0, 0.0]
+size = [0.06]
+seed = 5
+[entity.emitter]
+follow = "nozzle"
+follow_space = "local"
+rate = 40
+shape = "sphere"
+shape_size = [0.35]
+speed = [0.0, 0.0]
+lifetime = [0.8, 0.8]
+color_over_life = [[0.0, 140, 220, 255], [1.0, 60, 120, 255]]
+blend = "additive"
+sprite = "disc"
+emissive = 3.0
+
+[[track]]
+name = "table_spin"
+kind = "rotation_euler"
+target = "table"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.0, 0.0]
+[[track.keyframes]]
+frame = 23
+value = [0.0, 3.14159, 0.0]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 5.5, 5.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]

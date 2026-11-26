@@ -1,0 +1,23 @@
+# placement-mixed-neg — WP-H1 negative: an entity row mixing the original layout key `spacing` with the light-row key `step` is a hard error (one layout per row).
+
+name = "placement-mixed-neg"
+style = "pbr"
+duration_frames = 1
+width = 320
+height = 180
+
+[[light]]
+kind = "point"
+position = [2.0, 4.0, 3.0]
+intensity = 800.0
+
+[[entity]]
+name = "post"
+shape = "cube"
+size = [0.2, 1.0, 0.2]
+position = [0.0, 0.5, 0.0]
+color = [200, 200, 200]
+count = 4
+placement = "line"
+step = [0.0, 0.0, 1.0]
+spacing = 1.0

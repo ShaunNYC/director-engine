@@ -1,0 +1,73 @@
+# light-cookie-color-off — control for scenes/light-cookie-color.toml: same
+# cookie with `color` removed: the same grid in greyscale luma — the variable
+# isolated is colour, not the pattern.
+# Registry: light.cookie-color.
+
+name = "light-cookie-color-off"
+style = "pbr"
+duration_frames = 1
+width = 640
+height = 360
+
+[[light]]
+kind = "spot"
+position = [0.0, 5.0, 0.5]
+direction = [0.0, -1.0, -0.1]
+intensity = 250000.0
+range = 20.0
+inner_angle = 20.0
+outer_angle = 28.0
+
+[light.cookie]
+output = "color"
+scale = [1.0, 1.0]
+rotation = 20.0
+contrast = 1.5
+resolution = 512
+
+[light.cookie.pattern]
+kind = "grid"
+cells = [4, 4]
+gap_width = 0.25
+bevel = 0.02
+cell_color = [255, 0, 0]
+gap_color = [0, 0, 255]
+resolution = 256
+
+[[entity]]
+name = "ground"
+shape = "plane"
+size = [10.0, 10.0]
+position = [0.0, 0.0, 0.0]
+color = [200, 200, 200]
+
+[[entity]]
+name = "cube"
+shape = "cube"
+size = [1.2, 1.2, 1.2]
+position = [-1.0, 0.6, 0.0]
+rotation = [0.0, 30.0, 0.0]
+color = [210, 120, 90]
+
+[[entity]]
+name = "sphere"
+shape = "sphere"
+size = [0.7]
+position = [1.1, 0.7, 0.3]
+color = [120, 160, 210]
+
+[[track]]
+name = "cam_a"
+kind = "camera_position"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 4.2, 6.0]
+
+[[track]]
+name = "cam_a_target"
+kind = "camera_look_at"
+target = "camera"
+[[track.keyframes]]
+frame = 0
+value = [0.0, 0.4, 0.0]
